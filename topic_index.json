@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-11-29T15:12:59.297708",
+  "generated_at": "2026-11-29T22:48:06.445794",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -104,7 +104,7 @@
         "sedia",
         "ted"
       ],
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-11-29"
     },
     "dcl-bologna": {
       "description": "Bologna in dati \u2014 analisi e dataset aperti sul Comune di Bologna.",
@@ -226,7 +226,7 @@
       "sources": [
         "gazzetta_ufficiale"
       ],
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-11-29"
     },
     "imprese-italia": {
       "description": "Demografia d'impresa italiana: stock, flussi, variazioni e specializzazione territoriale dal Registro delle Imprese",
@@ -264,7 +264,7 @@
       "sources": [
         "inpa_reclutamento"
       ],
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-11-29"
     },
     "italia-corpus": {
       "description": "La legislazione italiana a portata di ricerca \u2014 20.807 atti (22.409 espressioni) da Normattiva in formato aperto.",
@@ -400,7 +400,7 @@
         "dait_sut",
         "eligendo"
       ],
-      "updated_at": "2026-11-25"
+      "updated_at": "2026-11-29"
     },
     "open-inps": {
       "description": "20 dataset INPS aperti: pensioni, mercato del lavoro, welfare (NASpI, RdC/PdC, DIS-COLL) in parquet, con compose e dashboard.",
@@ -2837,6 +2837,11 @@
           "compose"
         ],
         "category": "sanita",
+        "last_run": {
+          "at": "2026-11-29T21:32:05.568749+00:00",
+          "year": 2022,
+          "status": "SUCCESS"
+        },
         "mart_refs": [
           "malasanita_compose__mart_compose_regioni_v1",
           "malasanita_compose__mart_compose_regioni_v2",
@@ -9476,8 +9481,24 @@
           "lea"
         ],
         "category": "sanita",
+        "partitions": {
+          "2012": 15620,
+          "2013": 15792,
+          "2014": 15696,
+          "2015": 15591,
+          "2016": 14523,
+          "2017": 13105,
+          "2018": 12962,
+          "2019": 20587,
+          "2020": 20526,
+          "2021": 22121,
+          "2022": 23879,
+          "2023": 24374,
+          "2024": 24813
+        },
+        "clean_rows": 239589,
         "last_run": {
-          "at": "2026-11-09T16:04:53.655023+00:00",
+          "at": "2026-11-29T22:18:04.461565+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -9666,8 +9687,24 @@
           "enti"
         ],
         "category": "sanita",
+        "partitions": {
+          "2012": 74867,
+          "2013": 75488,
+          "2014": 74983,
+          "2015": 74708,
+          "2016": 69847,
+          "2017": 64152,
+          "2018": 64359,
+          "2019": 71162,
+          "2020": 71781,
+          "2021": 71711,
+          "2022": 74546,
+          "2023": 75943,
+          "2024": 76124
+        },
+        "clean_rows": 939671,
         "last_run": {
-          "at": "2026-11-09T15:58:25.966125+00:00",
+          "at": "2026-11-29T21:16:34.845930+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -9785,8 +9822,24 @@
           "bilanci"
         ],
         "category": "sanita",
+        "partitions": {
+          "2012": 7086,
+          "2013": 7161,
+          "2014": 7191,
+          "2015": 7278,
+          "2016": 7288,
+          "2017": 7262,
+          "2018": 7346,
+          "2019": 8056,
+          "2020": 8111,
+          "2021": 7795,
+          "2022": 8172,
+          "2023": 8149,
+          "2024": 8144
+        },
+        "clean_rows": 99039,
         "last_run": {
-          "at": "2026-11-08T11:58:32.576088+00:00",
+          "at": "2026-11-29T21:11:06.591402+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -9879,8 +9932,24 @@
           "enti"
         ],
         "category": "sanita",
+        "partitions": {
+          "2012": 36465,
+          "2013": 37045,
+          "2014": 36743,
+          "2015": 36458,
+          "2016": 34116,
+          "2017": 31530,
+          "2018": 31292,
+          "2019": 33423,
+          "2020": 33753,
+          "2021": 33980,
+          "2022": 35118,
+          "2023": 35836,
+          "2024": 36097
+        },
+        "clean_rows": 451856,
         "last_run": {
-          "at": "2026-11-09T14:39:06.825568+00:00",
+          "at": "2026-11-29T21:19:35.258505+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -9999,8 +10068,24 @@
           "bilanci"
         ],
         "category": "sanita",
+        "partitions": {
+          "2012": 3648,
+          "2013": 3678,
+          "2014": 3749,
+          "2015": 3756,
+          "2016": 3751,
+          "2017": 3735,
+          "2018": 3716,
+          "2019": 3980,
+          "2020": 3999,
+          "2021": 4001,
+          "2022": 3976,
+          "2023": 4013,
+          "2024": 4014
+        },
+        "clean_rows": 50016,
         "last_run": {
-          "at": "2026-11-09T11:20:26.520373+00:00",
+          "at": "2026-11-29T21:20:25.503925+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -10095,8 +10180,26 @@
           "pubblici"
         ],
         "category": "welfare-lavoro",
+        "partitions": {
+          "2010": 42130,
+          "2011": 42075,
+          "2012": 41733,
+          "2013": 41209,
+          "2014": 41437,
+          "2015": 40700,
+          "2016": 41059,
+          "2017": 39929,
+          "2018": 39564,
+          "2019": 40599,
+          "2020": 39943,
+          "2021": 40897,
+          "2022": 40627,
+          "2023": 40376,
+          "2024": 40521
+        },
+        "clean_rows": 612799,
         "last_run": {
-          "at": "2026-11-05T12:52:03.393705+00:00",
+          "at": "2026-11-29T22:23:17.982306+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -12176,15 +12279,19 @@
           "regioni"
         ],
         "category": "finanza-pubblica",
+        "partitions": {
+          "2024": 713
+        },
+        "clean_rows": 713,
         "last_run": {
-          "at": "2026-10-11T12:08:16.711204+00:00",
+          "at": "2026-11-29T20:39:46.272652+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/adm_accertato_accise/2024/adm_accertato_accise_2024_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -12264,8 +12371,21 @@
           "serie-storica"
         ],
         "category": "sanita",
+        "partitions": {
+          "2016": 164195,
+          "2017": 163326,
+          "2018": 174254,
+          "2019": 176770,
+          "2020": 171006,
+          "2021": 169304,
+          "2022": 172304,
+          "2023": 174595,
+          "2024": 177749,
+          "2025": 177635
+        },
+        "clean_rows": 1721138,
         "last_run": {
-          "at": "2026-11-17T17:49:42.081652+00:00",
+          "at": "2026-11-29T22:15:59.886888+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -12396,7 +12516,7 @@
         "source_id": "ec_ameco",
         "period": {
           "start": 1960,
-          "end": 2027
+          "end": 2028
         },
         "registry_source": "dataset-incubator",
         "published": false,
@@ -12409,15 +12529,19 @@
           "ameco"
         ],
         "category": "economia",
+        "partitions": {
+          "2026": 1542
+        },
+        "clean_rows": 1542,
         "last_run": {
-          "at": "2026-10-11T20:10:02.198630+00:00",
+          "at": "2026-11-29T21:35:38.789051+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/ameco/2026/ameco_2026_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -12488,15 +12612,19 @@
           "residenziale"
         ],
         "category": "pa",
+        "partitions": {
+          "2026": 23885
+        },
+        "clean_rows": 23885,
         "last_run": {
-          "at": "2026-10-15T18:24:38.266719+00:00",
+          "at": "2026-11-29T20:55:19.821511+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/anpr_mobilita_residenziale/2026/anpr_mobilita_residenziale_2026_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -12637,15 +12765,19 @@
           "accoglienza"
         ],
         "category": "immigrazione",
+        "partitions": {
+          "2026": 47213
+        },
+        "clean_rows": 47213,
         "last_run": {
-          "at": "2026-11-04T10:53:56.108771+00:00",
+          "at": "2026-11-29T20:57:12.003145+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/centri_accoglienza_italia/2026/centri_accoglienza_italia_2026_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -12851,15 +12983,19 @@
           "progetti"
         ],
         "category": "immigrazione",
+        "partitions": {
+          "2026": 6103
+        },
+        "clean_rows": 6103,
         "last_run": {
-          "at": "2026-11-04T10:54:02.227574+00:00",
+          "at": "2026-11-29T21:03:53.918830+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/sai_progetti_italia/2026/sai_progetti_italia_2026_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -13017,15 +13153,19 @@
           "strutture"
         ],
         "category": "immigrazione",
+        "partitions": {
+          "2026": 46299
+        },
+        "clean_rows": 46299,
         "last_run": {
-          "at": "2026-11-04T10:54:07.221172+00:00",
+          "at": "2026-11-29T21:03:58.894537+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/sai_strutture_italia/2026/sai_strutture_italia_2026_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -13526,15 +13666,19 @@
           "ssn"
         ],
         "category": "sanita",
+        "partitions": {
+          "2021": 18756
+        },
+        "clean_rows": 18756,
         "last_run": {
-          "at": "2026-11-06T22:12:55.630136+00:00",
+          "at": "2026-11-29T21:04:03.317275+00:00",
           "year": 2021,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/personale_ssn/2021/personale_ssn_2021_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -13652,10 +13796,19 @@
           "ricovero"
         ],
         "category": "sanita",
+        "partitions": {
+          "2022": 6989
+        },
+        "clean_rows": 6989,
+        "last_run": {
+          "at": "2026-11-29T22:43:33.662095+00:00",
+          "year": 2022,
+          "status": "SUCCESS"
+        },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/reparti_ricovero/2022/reparti_ricovero_2022_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -13813,6 +13966,10 @@
             "role": "metric",
             "description": "Tasso di utilizzo posti letto"
           }
+        ],
+        "mart_refs": [
+          "reparti_ricovero__mart_regioni",
+          "reparti_ricovero__mart_regioni_disciplina"
         ]
       },
       {
@@ -13833,15 +13990,19 @@
           "asl"
         ],
         "category": "sanita",
+        "partitions": {
+          "2022": 106
+        },
+        "clean_rows": 106,
         "last_run": {
-          "at": "2026-07-31T20:04:02.821252+00:00",
+          "at": "2026-11-29T21:29:58.039507+00:00",
           "year": 2022,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/strutture_asl/2022/strutture_asl_2022_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -14100,10 +14261,19 @@
           "asl"
         ],
         "category": "sanita",
+        "partitions": {
+          "2022": 508
+        },
+        "clean_rows": 508,
+        "last_run": {
+          "at": "2026-11-29T21:31:02.026008+00:00",
+          "year": 2022,
+          "status": "SUCCESS"
+        },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/strutture_ricovero_asl/2022/strutture_ricovero_asl_2022_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -14258,7 +14428,7 @@
           {
             "name": "codice_asl",
             "type": "BIGINT",
-            "role": "dimension",
+            "role": "metric",
             "description": "Codice Azienda Sanitaria Locale"
           },
           {
@@ -14267,6 +14437,9 @@
             "role": "dimension",
             "description": "Denominazione ASL"
           }
+        ],
+        "mart_refs": [
+          "strutture_ricovero_asl__mart_regioni"
         ]
       }
     ],
@@ -14693,15 +14866,19 @@
           "icd10"
         ],
         "category": "welfare-lavoro",
+        "partitions": {
+          "2026": 375046
+        },
+        "clean_rows": 375046,
         "last_run": {
-          "at": "2026-10-12T17:10:21.920145+00:00",
+          "at": "2026-11-29T20:47:58.773089+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/inail_malattie_professionali/2026/inail_malattie_professionali_2026_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -16900,15 +17077,19 @@
           "ghg"
         ],
         "category": "ambiente",
+        "partitions": {
+          "2024": 35
+        },
+        "clean_rows": 35,
         "last_run": {
-          "at": "2026-11-11T13:51:40.358020+00:00",
+          "at": "2026-11-29T22:16:16.017628+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/ispra_emissioni_ghg/2024/ispra_emissioni_ghg_2024_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -17135,15 +17316,19 @@
           "abitazioni"
         ],
         "category": "welfare-lavoro",
+        "partitions": {
+          "2026": 96464
+        },
+        "clean_rows": 96464,
         "last_run": {
-          "at": "2026-11-22T22:19:40.348159+00:00",
+          "at": "2026-11-29T21:28:17.400654+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/istat_abitazioni_censimento/2026/istat_abitazioni_censimento_2026_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -17219,15 +17404,19 @@
           "comuni"
         ],
         "category": "economia",
+        "partitions": {
+          "2024": 1558872
+        },
+        "clean_rows": 1558872,
         "last_run": {
-          "at": "2026-11-11T13:51:42.987612+00:00",
+          "at": "2026-11-29T21:20:29.757294+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/istat_asia_ul/2024/istat_asia_ul_2024_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -17301,15 +17490,19 @@
           "regioni"
         ],
         "category": "immigrazione",
+        "partitions": {
+          "2026": 6923
+        },
+        "clean_rows": 6923,
         "last_run": {
-          "at": "2026-11-11T14:00:09.473051+00:00",
+          "at": "2026-11-29T21:27:55.791290+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/istat_cittadinanze/2026/istat_cittadinanze_2026_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -17388,15 +17581,19 @@
           "gini"
         ],
         "category": "finanza-pubblica",
+        "partitions": {
+          "2023": 968
+        },
+        "clean_rows": 968,
         "last_run": {
-          "at": "2026-10-11T18:43:30.225986+00:00",
+          "at": "2026-11-29T22:26:57.686001+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/istat_gini_regionale/2023/istat_gini_regionale_2023_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -17462,15 +17659,19 @@
           "crowding"
         ],
         "category": "welfare-lavoro",
+        "partitions": {
+          "2024": 990
+        },
+        "clean_rows": 990,
         "last_run": {
-          "at": "2026-10-11T20:51:53.373119+00:00",
+          "at": "2026-11-29T22:25:39.956477+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/istat_housing_crowding/2024/istat_housing_crowding_2024_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -17647,15 +17848,19 @@
           "aree"
         ],
         "category": "welfare-lavoro",
+        "partitions": {
+          "2024": 1024
+        },
+        "clean_rows": 1024,
         "last_run": {
-          "at": "2026-10-11T18:43:34.708034+00:00",
+          "at": "2026-11-29T22:26:55.131437+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/istat_ipab_aree/2024/istat_ipab_aree_2024_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -17692,6 +17897,7 @@
             "name": "trimestre",
             "type": "VARCHAR",
             "role": "dimension",
+            "semantic_type": "quarter",
             "description": "Trimestre di riferimento (YYYY-QQ)"
           },
           {
@@ -17723,15 +17929,19 @@
           "occupazione"
         ],
         "category": "welfare-lavoro",
+        "partitions": {
+          "2025": 15118
+        },
+        "clean_rows": 15118,
         "last_run": {
-          "at": "2026-10-11T21:03:07.643067+00:00",
+          "at": "2026-11-29T20:40:07.872131+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/istat_occupazione_provinciale/2025/istat_occupazione_provinciale_2025_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -17816,15 +18026,19 @@
           "censimento"
         ],
         "category": "welfare-lavoro",
+        "partitions": {
+          "2026": 665175
+        },
+        "clean_rows": 665175,
         "last_run": {
-          "at": "2026-11-23T12:45:14.019025+00:00",
+          "at": "2026-11-29T21:29:27.465500+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/istat_pendolarismo_od/2026/istat_pendolarismo_od_2026_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -17872,15 +18086,19 @@
           "territoriale"
         ],
         "category": "economia",
+        "partitions": {
+          "2024": 10584
+        },
+        "clean_rows": 10584,
         "last_run": {
-          "at": "2026-10-11T21:03:21.839119+00:00",
+          "at": "2026-11-29T22:23:39.258692+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/istat_pil_territoriale/2024/istat_pil_territoriale_2024_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -18115,15 +18333,19 @@
           "evitabile"
         ],
         "category": "sanita",
+        "partitions": {
+          "2022": 31522
+        },
+        "clean_rows": 31522,
         "last_run": {
-          "at": "2026-11-17T18:05:15.152275+00:00",
+          "at": "2026-11-29T21:28:07.196953+00:00",
           "year": 2022,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/mortalita_istat_evitabile/2022/mortalita_istat_evitabile_2022_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -18222,8 +18444,18 @@
           "istat"
         ],
         "category": "welfare-lavoro",
+        "partitions": {
+          "2019": 803354,
+          "2020": 799314,
+          "2021": 798203,
+          "2022": 798304,
+          "2023": 798001,
+          "2024": 797900,
+          "2025": 797496
+        },
+        "clean_rows": 5592572,
         "last_run": {
-          "at": "2026-07-30T18:27:19.148801+00:00",
+          "at": "2026-11-29T22:29:47.565596+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -18485,15 +18717,19 @@
           "nuts1"
         ],
         "category": "economia",
+        "partitions": {
+          "2024": 10296
+        },
+        "clean_rows": 10296,
         "last_run": {
-          "at": "2026-10-13T09:03:25.808511+00:00",
+          "at": "2026-11-29T20:54:42.948592+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/istat_asia_imprese_addetti/2024/istat_asia_imprese_addetti_2024_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -18826,15 +19062,19 @@
           "quartili"
         ],
         "category": "economia",
+        "partitions": {
+          "2024": 48201
+        },
+        "clean_rows": 48201,
         "last_run": {
-          "at": "2026-10-20T18:27:04.565319+00:00",
+          "at": "2026-11-29T20:55:44.343583+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/istat_sbs_imprese/2024/istat_sbs_imprese_2024_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -19173,15 +19413,19 @@
           "conti-territoriali"
         ],
         "category": "economia",
+        "partitions": {
+          "2023": 49770
+        },
+        "clean_rows": 49770,
         "last_run": {
-          "at": "2026-10-13T09:03:51.427682+00:00",
+          "at": "2026-11-29T20:54:55.257515+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/istat_va_branca/2023/istat_va_branca_2023_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -19503,15 +19747,19 @@
           "forecast"
         ],
         "category": "welfare-lavoro",
+        "partitions": {
+          "2025": 413952
+        },
+        "clean_rows": 413952,
         "last_run": {
-          "at": "2026-10-15T09:51:50.803428+00:00",
+          "at": "2026-11-29T21:36:00.956735+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/istat_proiezioni_demografiche/2025/istat_proiezioni_demografiche_2025_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -19567,15 +19815,19 @@
           "serie-storica"
         ],
         "category": "energia",
+        "partitions": {
+          "2025": 2304
+        },
+        "clean_rows": 2304,
         "last_run": {
-          "at": "2026-11-04T15:29:03.653488+00:00",
+          "at": "2026-11-29T21:36:26.068881+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/mase_consumi_petroliferi/2025/mase_consumi_petroliferi_2025_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -19628,15 +19880,19 @@
           "serie-storica"
         ],
         "category": "energia",
+        "partitions": {
+          "2025": 7104
+        },
+        "clean_rows": 7104,
         "last_run": {
-          "at": "2026-11-04T15:29:42.046256+00:00",
+          "at": "2026-11-29T21:37:03.466567+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/mase_gas_consumi/2025/mase_gas_consumi_2025_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -19694,15 +19950,19 @@
           "serie-storica"
         ],
         "category": "energia",
+        "partitions": {
+          "2024": 3984
+        },
+        "clean_rows": 3984,
         "last_run": {
-          "at": "2026-11-04T15:30:19.409461+00:00",
+          "at": "2026-11-29T21:37:40.111512+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/mase_gas_import/2024/mase_gas_import_2024_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -19760,15 +20020,19 @@
           "serie-storica"
         ],
         "category": "energia",
+        "partitions": {
+          "2026": 2290
+        },
+        "clean_rows": 2290,
         "last_run": {
-          "at": "2026-10-11T13:08:24.435544+00:00",
+          "at": "2026-11-29T20:47:42.391125+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/mase_prezzi_carburanti_mensili/2026/mase_prezzi_carburanti_mensili_2026_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -19847,15 +20111,19 @@
           "fiscalita"
         ],
         "category": "energia",
+        "partitions": {
+          "2026": 6936
+        },
+        "clean_rows": 6936,
         "last_run": {
-          "at": "2026-10-11T13:08:31.866126+00:00",
+          "at": "2026-11-29T20:47:46.799240+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/mase_prezzi_carburanti_settimanali/2026/mase_prezzi_carburanti_settimanali_2026_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -19932,15 +20200,19 @@
           "incentivi"
         ],
         "category": "welfare-lavoro",
+        "partitions": {
+          "2024": 2868
+        },
+        "clean_rows": 2868,
         "last_run": {
-          "at": "2026-10-12T10:39:03.514901+00:00",
+          "at": "2026-11-29T20:48:33.500257+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/minlavoro_agevolazioni/2024/minlavoro_agevolazioni_2024_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -20025,15 +20297,19 @@
           "somministrazione"
         ],
         "category": "welfare-lavoro",
+        "partitions": {
+          "2023": 23598
+        },
+        "clean_rows": 23598,
         "last_run": {
-          "at": "2026-10-12T10:39:59.059592+00:00",
+          "at": "2026-11-29T20:49:40.259888+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/minlavoro_flussi/2023/minlavoro_flussi_2023_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -20060,7 +20336,8 @@
           {
             "name": "trimestre",
             "type": "VARCHAR",
-            "role": "dimension"
+            "role": "dimension",
+            "semantic_type": "quarter"
           },
           {
             "name": "geo_level",
@@ -20740,6 +21017,18 @@
           "stabilimento"
         ],
         "category": "sanita",
+        "partitions": {
+          "2020": 11448,
+          "2021": 11664,
+          "2022": 11736,
+          "2023": 11653
+        },
+        "clean_rows": 46501,
+        "last_run": {
+          "at": "2026-11-29T22:43:17.393788+00:00",
+          "year": 2023,
+          "status": "SUCCESS"
+        },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/posti_letto_stabilimento/*/posti_letto_stabilimento_*_clean.parquet",
@@ -20769,25 +21058,25 @@
           {
             "name": "codice_azienda",
             "type": "INTEGER",
-            "role": "dimension",
+            "role": "metric",
             "description": "Codice azienda sanitaria"
           },
           {
             "name": "tipo_azienda",
             "type": "INTEGER",
-            "role": "dimension",
+            "role": "metric",
             "description": "Tipo azienda (ASL/AO/IRCCS)"
           },
           {
             "name": "codice_struttura",
             "type": "INTEGER",
-            "role": "dimension",
+            "role": "metric",
             "description": "Codice struttura/stabilimento"
           },
           {
             "name": "subcodice",
             "type": "INTEGER",
-            "role": "dimension",
+            "role": "metric",
             "description": "Subcodice struttura"
           },
           {
@@ -20826,7 +21115,7 @@
           {
             "name": "codice_tipo_struttura",
             "type": "DOUBLE",
-            "role": "dimension",
+            "role": "metric",
             "description": "Codice tipo struttura"
           },
           {
@@ -20838,7 +21127,7 @@
           {
             "name": "codice_disciplina",
             "type": "INTEGER",
-            "role": "dimension",
+            "role": "metric",
             "description": "Codice disciplina"
           },
           {
@@ -20889,6 +21178,9 @@
             "role": "metric",
             "description": "Totale posti letto"
           }
+        ],
+        "mart_refs": [
+          "posti_letto_stabilimento__mart_regioni_disciplina"
         ]
       }
     ],
@@ -20911,15 +21203,19 @@
           "sbarchi"
         ],
         "category": "immigrazione",
+        "partitions": {
+          "2026": 2465
+        },
+        "clean_rows": 2465,
         "last_run": {
-          "at": "2026-11-04T10:54:11.090447+00:00",
+          "at": "2026-11-29T21:04:02.722028+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/sbarchi_migranti_italia/2026/sbarchi_migranti_italia_2026_clean.parquet",
-          "multi_file": true
+          "multi_file": false
         },
         "columns": [
           {
@@ -20972,6 +21268,18 @@
           "notices"
         ],
         "category": "appalti",
+        "partitions": {
+          "2020": 37056,
+          "2021": 43815,
+          "2022": 44211,
+          "2023": 47882
+        },
+        "clean_rows": 172964,
+        "last_run": {
+          "at": "2026-11-29T22:09:43.924988+00:00",
+          "year": 2020,
+          "status": "SUCCESS"
+        },
         "location": {
           "type": "gcs",
           "path": "gs://dataciviclab-clean/ted_contract_notices/*/ted_contract_notices_*_clean.parquet",
@@ -20993,13 +21301,13 @@
           {
             "name": "anno_pubblicazione",
             "type": "INTEGER",
-            "role": "dimension",
+            "role": "metric",
             "description": "Anno di pubblicazione del bando"
           },
           {
             "name": "id_tipo_notice",
             "type": "INTEGER",
-            "role": "dimension",
+            "role": "metric",
             "description": "Tipo di notice (2=Contract Notice)"
           },
           {
@@ -21017,7 +21325,7 @@
           {
             "name": "flag_cancellato",
             "type": "BOOLEAN",
-            "role": "metric",
+            "role": "dimension",
             "description": "Bando cancellato"
           },
           {
@@ -21029,13 +21337,13 @@
           {
             "name": "future_can_id",
             "type": "BIGINT",
-            "role": "dimension",
+            "role": "metric",
             "description": "ID della future Contract Award Notice collegata"
           },
           {
             "name": "flag_future_can_estimated",
             "type": "BOOLEAN",
-            "role": "metric",
+            "role": "dimension",
             "description": "Future CAN ID \u00e8 stimato"
           },
           {
@@ -21096,7 +21404,7 @@
           {
             "name": "tipo_stazione_appaltante",
             "type": "INTEGER",
-            "role": "dimension",
+            "role": "metric",
             "description": "Tipo di stazione (codice: 1=Ministero, 3=Ente locale, ...)"
           },
           {
@@ -21210,7 +21518,7 @@
           {
             "name": "lotti_presentati",
             "type": "VARCHAR",
-            "role": "metric",
+            "role": "dimension",
             "description": "Lotti per cui sono state presentate offerte"
           },
           {
@@ -21363,6 +21671,9 @@
             "role": "dimension",
             "description": "Appalto ricorrente"
           }
+        ],
+        "mart_refs": [
+          "ted_contract_notices__mart_bandi_ue_italia"
         ]
       }
     ],
@@ -39691,12 +40002,12 @@
         "partitions": {
           "2024": 38166,
           "2025": 32687,
-          "2026": 28322
+          "2026": 28574
         },
-        "clean_rows": 99175,
+        "clean_rows": 99427,
         "last_run": {
-          "at": "2026-11-27T16:02:33.382917+00:00",
-          "year": 2026,
+          "at": "2026-11-29T14:58:31.191876+00:00",
+          "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
@@ -41600,11 +41911,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 1956
+          "2026": 1848
         },
-        "clean_rows": 1956,
+        "clean_rows": 1848,
         "last_run": {
-          "at": "2026-11-27T16:20:13.513277+00:00",
+          "at": "2026-11-29T15:16:06.182183+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -41776,11 +42087,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 7311
+          "2026": 7324
         },
-        "clean_rows": 7311,
+        "clean_rows": 7324,
         "last_run": {
-          "at": "2026-11-27T16:20:29.014571+00:00",
+          "at": "2026-11-29T15:16:17.084176+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -50466,7 +50777,7 @@
         },
         "clean_rows": 127805,
         "last_run": {
-          "at": "2026-11-25T14:58:37.918973+00:00",
+          "at": "2026-11-29T21:06:38.438442+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -50646,7 +50957,7 @@
         },
         "clean_rows": 6075430,
         "last_run": {
-          "at": "2026-11-25T14:58:42.482519+00:00",
+          "at": "2026-11-29T21:06:44.191403+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -50910,7 +51221,7 @@
         },
         "clean_rows": 326096,
         "last_run": {
-          "at": "2026-11-25T15:05:30.736123+00:00",
+          "at": "2026-11-29T21:14:17.287118+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -51056,7 +51367,7 @@
         },
         "clean_rows": 1189877,
         "last_run": {
-          "at": "2026-11-25T15:06:15.979646+00:00",
+          "at": "2026-11-29T21:15:03.705347+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -51143,7 +51454,8 @@
           }
         ],
         "mart_refs": [
-          "elezioni_europee__mart_voti_lista_comune"
+          "elezioni_europee__mart_partecipazione",
+          "elezioni_europee__mart_voti_per_lista"
         ]
       },
       {
@@ -51168,7 +51480,7 @@
         },
         "clean_rows": 3784837,
         "last_run": {
-          "at": "2026-11-25T15:06:22.242549+00:00",
+          "at": "2026-11-29T21:15:11.132967+00:00",
           "year": 2022,
           "status": "SUCCESS"
         },
@@ -51344,7 +51656,7 @@
         },
         "clean_rows": 393441,
         "last_run": {
-          "at": "2026-11-25T15:10:45.951369+00:00",
+          "at": "2026-11-29T21:19:58.823404+00:00",
           "year": 2011,
           "status": "SUCCESS"
         },
@@ -51504,7 +51816,7 @@
         },
         "clean_rows": 245528,
         "last_run": {
-          "at": "2026-11-25T15:08:40.156576+00:00",
+          "at": "2026-11-29T21:17:43.098834+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -51657,7 +51969,7 @@
         },
         "clean_rows": 1009965,
         "last_run": {
-          "at": "2026-11-25T15:10:00.794645+00:00",
+          "at": "2026-11-29T21:19:10.251678+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -51754,7 +52066,8 @@
           }
         ],
         "mart_refs": [
-          "elezioni_regionali__mart_voti_lista_comune"
+          "elezioni_regionali__mart_partecipazione",
+          "elezioni_regionali__mart_voti_per_lista"
         ]
       }
     ],
@@ -51784,7 +52097,7 @@
         },
         "clean_rows": 7894,
         "last_run": {
-          "at": "2026-11-25T14:58:21.664093+00:00",
+          "at": "2026-11-29T21:06:17.493522+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -51857,7 +52170,7 @@
         },
         "clean_rows": 7906,
         "last_run": {
-          "at": "2026-11-25T14:58:25.925304+00:00",
+          "at": "2026-11-29T21:06:22.440706+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -51934,7 +52247,7 @@
         },
         "clean_rows": 7898,
         "last_run": {
-          "at": "2026-11-25T14:58:29.314112+00:00",
+          "at": "2026-11-29T21:06:26.889403+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -52012,7 +52325,7 @@
         },
         "clean_rows": 7894,
         "last_run": {
-          "at": "2026-11-25T14:58:30.615059+00:00",
+          "at": "2026-11-29T21:06:28.416410+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -67971,7 +68284,7 @@
       ],
       "status": "published",
       "description": "Risultati europei 1979-2024: affluenza, liste e tendenze euroscettiche",
-      "source": "open-politica / Ministero dell'Interno",
+      "source": "open-elezioni / Ministero dell'Interno",
       "period": "1979-2024"
     },
     {
@@ -68003,9 +68316,9 @@
         "elezioni_regionali"
       ],
       "status": "published",
-      "description": "Presidenti e liste regionali 2018-2024: affluenza e risultati",
-      "source": "open-politica / Ministero dell'Interno",
-      "period": "2018-2024"
+      "description": "Presidenti e liste regionali dal 1970: affluenza e risultati, ultima tornata per ogni regione",
+      "source": "open-elezioni / Ministero dell'Interno",
+      "period": "1970-2025"
     },
     {
       "slug": "entrate-stato",
