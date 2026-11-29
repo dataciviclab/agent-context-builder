@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T05:56:09.424925",
+  "generated_at": "2026-11-29T15:12:59.297708",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -53,7 +53,7 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 21,
+  "open_prs": 25,
   "prs": [
     {
       "number": 38,
@@ -74,6 +74,27 @@
       "title": "feat(anac-cross): codice IPA della stazione appaltante (#13)",
       "repo": "appalti-pubblici",
       "url": "https://github.com/dataciviclab/appalti-pubblici/pull/19",
+      "category": "other"
+    },
+    {
+      "number": 317,
+      "title": "fix(elezioni-politiche): affluenza calcolata su un comune invece del totale",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/pull/317",
+      "category": "other"
+    },
+    {
+      "number": 316,
+      "title": "perf(loader): votazioni-camera \u221248% di payload, e voti-deputati deterministico",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/pull/316",
+      "category": "other"
+    },
+    {
+      "number": 315,
+      "title": "chore: non versionare observablehq.config.js (artefatto)",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/pull/315",
       "category": "other"
     },
     {
@@ -137,6 +158,13 @@
       "title": "feat(branding): marchio canonico nel pacchetto e tema allineato",
       "repo": "lab-connectors",
       "url": "https://github.com/dataciviclab/lab-connectors/pull/105",
+      "category": "other"
+    },
+    {
+      "number": 106,
+      "title": "feat(pipeline): identit\u00e0 client GCS nel run (DCL_CLIENT_NAME)",
+      "repo": "legal-graph",
+      "url": "https://github.com/dataciviclab/legal-graph/pull/106",
       "category": "other"
     },
     {
@@ -2559,15 +2587,15 @@
     }
   },
   "warnings": [
-    "Many open PRs: 21"
+    "Many open PRs: 25"
   ],
   "radar": {
     "available": true,
-    "generated_at": "2026-11-28T11:40:13.333437+00:00",
-    "probe_date": "2026-11-28",
+    "generated_at": "2026-11-29T11:51:10.517881+00:00",
+    "probe_date": "2026-11-29",
     "sources_total": 40,
-    "green": 35,
-    "yellow": 5,
+    "green": 36,
+    "yellow": 4,
     "red": 0,
     "persistent_red": 0,
     "sources": [
@@ -2589,10 +2617,10 @@
       },
       {
         "id": "inps",
-        "status": "YELLOW",
+        "status": "GREEN",
         "protocol": "ckan",
-        "http_code": "-",
-        "note": "Retry timeout/connection: Timeout (ReadTimeout)",
+        "http_code": "200",
+        "note": null,
         "red_streak": 0
       },
       {
@@ -2899,14 +2927,6 @@
         "protocol": "ckan",
         "http_code": "403",
         "note": null,
-        "red_streak": 0
-      },
-      {
-        "id": "inps",
-        "status": "YELLOW",
-        "protocol": "ckan",
-        "http_code": "-",
-        "note": "Retry timeout/connection: Timeout (ReadTimeout)",
         "red_streak": 0
       },
       {
