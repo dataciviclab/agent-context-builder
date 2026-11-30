@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-11-30T06:34:29.702195",
+  "generated_at": "2026-11-30T19:49:58.459650",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -167,7 +167,7 @@
       "role": "dati",
       "domain": "welfare-lavoro",
       "n_datasets": 51,
-      "n_published": 0,
+      "n_published": 1,
       "sources": [
         "eurostat"
       ],
@@ -226,7 +226,7 @@
       "sources": [
         "gazzetta_ufficiale"
       ],
-      "updated_at": "2026-11-29"
+      "updated_at": "2026-11-30"
     },
     "imprese-italia": {
       "description": "Demografia d'impresa italiana: stock, flussi, variazioni e specializzazione territoriale dal Registro delle Imprese",
@@ -535,12 +535,13 @@
       "url": "https://github.com/dataciviclab/partecipate-monitor",
       "role": "dati",
       "domain": "finanza-pubblica",
-      "n_datasets": 3,
+      "n_datasets": 4,
       "n_published": 1,
       "sources": [
+        "dataciviclab_composite",
         "mef_tesoro"
       ],
-      "updated_at": "2026-11-24"
+      "updated_at": "2026-11-30"
     },
     "patrimonio-territorio": {
       "description": "3,25 milioni di immobili pubblici, 100% georeferenziati. Quanto \u00e8 utilizzato, quanto \u00e8 abbandonato?",
@@ -5631,6 +5632,119 @@
           "op_cup_lab__mart_territorio",
           "op_cup_lab__mart_fonti",
           "op_cup_lab__mart_costi"
+        ]
+      },
+      {
+        "slug": "partecipate_entities",
+        "url_slug": "partecipate-entities",
+        "name": "Partecipate Entities",
+        "source_id": "dataciviclab_composite",
+        "period": {
+          "start": 2020,
+          "end": 2026
+        },
+        "registry_source": "partecipate-monitor",
+        "published": false,
+        "description": "Dimensione identit\u00e0 delle societ\u00e0 partecipate: una riga per CF, storia delle denominazioni. Entit\u00e0 e nomi 2020-2023; link 2020-2026 (ANAC/RNA) e snapshot 2026",
+        "tags": [
+          "finanza-pubblica",
+          "partecipate",
+          "identita",
+          "compose"
+        ],
+        "category": "finanza-pubblica",
+        "last_run": {
+          "at": "2026-11-30T19:38:24.963325+00:00",
+          "year": 2026,
+          "status": "SUCCESS"
+        },
+        "columns": [
+          {
+            "name": "cf",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "fiscal_code"
+          },
+          {
+            "name": "denominazione_corrente",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "forma_giuridica_corrente",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "stato_giuridico_corrente",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "anno_prima_osservazione",
+            "type": "INTEGER",
+            "role": "metric"
+          },
+          {
+            "name": "anno_ultima_osservazione",
+            "type": "INTEGER",
+            "role": "metric"
+          },
+          {
+            "name": "n_anni_osservati",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "n_denominazioni",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "n_enti_partecipanti_max",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "controllo_pubblico_ultimo",
+            "type": "BOOLEAN",
+            "role": "dimension"
+          },
+          {
+            "name": "controllo_dichiarato_ultimo",
+            "type": "BOOLEAN",
+            "role": "dimension"
+          },
+          {
+            "name": "regione_sede_corrente",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "divisione_ateco_corrente",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "stato_identificazione",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "fonte",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "anno_rilevazione",
+            "type": "INTEGER",
+            "role": "metric"
+          }
+        ],
+        "mart_refs": [
+          "partecipate_entities__mart_partecipate_entities",
+          "partecipate_entities__mart_entity_names",
+          "partecipate_entities__mart_entity_links"
         ]
       },
       {
@@ -24542,7 +24656,7 @@
           "end": 2024
         },
         "registry_source": "eurostat",
-        "published": false,
+        "published": true,
         "description": "Police-recorded offences by NUTS 3 region",
         "tags": [
           "giustizia",
@@ -31787,7 +31901,7 @@
         },
         "clean_rows": 51211,
         "last_run": {
-          "at": "2026-11-24T23:35:46.429717+00:00",
+          "at": "2026-11-30T19:36:12.732416+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -31905,7 +32019,7 @@
         },
         "clean_rows": 210145,
         "last_run": {
-          "at": "2026-11-24T23:36:20.772638+00:00",
+          "at": "2026-11-30T19:37:22.420254+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -32346,7 +32460,10 @@
           }
         ],
         "mart_refs": [
-          "mef_partecipazioni__mart_partecipate"
+          "mef_partecipazioni__mart_partecipate",
+          "mef_partecipazioni__mart_entity_panel",
+          "mef_partecipazioni__mart_participation_panel",
+          "mef_partecipazioni__mart_public_flows"
         ]
       },
       {
@@ -32377,7 +32494,7 @@
         },
         "clean_rows": 101534,
         "last_run": {
-          "at": "2026-11-24T23:36:49.762928+00:00",
+          "at": "2026-11-30T19:38:17.176862+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -40002,12 +40119,12 @@
         "partitions": {
           "2024": 38166,
           "2025": 32687,
-          "2026": 28574
+          "2026": 28616
         },
-        "clean_rows": 99427,
+        "clean_rows": 99469,
         "last_run": {
-          "at": "2026-11-29T14:58:31.191876+00:00",
-          "year": 2024,
+          "at": "2026-11-30T18:13:30.888076+00:00",
+          "year": 2026,
           "status": "SUCCESS"
         },
         "location": {
@@ -67362,6 +67479,7 @@
         "opencoesione_progetti_esteso",
         "opencoesione_soggetti",
         "opencup_progetti",
+        "partecipate_entities",
         "pil_intelligence",
         "pinqua",
         "pnrr_avanzamento_indicatori",
@@ -67389,7 +67507,7 @@
         "ted_contract_notices",
         "wb_financial"
       ],
-      "dataset_count": 171
+      "dataset_count": 172
     },
     {
       "slug": "sanita",
@@ -67899,6 +68017,7 @@
         "opencoesione_progetti_esteso",
         "opencoesione_soggetti",
         "opencup_progetti",
+        "partecipate_entities",
         "pil_intelligence",
         "pinqua",
         "pnrr_avanzamento_indicatori",
@@ -69389,7 +69508,8 @@
     "partecipate-monitor": [
       "mef_adempimenti",
       "mef_partecipazioni",
-      "mef_rappresentanti_partecipate"
+      "mef_rappresentanti_partecipate",
+      "partecipate_entities"
     ],
     "patrimonio-territorio": [
       "mef_patrimonio_detenzioni",
@@ -69600,6 +69720,7 @@
       "opencoesione_progetti_esteso",
       "opencoesione_soggetti",
       "opencup_progetti",
+      "partecipate_entities",
       "pil_intelligence",
       "pinqua",
       "pnrr_avanzamento_indicatori",
@@ -72634,7 +72755,7 @@
     },
     "eurostat_crime_nuts3": {
       "name": "Eurostat Crime Nuts3",
-      "published": false,
+      "published": true,
       "source_id": "eurostat",
       "registry_source": "eurostat",
       "domain": "giustizia",
@@ -78143,6 +78264,21 @@
         "partecipate"
       ],
       "description": null
+    },
+    "partecipate_entities": {
+      "name": "Partecipate Entities",
+      "published": false,
+      "source_id": "dataciviclab_composite",
+      "registry_source": "partecipate-monitor",
+      "domain": "finanza-pubblica",
+      "category": "finanza-pubblica",
+      "tags": [
+        "finanza-pubblica",
+        "partecipate",
+        "identita",
+        "compose"
+      ],
+      "description": "Dimensione identit\u00e0 delle societ\u00e0 partecipate: una riga per CF, storia delle denominazioni. Entit\u00e0 e nomi 2020-2023; link 2020-2026 (ANAC/RNA) e snapshot 2026"
     },
     "mef_patrimonio_detenzioni": {
       "name": "Mef Patrimonio Detenzioni",
