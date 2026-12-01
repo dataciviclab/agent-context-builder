@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-11-30T19:49:58.459650",
+  "generated_at": "2026-12-01T01:14:06.243441",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -319,12 +319,13 @@
       "url": "https://github.com/dataciviclab/oecd-benchmark",
       "role": "dati",
       "domain": "finanza-pubblica",
-      "n_datasets": 12,
+      "n_datasets": 13,
       "n_published": 0,
       "sources": [
+        "dataciviclab_composite",
         "oecd"
       ],
-      "updated_at": "2026-11-25"
+      "updated_at": "2026-11-30"
     },
     "open-aci": {
       "description": "Parco auto italiano aperto: immatricolazioni, radiazioni, stock e usato ACI.",
@@ -4093,6 +4094,131 @@
         "mart_refs": [
           "legal_texts__mart_legal_texts",
           "legal_texts__mart_legal_massime"
+        ]
+      },
+      {
+        "slug": "oecd_confronto",
+        "url_slug": "oecd-confronto",
+        "name": "Oecd Confronto",
+        "source_id": "dataciviclab_composite",
+        "period": {
+          "start": 1950,
+          "end": 2026
+        },
+        "registry_source": "oecd-benchmark",
+        "published": false,
+        "description": "Superficie di confronto internazionale OECD su tre grain (paese, regione, citt\u00e0) con schema unico: un indicatore per riga, tutte le geografie della fonte, aggregati dichiarati dalla fonte come righe esplicite. Chiave: (anno, ref_area, indicatore, dettaglio, misura, unita). Contratto in docs/BENCHMARK_CONTRACT.md. Le fette canoniche (quale misura, quale unita) sono quelle gia' deliberate in ciascun `mart_benchmark`, ma senza il filtro peer cablato: il peer set e' un filtro di lettura (support/peer_set.csv).\n",
+        "tags": [
+          "oecd",
+          "benchmark",
+          "confronto",
+          "internazionale",
+          "compose"
+        ],
+        "category": "benchmark",
+        "last_run": {
+          "at": "2026-11-30T21:27:34.266910+00:00",
+          "year": 2026,
+          "status": "SUCCESS"
+        },
+        "columns": [
+          {
+            "name": "anno",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "year"
+          },
+          {
+            "name": "ref_area",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "livello",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "ref_area_paese",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "territorio",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "indicatore",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "indicatore_code"
+          },
+          {
+            "name": "indicatore_label",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "dettaglio",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "dettaglio_label",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "misura",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "misura_label",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "unita",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "unita_label",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "unit_mult",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "valore",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "obs_status",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "aggregato",
+            "type": "BOOLEAN",
+            "role": "dimension"
+          },
+          {
+            "name": "fonte_dataset",
+            "type": "VARCHAR",
+            "role": "dimension"
+          }
+        ],
+        "mart_refs": [
+          "oecd_confronto__mart_confronto_paese",
+          "oecd_confronto__mart_confronto_regione",
+          "oecd_confronto__mart_confronto_citta"
         ]
       },
       {
@@ -42674,11 +42800,11 @@
         ],
         "category": "ambiente",
         "partitions": {
-          "2026": 3920
+          "2026": 193058
         },
-        "clean_rows": 3920,
+        "clean_rows": 193058,
         "last_run": {
-          "at": "2026-11-24T23:59:42.165032+00:00",
+          "at": "2026-11-30T21:19:21.647555+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42693,6 +42819,17 @@
             "type": "INTEGER",
             "role": "dimension",
             "semantic_type": "year"
+          },
+          {
+            "name": "ref_area",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "paese",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "country_code"
           },
           {
             "name": "inquinante",
@@ -42711,6 +42848,16 @@
           },
           {
             "name": "unita",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "unit_mult",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "obs_status",
             "type": "VARCHAR",
             "role": "dimension"
           },
@@ -42746,7 +42893,7 @@
         },
         "clean_rows": 328485,
         "last_run": {
-          "at": "2026-11-24T23:58:49.319085+00:00",
+          "at": "2026-11-30T21:18:33.092575+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42844,6 +42991,16 @@
             "role": "dimension"
           },
           {
+            "name": "unit_mult",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "obs_status",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
             "name": "valore",
             "type": "DOUBLE",
             "role": "metric"
@@ -42861,7 +43018,7 @@
         "source_id": "oecd",
         "period": {
           "start": 1950,
-          "end": 2015
+          "end": 2024
         },
         "registry_source": "oecd-benchmark",
         "published": false,
@@ -42873,11 +43030,11 @@
         ],
         "category": "ambiente",
         "partitions": {
-          "2026": 49
+          "2026": 4285
         },
-        "clean_rows": 49,
+        "clean_rows": 4285,
         "last_run": {
-          "at": "2026-11-24T23:59:43.934311+00:00",
+          "at": "2026-11-30T21:19:28.390155+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42894,6 +43051,17 @@
             "semantic_type": "year"
           },
           {
+            "name": "ref_area",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "paese",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "country_code"
+          },
+          {
             "name": "indicatore",
             "type": "VARCHAR",
             "role": "dimension",
@@ -42906,6 +43074,16 @@
           },
           {
             "name": "unita",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "unit_mult",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "obs_status",
             "type": "VARCHAR",
             "role": "dimension"
           },
@@ -42944,7 +43122,7 @@
         },
         "clean_rows": 57331,
         "last_run": {
-          "at": "2026-11-24T23:59:46.729220+00:00",
+          "at": "2026-11-30T21:19:33.231337+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42996,6 +43174,16 @@
             "role": "dimension"
           },
           {
+            "name": "unit_mult",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "obs_status",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
             "name": "valore",
             "type": "DOUBLE",
             "role": "metric"
@@ -43031,7 +43219,7 @@
         },
         "clean_rows": 1592640,
         "last_run": {
-          "at": "2026-11-24T23:59:50.004264+00:00",
+          "at": "2026-11-30T21:19:38.494427+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43083,6 +43271,16 @@
             "role": "dimension"
           },
           {
+            "name": "unit_mult",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "obs_status",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
             "name": "valore",
             "type": "DOUBLE",
             "role": "metric"
@@ -43112,11 +43310,11 @@
         ],
         "category": "ambiente",
         "partitions": {
-          "2026": 1150
+          "2026": 46264
         },
-        "clean_rows": 1150,
+        "clean_rows": 46264,
         "last_run": {
-          "at": "2026-11-24T23:59:45.166935+00:00",
+          "at": "2026-11-30T21:19:30.199794+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43133,6 +43331,17 @@
             "semantic_type": "year"
           },
           {
+            "name": "ref_area",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "paese",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "country_code"
+          },
+          {
             "name": "indicatore",
             "type": "VARCHAR",
             "role": "dimension",
@@ -43145,6 +43354,16 @@
           },
           {
             "name": "unita",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "unit_mult",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "obs_status",
             "type": "VARCHAR",
             "role": "dimension"
           },
@@ -43180,7 +43399,7 @@
         },
         "clean_rows": 2466028,
         "last_run": {
-          "at": "2026-11-25T00:00:51.538061+00:00",
+          "at": "2026-11-30T21:20:39.721229+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43308,6 +43527,16 @@
             "role": "dimension"
           },
           {
+            "name": "unit_mult",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "obs_status",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
             "name": "valore",
             "type": "DOUBLE",
             "role": "metric"
@@ -43341,7 +43570,7 @@
         },
         "clean_rows": 966741,
         "last_run": {
-          "at": "2026-11-25T00:02:30.904945+00:00",
+          "at": "2026-11-30T21:24:17.524271+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43419,6 +43648,16 @@
             "role": "dimension"
           },
           {
+            "name": "unit_mult",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "obs_status",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
             "name": "valore",
             "type": "DOUBLE",
             "role": "metric"
@@ -43456,7 +43695,7 @@
         },
         "clean_rows": 4669,
         "last_run": {
-          "at": "2026-11-25T00:03:05.876788+00:00",
+          "at": "2026-11-30T21:25:32.244180+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43511,6 +43750,16 @@
             "role": "dimension"
           },
           {
+            "name": "unit_mult",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "obs_status",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
             "name": "valore",
             "type": "DOUBLE",
             "role": "metric"
@@ -43544,7 +43793,7 @@
         },
         "clean_rows": 1496211,
         "last_run": {
-          "at": "2026-11-25T00:03:08.123505+00:00",
+          "at": "2026-11-30T21:25:34.617966+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43617,6 +43866,11 @@
             "role": "dimension"
           },
           {
+            "name": "unit_mult",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
             "name": "obs_status",
             "type": "VARCHAR",
             "role": "dimension"
@@ -43655,7 +43909,7 @@
         },
         "clean_rows": 123968,
         "last_run": {
-          "at": "2026-11-25T00:04:22.558698+00:00",
+          "at": "2026-11-30T21:27:11.465040+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43743,6 +43997,16 @@
             "role": "dimension"
           },
           {
+            "name": "unit_mult",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "obs_status",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
             "name": "valore",
             "type": "DOUBLE",
             "role": "metric"
@@ -43771,11 +44035,11 @@
         ],
         "category": "economia",
         "partitions": {
-          "2026": 323703
+          "2026": 323721
         },
-        "clean_rows": 323703,
+        "clean_rows": 323721,
         "last_run": {
-          "at": "2026-11-25T00:04:28.096002+00:00",
+          "at": "2026-11-30T21:27:17.706895+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43859,6 +44123,16 @@
           },
           {
             "name": "unita_label",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "unit_mult",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "obs_status",
             "type": "VARCHAR",
             "role": "dimension"
           },
@@ -69260,6 +69534,7 @@
     ],
     "oecd-benchmark": [
       "oecd_air_emissions",
+      "oecd_confronto",
       "oecd_education_attainment",
       "oecd_forest",
       "oecd_fua_economy",
@@ -74837,6 +75112,22 @@
         "oecd"
       ],
       "description": null
+    },
+    "oecd_confronto": {
+      "name": "Oecd Confronto",
+      "published": false,
+      "source_id": "dataciviclab_composite",
+      "registry_source": "oecd-benchmark",
+      "domain": null,
+      "category": "benchmark",
+      "tags": [
+        "oecd",
+        "benchmark",
+        "confronto",
+        "internazionale",
+        "compose"
+      ],
+      "description": "Superficie di confronto internazionale OECD su tre grain (paese, regione, citt\u00e0) con schema unico: un indicatore per riga, tutte le geografie della fonte, aggregati dichiarati dalla fonte come righe esplicite. Chiave: (anno, ref_area, indicatore, dettaglio, misura, unita). Contratto in docs/BENCHMARK_CONTRACT.md. Le fette canoniche (quale misura, quale unita) sono quelle gia' deliberate in ciascun `mart_benchmark`, ma senza il filtro peer cablato: il peer set e' un filtro di lettura (support/peer_set.csv).\n"
     },
     "oecd_education_attainment": {
       "name": "Oecd Education Attainment",

@@ -1,10 +1,10 @@
 # Session Bootstrap
 
-**Generated**: 2026-11-30T19:49:58.459650
+**Generated**: 2026-12-01T01:14:06.243441
 
 ## Stato
 
-Radar: 40 fonti GREEN 35 · Registry: 44 repo · 564 dataset
+Radar: 40 fonti GREEN 35 · Registry: 44 repo · 565 dataset
 
 ## Richiede attenzione
 
@@ -13,7 +13,7 @@ Radar: 40 fonti GREEN 35 · Registry: 44 repo · 564 dataset
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
 - [PR] debito-pubblico-intelligence#32: ci: config check sui soli dataset cambiati in PR
-- [PR] 1 dependabot bump (skipped)
+- [PR] 2 dependabot bump (skipped)
 
 ## Analisi pubbliche (45)
 
