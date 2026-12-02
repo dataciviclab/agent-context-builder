@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-01T01:14:06.243441",
+  "generated_at": "2026-12-02T01:24:32.736289",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -104,7 +104,7 @@
         "sedia",
         "ted"
       ],
-      "updated_at": "2026-11-29"
+      "updated_at": "2026-12-01"
     },
     "dcl-bologna": {
       "description": "Bologna in dati \u2014 analisi e dataset aperti sul Comune di Bologna.",
@@ -166,12 +166,13 @@
       "url": "https://github.com/dataciviclab/eurostat",
       "role": "dati",
       "domain": "welfare-lavoro",
-      "n_datasets": 51,
+      "n_datasets": 52,
       "n_published": 1,
       "sources": [
+        "dataciviclab_composite",
         "eurostat"
       ],
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-01"
     },
     "filiere-agroalimentari": {
       "description": "Prezzi, redditi e aiuti della filiera agroalimentare italiana",
@@ -264,7 +265,7 @@
       "sources": [
         "inpa_reclutamento"
       ],
-      "updated_at": "2026-11-29"
+      "updated_at": "2026-11-30"
     },
     "italia-corpus": {
       "description": "La legislazione italiana a portata di ricerca \u2014 20.807 atti (22.409 espressioni) da Normattiva in formato aperto.",
@@ -276,7 +277,7 @@
       "sources": [
         "italia_corpus"
       ],
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-11-30"
     },
     "italia-dipendenze": {
       "description": "Quanto dipende l'Italia dall'estero per le risorse che tiene in funzione?",
@@ -312,7 +313,7 @@
       "sources": [
         "dataciviclab_composite"
       ],
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-11-30"
     },
     "oecd-benchmark": {
       "description": "Dataset OECD per benchmark internazionale: emissioni, PIL, salute, istruzione, lavoro, fisco",
@@ -2913,6 +2914,140 @@
         ]
       },
       {
+        "slug": "eurostat_confronto",
+        "url_slug": "eurostat-confronto",
+        "name": "Eurostat Confronto",
+        "source_id": "dataciviclab_composite",
+        "period": {
+          "start": 1980,
+          "end": 2025
+        },
+        "registry_source": "eurostat",
+        "published": false,
+        "description": "Superficie di confronto Eurostat sul grain regionale: un indicatore per riga, tutti i livelli NUTS della fonte, benchmark gia' calcolato dalla fonte come colonne esplicite. Pilota sui 10 dataset con lo schema core identico (17 colonne). Contratto in docs/CONFRONTO_CONTRACT.md.\n",
+        "tags": [
+          "eurostat",
+          "confronto",
+          "regioni",
+          "compose",
+          "benchmark"
+        ],
+        "category": "benchmark",
+        "last_run": {
+          "at": "2026-12-01T12:07:09.954245+00:00",
+          "year": 2026,
+          "status": "SUCCESS"
+        },
+        "columns": [
+          {
+            "name": "anno",
+            "type": "BIGINT",
+            "role": "dimension",
+            "semantic_type": "year"
+          },
+          {
+            "name": "geo",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "nuts_code"
+          },
+          {
+            "name": "livello",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "ref_area_paese",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "territorio",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "indicatore",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "indicatore_code"
+          },
+          {
+            "name": "indicatore_label",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "dettaglio",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "dettaglio_label",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "unita",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "unita_label",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "valore",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "obs_status",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "aggregato",
+            "type": "BOOLEAN",
+            "role": "dimension"
+          },
+          {
+            "name": "media_ue",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "media_paese",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "percentile_ue",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "rank_nazionale",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "distanza_media_ue_pct",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "fonte_dataset",
+            "type": "VARCHAR",
+            "role": "dimension"
+          }
+        ],
+        "mart_refs": [
+          "eurostat_confronto__mart_confronto_geo"
+        ]
+      },
+      {
         "slug": "filiere_valore_aggiunto",
         "url_slug": "filiere-valore-aggiunto",
         "name": "Filiere Valore Aggiunto",
@@ -4018,10 +4153,159 @@
         ],
         "category": "normativa",
         "last_run": {
-          "at": "2026-11-27T22:36:40.846774+00:00",
+          "at": "2026-11-30T18:51:30.008504+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
+        "columns": [
+          {
+            "name": "id",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "tipo",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "data",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "numero",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "title",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "collezione",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "source_filename",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "source",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "anno",
+            "type": "BIGINT",
+            "role": "dimension",
+            "semantic_type": "year"
+          },
+          {
+            "name": "length_chars",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "length_words",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "celex",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "codice_redazionale",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "stato",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "country_code"
+          },
+          {
+            "name": "materia",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "qualita_score",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "sunsetting_score",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "eiv",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "vigenza_fonte",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "assertion_type",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "method",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "evidence_kind",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "evidence_locator",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "conf_identity",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "conf_extraction",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "conf_semantic",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "conf_temporal",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "review_status",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "snapshot_id",
+            "type": "VARCHAR",
+            "role": "dimension"
+          }
+        ],
         "mart_refs": [
           "legal_graph__mart_legal_nodes",
           "legal_graph__mart_legal_edges",
@@ -4057,10 +4341,27 @@
         ],
         "category": "normativa",
         "last_run": {
-          "at": "2026-11-27T22:38:41.466163+00:00",
+          "at": "2026-11-30T18:54:21.321312+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
+        "columns": [
+          {
+            "name": "id",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "term",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "weight",
+            "type": "DOUBLE",
+            "role": "metric"
+          }
+        ],
         "mart_refs": [
           "legal_index__mart_legal_search_terms"
         ]
@@ -4087,10 +4388,42 @@
         ],
         "category": "normativa",
         "last_run": {
-          "at": "2026-11-27T22:38:31.075358+00:00",
+          "at": "2026-11-30T18:54:05.972593+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
+        "columns": [
+          {
+            "name": "id",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "kind",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "title",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "testo",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "dispositivo",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "ecli",
+            "type": "VARCHAR",
+            "role": "dimension"
+          }
+        ],
         "mart_refs": [
           "legal_texts__mart_legal_texts",
           "legal_texts__mart_legal_massime"
@@ -11405,11 +11738,11 @@
         ],
         "category": "normativa",
         "partitions": {
-          "2026": 20812
+          "2026": 20815
         },
-        "clean_rows": 20812,
+        "clean_rows": 20815,
         "last_run": {
-          "at": "2026-11-26T13:55:49.221003+00:00",
+          "at": "2026-11-30T14:46:26.494074+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -11525,11 +11858,11 @@
         ],
         "category": "normativa",
         "partitions": {
-          "2026": 384951
+          "2026": 385063
         },
-        "clean_rows": 384951,
+        "clean_rows": 385063,
         "last_run": {
-          "at": "2026-11-26T13:55:49.909082+00:00",
+          "at": "2026-11-30T14:46:27.115245+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -11620,7 +11953,7 @@
         },
         "clean_rows": 171,
         "last_run": {
-          "at": "2026-11-26T13:55:52.024760+00:00",
+          "at": "2026-11-30T14:46:28.988432+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -11738,11 +12071,11 @@
         ],
         "category": "normativa",
         "partitions": {
-          "2026": 205133
+          "2026": 205136
         },
-        "clean_rows": 205133,
+        "clean_rows": 205136,
         "last_run": {
-          "at": "2026-11-26T13:55:52.592861+00:00",
+          "at": "2026-11-30T14:46:29.504457+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -11885,7 +12218,7 @@
         },
         "clean_rows": 2672,
         "last_run": {
-          "at": "2026-11-26T13:55:54.154153+00:00",
+          "at": "2026-11-30T14:46:30.889012+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12031,11 +12364,11 @@
         ],
         "category": "normativa",
         "partitions": {
-          "2026": 22412
+          "2026": 22415
         },
-        "clean_rows": 22412,
+        "clean_rows": 22415,
         "last_run": {
-          "at": "2026-11-26T13:55:54.780261+00:00",
+          "at": "2026-11-30T14:46:31.446363+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12283,11 +12616,11 @@
         ],
         "category": "normativa",
         "partitions": {
-          "2026": 400822
+          "2026": 400951
         },
-        "clean_rows": 400822,
+        "clean_rows": 400951,
         "last_run": {
-          "at": "2026-11-26T13:55:55.596724+00:00",
+          "at": "2026-11-30T14:46:32.276996+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12463,11 +12796,11 @@
         ],
         "category": "normativa",
         "partitions": {
-          "2026": 22412
+          "2026": 22415
         },
-        "clean_rows": 22412,
+        "clean_rows": 22415,
         "last_run": {
-          "at": "2026-11-26T13:55:58.310821+00:00",
+          "at": "2026-11-30T14:46:34.671363+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -20352,11 +20685,11 @@
         ],
         "category": "energia",
         "partitions": {
-          "2026": 6936
+          "2026": 6944
         },
-        "clean_rows": 6936,
+        "clean_rows": 6944,
         "last_run": {
-          "at": "2026-11-29T20:47:46.799240+00:00",
+          "at": "2026-12-01T17:49:17.482876+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42154,11 +42487,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 1848
+          "2026": 1863
         },
-        "clean_rows": 1848,
+        "clean_rows": 1863,
         "last_run": {
-          "at": "2026-11-29T15:16:06.182183+00:00",
+          "at": "2026-11-30T18:40:25.745880+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42330,11 +42663,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 7324
+          "2026": 7366
         },
-        "clean_rows": 7324,
+        "clean_rows": 7366,
         "last_run": {
-          "at": "2026-11-29T15:16:17.084176+00:00",
+          "at": "2026-11-30T18:40:39.957342+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -69384,6 +69717,7 @@
       "eurostat_area_nuts3",
       "eurostat_bd_hgnace2_r3_nuts3",
       "eurostat_business_demography_nuts3",
+      "eurostat_confronto",
       "eurostat_crime_nuts3",
       "eurostat_cultural_employment_nuts2",
       "eurostat_demo_balance_nuts3",
@@ -73027,6 +73361,22 @@
         "nuts3"
       ],
       "description": "Business demography by size class and NUTS 3 region"
+    },
+    "eurostat_confronto": {
+      "name": "Eurostat Confronto",
+      "published": false,
+      "source_id": "dataciviclab_composite",
+      "registry_source": "eurostat",
+      "domain": null,
+      "category": "benchmark",
+      "tags": [
+        "eurostat",
+        "confronto",
+        "regioni",
+        "compose",
+        "benchmark"
+      ],
+      "description": "Superficie di confronto Eurostat sul grain regionale: un indicatore per riga, tutti i livelli NUTS della fonte, benchmark gia' calcolato dalla fonte come colonne esplicite. Pilota sui 10 dataset con lo schema core identico (17 colonne). Contratto in docs/CONFRONTO_CONTRACT.md.\n"
     },
     "eurostat_crime_nuts3": {
       "name": "Eurostat Crime Nuts3",
