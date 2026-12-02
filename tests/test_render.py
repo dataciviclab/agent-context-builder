@@ -704,3 +704,27 @@ def test_topic_index_published_includes_schede():
     rows = {d["slug"]: d for v in result["datasets"].values() for d in v}
     assert rows["istat_pil_territoriale"]["published"] is True
     assert rows["senza_pagina"]["published"] is False
+
+
+def test_bootstrap_surfaces_unknown_so_signal_contract():
+    """Un signal_type non riconosciuto compare come warning actionable."""
+    raw = json.dumps(
+        {
+            "captured_at": "2026-12-02",
+            "sources_checked": 1,
+            "signals": [
+                {
+                    "source": "anac",
+                    "protocol": "ckan",
+                    "signal_type": "validated_metrics",
+                    "result": "stale",
+                    "detail": "70 item stale",
+                    "suggested_action": "verificare",
+                }
+            ],
+        }
+    )
+    bootstrap = _r(_cfg(), gh=make_github_mock(raw_file=raw)).render_session_bootstrap()
+
+    assert "contratto segnali SO non riconosciuto" in bootstrap
+    assert "validated_metrics" in bootstrap

@@ -128,11 +128,17 @@ Leggere sempre il campo `detail` per il contesto specifico del segnale.
 
 `source-observatory` usa un formato precedente allo standard (`catalog_signals.json`).
 ACB mantiene un parser dedicato (`signals.py::parse_source_observatory_signals`)
-che mappa il vecchio formato sul modello interno.
+che mappa il formato sul modello interno.
 
-Migrazione pianificata con SO #117: `catalog_signals.json` resta solo drift/inventory,
-mentre la salute pura della connettività vive in `radar_summary.json`.
-Fino ad allora il parser legacy rimane.
+Il parser riconosce l'enum legacy (`KNOWN_SIGNAL_TYPES`). Un `signal_type` non
+riconosciuto **non viene ignorato in silenzio**: finisce in
+`workspace_triage.source_health.unknown_signal_types` e produce un warning
+`[Fonte] contratto segnali SO non riconosciuto` nel `session_bootstrap`.
+Il campo `metric_value` viene preservato.
+
+La migrazione del produttore SO è in corso: finché `catalog_signals.json` usa
+tipi nuovi, ACB li segnala come contratto non allineato invece di mostrare zero
+alert.
 
 ---
 

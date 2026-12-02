@@ -318,3 +318,50 @@ def test_registry_non_list_datasets():
     # handled it, but the new model expects valid input.
     with pytest.raises(AttributeError):
         Registry.from_dict(data)
+
+
+@pytest.mark.contract
+def test_unknown_signal_type_is_reported_not_silently_ignored():
+    """Un signal_type nuovo non deve produrre zero alert in silenzio."""
+    raw = _sample_json(
+        [
+            {
+                "source": "anac",
+                "protocol": "ckan",
+                "signal_type": "validated_metrics",
+                "result": "stale",
+                "detail": "70 item stale",
+                "suggested_action": "verificare",
+                "metric_value": 70,
+            }
+        ]
+    )
+    so = parse_source_observatory_signals(raw)
+
+    assert so.drift_alerts == []
+    assert so.unknown_signal_types == ("validated_metrics",)
+
+
+@pytest.mark.pure_unit
+def test_known_signal_types_have_no_unknown_warning():
+    so = parse_source_observatory_signals(_sample_json())
+    assert so.unknown_signal_types == ()
+
+
+@pytest.mark.pure_unit
+def test_metric_value_is_preserved():
+    raw = _sample_json(
+        [
+            {
+                "source": "inps",
+                "protocol": "ckan",
+                "signal_type": "inventory change",
+                "result": "inventory change",
+                "detail": "Delta",
+                "suggested_action": "review",
+                "metric_value": 12,
+            }
+        ]
+    )
+    so = parse_source_observatory_signals(raw)
+    assert so.signals[0].metric_value == 12

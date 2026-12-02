@@ -21,7 +21,13 @@ Pubblicato su branch `context`. Consumato da `lab-dashboard` e agenti MCP.
     "sources": [{"id": "...", "status": "GREEN", "protocol": "..."}],
     "unhealthy": [{"id": "...", "status": "RED", "note": "..."}]
   },
-  "source_health": {"available": true, "sources_checked": 36, "regressions": [], "alerts": []},
+  "source_health": {
+    "available": true,
+    "sources_checked": 36,
+    "unknown_signal_types": [],
+    "regressions": [],
+    "alerts": []
+  },
   "pipeline_state": {"available": true, "summary": {"total": 0, "by_status": {}}, "actionable": []},
   "registry_summary": [
     {

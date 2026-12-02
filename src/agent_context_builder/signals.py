@@ -25,6 +25,20 @@ from lab_connectors.registry import (  # noqa: F401
 DIRegistry = Registry
 
 
+KNOWN_SIGNAL_TYPES = frozenset(
+    {
+        "inventory change",
+        "structural drift",
+        "missing_data",
+        "endpoint unstable",
+        "follow-up candidate",
+        "no signal",
+        "csv_magnet",
+        "low signal",
+    }
+)
+
+
 @dataclass
 class SourceSignal:
     """Single source health signal from source-observatory."""
@@ -35,6 +49,7 @@ class SourceSignal:
     result: str
     detail: str
     suggested_action: str
+    metric_value: int | None = None
 
 
 @dataclass
@@ -44,6 +59,7 @@ class SourceObservatorySignals:
     captured_at: str
     sources_checked: int
     signals: list[SourceSignal] = field(default_factory=list)
+    unknown_signal_types: tuple[str, ...] = ()
 
     @property
     def regressions(self) -> list[SourceSignal]:
@@ -81,14 +97,25 @@ def parse_source_observatory_signals(raw: str) -> SourceObservatorySignals:
             result=s.get("result", ""),
             detail=s.get("detail", ""),
             suggested_action=s.get("suggested_action", ""),
+            metric_value=s.get("metric_value"),
         )
         for s in data.get("signals", [])
     ]
+    unknown = tuple(
+        sorted(
+            {
+                signal.signal_type
+                for signal in signals
+                if signal.signal_type and signal.signal_type not in KNOWN_SIGNAL_TYPES
+            }
+        )
+    )
 
     return SourceObservatorySignals(
         captured_at=data.get("captured_at", "unknown"),
         sources_checked=data.get("sources_checked", len(signals)),
         signals=signals,
+        unknown_signal_types=unknown,
     )
 
 
