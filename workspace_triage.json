@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T09:53:51.110182",
+  "generated_at": "2026-12-03T12:19:02.543939",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -53,7 +53,7 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 14,
+  "open_prs": 12,
   "prs": [
     {
       "number": 20,
@@ -67,13 +67,6 @@
       "title": "feat(anac-cross): codice IPA della stazione appaltante (#13)",
       "repo": "appalti-pubblici",
       "url": "https://github.com/dataciviclab/appalti-pubblici/pull/19",
-      "category": "other"
-    },
-    {
-      "number": 323,
-      "title": "feat(contenuti): contenuti istituzionali, guide da Markdown autorizzato e verifica della mappa URL (U-04)",
-      "repo": "data-explorer",
-      "url": "https://github.com/dataciviclab/data-explorer/pull/323",
       "category": "other"
     },
     {
@@ -130,13 +123,6 @@
       "title": "feat(compose): finanziamento universitario (SIOPE + BDAP)",
       "repo": "open-mur",
       "url": "https://github.com/dataciviclab/open-mur/pull/21",
-      "category": "other"
-    },
-    {
-      "number": 130,
-      "title": "chore(compose): raw.enabled=false per atti, persone, senato-corpus",
-      "repo": "open-politica",
-      "url": "https://github.com/dataciviclab/open-politica/pull/130",
       "category": "other"
     },
     {
@@ -2510,7 +2496,7 @@
     }
   },
   "warnings": [
-    "Many open PRs: 15"
+    "Many open PRs: 13"
   ],
   "radar": {
     "available": true,
@@ -2896,13 +2882,173 @@
   },
   "source_health": {
     "available": true,
-    "captured_at": "2026-12-03T00:02:39+00:00",
+    "captured_at": "2026-12-03T12:00:15+00:00",
     "sources_checked": 41,
-    "unknown_signal_types": [
-      "validated_metrics"
+    "unknown_signal_types": [],
+    "regressions": [
+      {
+        "source": "aci",
+        "protocol": "ckan",
+        "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%; readiness=0.4",
+        "suggested_action": "verify used items"
+      },
+      {
+        "source": "adm_opendata",
+        "protocol": "ckan",
+        "detail": "verdict=NO_DATA",
+        "suggested_action": "run inventory/validate"
+      },
+      {
+        "source": "anac",
+        "protocol": "ckan",
+        "detail": "verdict=NO_DATA",
+        "suggested_action": "run inventory/validate"
+      },
+      {
+        "source": "lavoro_opendata",
+        "protocol": "ckan",
+        "detail": "verdict=UNREACHABLE; items=83; probed=83; reachable=0.0%; readiness=1.0",
+        "suggested_action": "verify used items"
+      },
+      {
+        "source": "mit_opendata",
+        "protocol": "ckan",
+        "detail": "verdict=UNREACHABLE; items=71; probed=56; reachable=0.0%; readiness=0.9",
+        "suggested_action": "verify used items"
+      },
+      {
+        "source": "mur_ustat",
+        "protocol": "ckan",
+        "detail": "verdict=STALE; items=70; probed=17; reachable=0.0%; readiness=1.0",
+        "suggested_action": "refresh inventory"
+      },
+      {
+        "source": "openbdap",
+        "protocol": "ckan",
+        "detail": "verdict=NO_DATA",
+        "suggested_action": "run inventory/validate"
+      },
+      {
+        "source": "opencoesione",
+        "protocol": "html",
+        "detail": "verdict=STALE; items=561; probed=248; reachable=12.1%; readiness=1.0",
+        "suggested_action": "refresh inventory"
+      }
     ],
-    "regressions": [],
-    "alerts": []
+    "alerts": [
+      {
+        "source": "aci",
+        "protocol": "ckan",
+        "signal_type": "missing_data",
+        "result": "regressione",
+        "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%; readiness=0.4",
+        "suggested_action": "verify used items"
+      },
+      {
+        "source": "adm_opendata",
+        "protocol": "ckan",
+        "signal_type": "missing_data",
+        "result": "regressione",
+        "detail": "verdict=NO_DATA",
+        "suggested_action": "run inventory/validate"
+      },
+      {
+        "source": "agcm",
+        "protocol": "ckan",
+        "signal_type": "inventory change",
+        "result": "inventory change",
+        "detail": "verdict=INVENTORY_CHANGED; items=1141; probed=1086; reachable=0.5%; readiness=1.0",
+        "suggested_action": "review inventory changes"
+      },
+      {
+        "source": "anac",
+        "protocol": "ckan",
+        "signal_type": "missing_data",
+        "result": "regressione",
+        "detail": "verdict=NO_DATA",
+        "suggested_action": "run inventory/validate"
+      },
+      {
+        "source": "covip",
+        "protocol": "html",
+        "signal_type": "inventory change",
+        "result": "inventory change",
+        "detail": "verdict=INVENTORY_CHANGED; items=18; probed=1; reachable=0.0%; readiness=1.0",
+        "suggested_action": "review inventory changes"
+      },
+      {
+        "source": "inps",
+        "protocol": "ckan",
+        "signal_type": "inventory change",
+        "result": "inventory change",
+        "detail": "verdict=INVENTORY_CHANGED; items=2517; probed=1814; reachable=99.0%; readiness=9.9",
+        "suggested_action": "review inventory changes"
+      },
+      {
+        "source": "istat_sdmx",
+        "protocol": "sdmx",
+        "signal_type": "inventory change",
+        "result": "inventory change",
+        "detail": "verdict=INVENTORY_CHANGED; items=5051; probed=3662; reachable=0.0%",
+        "suggested_action": "review inventory changes"
+      },
+      {
+        "source": "lavoro_opendata",
+        "protocol": "ckan",
+        "signal_type": "missing_data",
+        "result": "regressione",
+        "detail": "verdict=UNREACHABLE; items=83; probed=83; reachable=0.0%; readiness=1.0",
+        "suggested_action": "verify used items"
+      },
+      {
+        "source": "mim_opendata",
+        "protocol": "html",
+        "signal_type": "inventory change",
+        "result": "inventory change",
+        "detail": "verdict=INVENTORY_CHANGED; items=376; probed=28; reachable=100.0%; readiness=9.0",
+        "suggested_action": "review inventory changes"
+      },
+      {
+        "source": "mimit_rna",
+        "protocol": "ckan",
+        "signal_type": "inventory change",
+        "result": "inventory change",
+        "detail": "verdict=INVENTORY_CHANGED; items=398; probed=43; reachable=0.0%",
+        "suggested_action": "review inventory changes"
+      },
+      {
+        "source": "mit_opendata",
+        "protocol": "ckan",
+        "signal_type": "missing_data",
+        "result": "regressione",
+        "detail": "verdict=UNREACHABLE; items=71; probed=56; reachable=0.0%; readiness=0.9",
+        "suggested_action": "verify used items"
+      },
+      {
+        "source": "mur_ustat",
+        "protocol": "ckan",
+        "signal_type": "missing_data",
+        "result": "regressione",
+        "detail": "verdict=STALE; items=70; probed=17; reachable=0.0%; readiness=1.0",
+        "suggested_action": "refresh inventory"
+      },
+      {
+        "source": "openbdap",
+        "protocol": "ckan",
+        "signal_type": "missing_data",
+        "result": "regressione",
+        "detail": "verdict=NO_DATA",
+        "suggested_action": "run inventory/validate"
+      },
+      {
+        "source": "opencoesione",
+        "protocol": "html",
+        "signal_type": "missing_data",
+        "result": "regressione",
+        "detail": "verdict=STALE; items=561; probed=248; reachable=12.1%; readiness=1.0",
+        "suggested_action": "refresh inventory"
+      }
+    ]
   },
   "pipeline_state": {
     "available": true,
@@ -3350,7 +3496,7 @@
       "repo": "open-politica",
       "available": true,
       "source_repo": "dataciviclab/open-politica",
-      "updated_at": "2026-11-26",
+      "updated_at": "2026-12-03",
       "datasets": 36,
       "marts": 71,
       "checks": 0,
