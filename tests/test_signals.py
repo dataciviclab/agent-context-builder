@@ -365,3 +365,42 @@ def test_metric_value_is_preserved():
     )
     so = parse_source_observatory_signals(raw)
     assert so.signals[0].metric_value == 12
+
+
+@pytest.mark.pure_unit
+def test_metric_value_is_normalized():
+    """metric_value accetta int, float e stringa numerica; il resto è None."""
+    raw = _sample_json(
+        [
+            {
+                "source": "anac",
+                "protocol": "ckan",
+                "signal_type": "no signal",
+                "result": "stabile",
+                "detail": "",
+                "suggested_action": "nessuna",
+                "metric_value": "70",
+            },
+            {
+                "source": "agcm",
+                "protocol": "ckan",
+                "signal_type": "no signal",
+                "result": "stabile",
+                "detail": "",
+                "suggested_action": "nessuna",
+                "metric_value": 12.8,
+            },
+            {
+                "source": "mur",
+                "protocol": "ckan",
+                "signal_type": "no signal",
+                "result": "stabile",
+                "detail": "",
+                "suggested_action": "nessuna",
+                "metric_value": "n/a",
+            },
+        ]
+    )
+    so = parse_source_observatory_signals(raw)
+
+    assert [s.metric_value for s in so.signals] == [70, 12, None]

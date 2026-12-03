@@ -136,9 +136,13 @@ riconosciuto **non viene ignorato in silenzio**: finisce in
 `[Fonte] contratto segnali SO non riconosciuto` nel `session_bootstrap`.
 Il campo `metric_value` viene preservato.
 
-La migrazione del produttore SO è in corso: finché `catalog_signals.json` usa
-tipi nuovi, ACB li segnala come contratto non allineato invece di mostrare zero
-alert.
+La migrazione del produttore SO è tracciata in
+[source-observatory#117](https://github.com/dataciviclab/source-observatory/issues/117)
+(chiusa: health delegata a `radar_summary.json`, drift/inventory in
+`catalog_signals.json`). L'allineamento dei `signal_type` è il follow-up H2a,
+non ancora tracciato come issue pubblica. Finché `catalog_signals.json` usa
+tipi nuovi (`validated_metrics` oggi), ACB li segnala come contratto non
+allineato invece di mostrare zero alert.
 
 ---
 

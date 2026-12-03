@@ -25,6 +25,12 @@ from lab_connectors.registry import (  # noqa: F401
 DIRegistry = Registry
 
 
+# Enum legacy di source-observatory (contratto descritto in
+# source-observatory#117, chiusa: health delegata a radar_summary.json, segnali
+# drift/inventory in catalog_signals.json). Il producer emette ancora
+# ``validated_metrics``; la migrazione dei signal_type è il follow-up H2a.
+# Non aggiungere tipi qui d'ufficio: un tipo nuovo deve passare da un
+# aggiornamento esplicito del contratto, altrimenti resta un unknown visibile.
 KNOWN_SIGNAL_TYPES = frozenset(
     {
         "inventory change",
@@ -37,6 +43,20 @@ KNOWN_SIGNAL_TYPES = frozenset(
         "low signal",
     }
 )
+
+
+def _coerce_metric_value(raw: Any) -> int | None:
+    """Normalizza ``metric_value`` dal payload SO (int, float o stringa numerica)."""
+    if raw is None or isinstance(raw, bool):
+        return None
+    if isinstance(raw, int):
+        return raw
+    if isinstance(raw, (float, str)):
+        try:
+            return int(float(raw))
+        except (TypeError, ValueError):
+            return None
+    return None
 
 
 @dataclass
@@ -97,7 +117,7 @@ def parse_source_observatory_signals(raw: str) -> SourceObservatorySignals:
             result=s.get("result", ""),
             detail=s.get("detail", ""),
             suggested_action=s.get("suggested_action", ""),
-            metric_value=s.get("metric_value"),
+            metric_value=_coerce_metric_value(s.get("metric_value")),
         )
         for s in data.get("signals", [])
     ]
