@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T23:06:55.135747",
+  "generated_at": "2026-12-03T06:24:35.184559",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -53,8 +53,15 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 16,
+  "open_prs": 18,
   "prs": [
+    {
+      "number": 106,
+      "title": "fix(signals): segnala i signal_type SO non riconosciuti",
+      "repo": "agent-context-builder",
+      "url": "https://github.com/dataciviclab/agent-context-builder/pull/106",
+      "category": "other"
+    },
     {
       "number": 20,
       "title": "feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)",
@@ -95,6 +102,13 @@
       "title": "refactor(raw): source CKAN native al posto di prefetch.py",
       "repo": "giustizia-amministrativa",
       "url": "https://github.com/dataciviclab/giustizia-amministrativa/pull/26",
+      "category": "other"
+    },
+    {
+      "number": 49,
+      "title": "chore(post-merge): aggiorna registry (schedule)",
+      "repo": "gu-monitor",
+      "url": "https://github.com/dataciviclab/gu-monitor/pull/49",
       "category": "other"
     },
     {
@@ -2524,14 +2538,14 @@
     }
   },
   "warnings": [
-    "Many open PRs: 17"
+    "Many open PRs: 19"
   ],
   "radar": {
     "available": true,
-    "generated_at": "2026-12-01T20:56:03.956663+00:00",
-    "probe_date": "2026-12-01",
-    "sources_total": 40,
-    "green": 35,
+    "generated_at": "2026-12-03T02:03:42.556519+00:00",
+    "probe_date": "2026-12-03",
+    "sources_total": 41,
+    "green": 36,
     "yellow": 5,
     "red": 0,
     "persistent_red": 0,
@@ -2562,10 +2576,10 @@
       },
       {
         "id": "openbdap",
-        "status": "GREEN",
+        "status": "YELLOW",
         "protocol": "ckan",
-        "http_code": "200",
-        "note": null,
+        "http_code": "-",
+        "note": "Retry timeout/connection: Timeout (ReadTimeout)",
         "red_streak": 0
       },
       {
@@ -2586,9 +2600,9 @@
       },
       {
         "id": "dati_camera",
-        "status": "YELLOW",
+        "status": "GREEN",
         "protocol": "sparql",
-        "http_code": "404",
+        "http_code": "200",
         "note": null,
         "red_streak": 0
       },
@@ -2855,6 +2869,14 @@
         "http_code": "-",
         "note": "Retry timeout/connection: Timeout (ConnectTimeout)",
         "red_streak": 0
+      },
+      {
+        "id": "istat_dbnomics",
+        "status": "GREEN",
+        "protocol": "rest",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
       }
     ],
     "unhealthy": [
@@ -2867,11 +2889,11 @@
         "red_streak": 0
       },
       {
-        "id": "dati_camera",
+        "id": "openbdap",
         "status": "YELLOW",
-        "protocol": "sparql",
-        "http_code": "404",
-        "note": null,
+        "protocol": "ckan",
+        "http_code": "-",
+        "note": "Retry timeout/connection: Timeout (ReadTimeout)",
         "red_streak": 0
       },
       {
@@ -2902,8 +2924,8 @@
   },
   "source_health": {
     "available": true,
-    "captured_at": "2026-11-30T14:27:43+00:00",
-    "sources_checked": 40,
+    "captured_at": "2026-12-03T00:02:39+00:00",
+    "sources_checked": 41,
     "regressions": [],
     "alerts": []
   },
