@@ -167,6 +167,7 @@ def _build_source_health_dict(
         "available": True,
         "captured_at": so.captured_at,
         "sources_checked": so.sources_checked,
+        "unknown_signal_types": list(so.unknown_signal_types),
         "regressions": [
             {
                 "source": s.source,

@@ -125,6 +125,11 @@ class Renderer:
                     else ""
                 )
                 actionable_items.append(f"- [Fonte] {alert.source}: {alert.signal_type}{action}")
+            if so.unknown_signal_types:
+                actionable_items.append(
+                    "- [Fonte] contratto segnali SO non riconosciuto: "
+                    + ", ".join(so.unknown_signal_types)
+                )
 
         # Anomalie di struttura dai registry (v2 `checks`; v1 `signals`)
         for repo, reg in registry_summaries.items():
