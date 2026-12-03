@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-03T06:24:35.184559",
+  "generated_at": "2026-12-03T09:53:51.110182",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -226,7 +226,7 @@
       "sources": [
         "gazzetta_ufficiale"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-03"
     },
     "imprese-italia": {
       "description": "Demografia d'impresa italiana: stock, flussi, variazioni e specializzazione territoriale dal Registro delle Imprese",
@@ -264,7 +264,7 @@
       "sources": [
         "inpa_reclutamento"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-03"
     },
     "italia-corpus": {
       "description": "La legislazione italiana a portata di ricerca \u2014 20.807 atti (22.409 espressioni) da Normattiva in formato aperto.",
@@ -566,7 +566,7 @@
       "sources": [
         "dataciviclab_composite"
       ],
-      "updated_at": "2026-11-25"
+      "updated_at": "2026-12-03"
     },
     "rifiuti-urbani": {
       "description": "Quali sono le dinamiche di produzione, gestione e movimentazione dei rifiuti urbani e speciali in Italia?",
@@ -3816,11 +3816,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 123432
+          "2026": 123430
         },
-        "clean_rows": 123432,
+        "clean_rows": 123430,
         "last_run": {
-          "at": "2026-12-02T00:42:44.440434+00:00",
+          "at": "2026-12-02T22:19:43.646099+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -6498,10 +6498,111 @@
         ],
         "category": "economia",
         "last_run": {
-          "at": "2026-11-25T11:56:43.707015+00:00",
+          "at": "2026-12-03T08:45:40.472295+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
+        "columns": [
+          {
+            "name": "year",
+            "type": "BIGINT",
+            "role": "dimension",
+            "semantic_type": "year"
+          },
+          {
+            "name": "geo",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "nuts_code"
+          },
+          {
+            "name": "geo_label_en",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "nuts_level",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "country",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "country_code"
+          },
+          {
+            "name": "nuts_parent_code",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "nuts_code"
+          },
+          {
+            "name": "nuts_parent_label_en",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "popolazione",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "pil_procapite_eur",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "gva_totale_mio",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "occupati_migliaia",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "produttivita_lavoro_eur",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "presenze_turistiche_migliaia",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "reati_per_100k",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "gfcf_totale_mio",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "gva_procapite_eur",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "gva_per_lavoratore_eur",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "tasso_occupazione_pct",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "gfcf_su_va_pct",
+            "type": "DOUBLE",
+            "role": "metric"
+          }
+        ],
         "mart_refs": [
           "pil_intelligence__mart_hub",
           "pil_intelligence__mart_settori",
@@ -41253,11 +41354,11 @@
         "partitions": {
           "2024": 38166,
           "2025": 32687,
-          "2026": 28790
+          "2026": 28828
         },
-        "clean_rows": 99643,
+        "clean_rows": 99681,
         "last_run": {
-          "at": "2026-12-02T01:03:05.463904+00:00",
+          "at": "2026-12-03T06:07:33.108465+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -41835,11 +41936,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 39442
+          "2026": 39436
         },
-        "clean_rows": 39442,
+        "clean_rows": 39436,
         "last_run": {
-          "at": "2026-12-02T00:40:34.249043+00:00",
+          "at": "2026-12-02T22:18:01.027645+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42012,7 +42113,7 @@
         },
         "clean_rows": 53,
         "last_run": {
-          "at": "2026-12-02T00:40:54.486632+00:00",
+          "at": "2026-12-02T22:18:15.845978+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42088,11 +42189,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 40652
+          "2026": 40647
         },
-        "clean_rows": 40652,
+        "clean_rows": 40647,
         "last_run": {
-          "at": "2026-12-02T00:41:18.504439+00:00",
+          "at": "2026-12-02T22:18:34.997710+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42182,11 +42283,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 103542
+          "2026": 103543
         },
-        "clean_rows": 103542,
+        "clean_rows": 103543,
         "last_run": {
-          "at": "2026-12-02T00:40:56.731436+00:00",
+          "at": "2026-12-02T22:18:17.730995+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42270,7 +42371,7 @@
         },
         "clean_rows": 23779,
         "last_run": {
-          "at": "2026-12-02T00:41:32.838284+00:00",
+          "at": "2026-12-02T22:18:47.081983+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42463,11 +42564,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 21010
+          "2026": 21011
         },
-        "clean_rows": 21010,
+        "clean_rows": 21011,
         "last_run": {
-          "at": "2026-12-02T00:41:37.511068+00:00",
+          "at": "2026-12-02T22:18:53.113335+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42637,11 +42738,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 10218
+          "2026": 10217
         },
-        "clean_rows": 10218,
+        "clean_rows": 10217,
         "last_run": {
-          "at": "2026-12-02T00:41:49.237658+00:00",
+          "at": "2026-12-02T22:19:02.493124+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42727,7 +42828,7 @@
         },
         "clean_rows": 6234,
         "last_run": {
-          "at": "2026-12-02T00:41:54.164966+00:00",
+          "at": "2026-12-02T22:19:06.893619+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42814,11 +42915,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 123432
+          "2026": 123430
         },
-        "clean_rows": 123432,
+        "clean_rows": 123430,
         "last_run": {
-          "at": "2026-12-02T00:41:58.058359+00:00",
+          "at": "2026-12-02T22:19:10.896440+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43162,11 +43263,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 1859
+          "2026": 1872
         },
-        "clean_rows": 1859,
+        "clean_rows": 1872,
         "last_run": {
-          "at": "2026-12-02T01:35:15.329758+00:00",
+          "at": "2026-12-03T06:33:17.799796+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43338,11 +43439,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 7429
+          "2026": 7479
         },
-        "clean_rows": 7429,
+        "clean_rows": 7479,
         "last_run": {
-          "at": "2026-12-02T01:35:26.443625+00:00",
+          "at": "2026-12-03T06:33:33.981387+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
