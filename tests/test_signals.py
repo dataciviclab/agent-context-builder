@@ -404,3 +404,72 @@ def test_metric_value_is_normalized():
     so = parse_source_observatory_signals(raw)
 
     assert [s.metric_value for s in so.signals] == [70, 12, None]
+
+
+@pytest.mark.contract
+def test_legacy_payload_from_source_observatory_produces_alerts():
+    """Fixture dal payload SO reale (H2a): i tipi legacy devono produrre alert."""
+    raw = json.dumps(
+        {
+            "captured_at": "2026-12-03T11:00:00+00:00",
+            "sources_checked": 3,
+            "signals": [
+                {
+                    "source": "opencoesione",
+                    "protocol": "html",
+                    "signal_type": "missing_data",
+                    "result": "regressione",
+                    "detail": "verdict=STALE; items=561; probed=0",
+                    "metric_value": 0,
+                    "suggested_action": "refresh inventory",
+                },
+                {
+                    "source": "inps",
+                    "protocol": "ckan",
+                    "signal_type": "inventory change",
+                    "result": "inventory change",
+                    "detail": "verdict=INVENTORY_CHANGED; items=2517; probed=1814",
+                    "metric_value": 1814,
+                    "suggested_action": "review inventory changes",
+                },
+                {
+                    "source": "aci",
+                    "protocol": "ckan",
+                    "signal_type": "no signal",
+                    "result": "stabile",
+                    "detail": "verdict=STABLE; items=39; probed=39",
+                    "metric_value": 39,
+                    "suggested_action": "nessuna",
+                },
+                {
+                    "source": "partially_scoped_demo",
+                    "protocol": "ckan",
+                    "signal_type": "follow-up candidate",
+                    "result": "missing_data",
+                    "detail": "verdict=PARTIALLY_SCOPED; items=10; probed=3",
+                    "metric_value": 3,
+                    "suggested_action": "complete source-check",
+                },
+                {
+                    "source": "down_demo",
+                    "protocol": "ckan",
+                    "signal_type": "missing_data",
+                    "result": "regressione",
+                    "detail": "verdict=DOWN",
+                    "metric_value": 0,
+                    "suggested_action": "investigate downtime",
+                },
+            ],
+        }
+    )
+    so = parse_source_observatory_signals(raw)
+
+    assert so.unknown_signal_types == ()
+    assert {s.source for s in so.drift_alerts} == {
+        "opencoesione",
+        "inps",
+        "partially_scoped_demo",
+        "down_demo",
+    }
+    assert [s.source for s in so.regressions] == ["opencoesione", "down_demo"]
+    assert so.drift_alerts[0].suggested_action == "refresh inventory"
