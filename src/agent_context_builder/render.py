@@ -404,11 +404,41 @@ class Renderer:
                 "next": topic.next,
             }
 
+        # Stato delle fonti (source-observatory). Sta qui, nel registro macchina,
+        # non nei canali di attenzione: i consumatori (explorer, MCP) lo joinano
+        # con `datasets[source_id]`; le eccezioni viaggiano già nei segnali.
+        sources_status: dict[str, Any] = {}
+        sources_generated_at: str | None = None
+        dashboard = self._so_fetcher.fetch_sources_dashboard()
+        if dashboard is not None:
+            sources_generated_at = dashboard.generated_at
+            sources_status = {
+                s.source_id: {
+                    "name": s.name,
+                    "protocol": s.protocol,
+                    "base_url": s.base_url,
+                    "portal_url": s.portal_url,
+                    "license": s.license,
+                    "license_status": s.license_status,
+                    "verdict": s.verdict,
+                    "freshness_hours": s.freshness_hours,
+                    "coverage_probed_pct": s.coverage_probed_pct,
+                    "coverage_status": s.coverage_status,
+                    "groups_probed": s.groups_probed,
+                    "groups_total": s.groups_total,
+                    "datasets_in_use": s.datasets_in_use,
+                    "last_inventory": s.last_inventory,
+                }
+                for s in dashboard.sources
+            }
+
         result: dict[str, Any] = {
             "schema_version": 8,
             "generated_at": self.fixed_timestamp,
             "repos": repo_cards,
             "datasets": datasets_by_source,
+            "sources": sources_status,
+            "sources_generated_at": sources_generated_at,
             "domains": domains,
             "explorer_themes": explorer_themes,
             "operational_topics": operational_topics,

@@ -6,6 +6,66 @@ v8 allinea il catalogo al **registry v2** dei repo: `published` derivato dalle p
 Explorer, `partitions`/`last_run` per dataset, `clean_rows` = somma delle partizioni,
 `checks` a livello root. La navigazione (domains, repo cards, reverse index) è quella di v7.
 
+## `schema_version` resta 8
+
+L'aggiunta di `sources`/`sources_generated_at` è **additiva e non bumpa la
+versione**, di proposito. `source-observatory` valida la versione prima di leggere
+il topic_index (`scripts/sync_datasets_in_use.py`:
+`SUPPORTED_SCHEMA_VERSIONS = frozenset({7, 8})`) e su un valore non supportato
+**solleva e ferma il sync**. Un bump non annunciato non rompe un consumatore in
+modo visibile: gli toglie i dati in silenzio. Si bumpa solo per un cambio di forma
+dei campi esistenti (`datasets`, `repos`, `by_slug`), non per un blocco nuovo.
+
+## `sources` — stato osservato delle fonti (additivo)
+
+Mappa `source_id → stato`, letta da `sources_dashboard.json` di source-observatory.
+Serve a rispondere alle domande di explorer e MCP senza andare su SO: la fonte è
+viva (`verdict`, `freshness_hours`), quanto è stata verificata
+(`coverage_probed_pct`, `groups_probed`/`groups_total`), da dove si accede
+(`protocol`, `base_url`), cosa dipende da lei (`datasets_in_use`), quanto è
+vecchio l'inventario (`last_inventory`).
+
+**`freshness_hours` è l'età dell'osservazione, non la freschezza del dato.** È
+`now - last_inventory`, cioè le ore dall'ultimo inventario **riuscito** per quella
+fonte (in SO: `last_successful_fetch = captured_at` delle righe, poi
+`max()` in `report.py`; quando l'inventario fallisce le righe conservano il
+timestamp dell'ultimo successo). Non usa la data di aggiornamento dichiarata dal
+portale. Esempio reale: `openbdap` ha `freshness_hours: 77.9` con `last_inventory:
+2026-11-30`, ed è il motivo del verdict `STALE`; `aci` ha `0.1` perché è stata
+inventariata nel run corrente.
+
+**`null` ha tre cause diverse**, e il contratto non le distingue: (1) fonte
+radar-only, senza inventario (`inps`); (2) inventario presente ma età del dato non
+dichiarata dalla fonte — in SO è `freshness_basis: "run_time"` e il verdict porta
+il trigger `freshness_unknown` (`docs/runbook.md`); (3) inventario vuoto, nessuna
+riga da datare. Un `null` non significa «fonte mai inventariata»: `freshness_basis`
+non è esposto, quindi per distinguere serve il report per fonte di SO.
+
+**`base_url`, `portal_url` e `license` sono nel contratto come nullable, anche se
+SO non li pubblica ancora.** Servono alla scheda fonte, e se non fossero qui il
+giorno in cui SO li esporrà servirebbe un cambio di codice in ACB *e* in DE.
+
+- `base_url` è l'**endpoint usato per l'accesso/probe** (per le fonti CKAN è
+  `.../api/3/action/package_list?limit=1`): serve a un agente, non a un umano.
+- `portal_url` è l'**URL umano** della fonte, derivato da SO con `_human_url()`:
+  `html_portal.area_pages[0]`, altrimenti `base_url`, normalizzati (via
+  `/api/3/action/`, via `/api/`, via query string → origine del sito). Sul registry
+  reale: 19/41 radice del portale CKAN, 2 origine (`inps`, `mef_finanze`), 3 da
+  `area_pages`, 17 identici a `base_url` — 24/41 diversi. È questo che va linkato
+  in una scheda.
+- `license` + `license_status`: oggi nessuna fonte dichiara una licenza, quindi
+  `license` è `null` e `license_status` è `"unknown"`. I due campi insieme
+  distinguono **«la fonte non dichiara»** (`unknown`) da **«non l'abbiamo letta»**
+  (campo assente, `null`) — senza `license_status` un `null` è ambiguo e chi
+  scrive la scheda tende a dire «non dichiarata» a torto.
+
+Le metriche interne di SO (`avg_readiness`, `verdict_score`, `csv_count`,
+`reachable`, `publisher`, `source_kind`, `observation_mode`, ...) **non** entrano
+nel contratto: restano in `sources_dashboard.json` / nel report per fonte.
+`source_kind`/`observation_mode` si aggiungeranno quando la riga dashboard di SO
+li pubblicherà (oggi li ha solo il report). Se manca il dashboard, `sources` è `{}` e
+`sources_generated_at` è `null` — il resto del topic_index resta valido.
+
 ## Struttura
 
 ```json
@@ -23,6 +83,25 @@ Explorer, `partitions`/`last_run` per dataset, `clean_rows` = somma delle partiz
       "sources": ["ispra"]
     }
   },
+  "sources": {
+    "anac": {
+      "name": "ANAC — Open Data",
+      "protocol": "ckan",
+      "base_url": "https://dati.anticorruzione.it/opendata/api/3/action/package_list?limit=1",
+      "portal_url": "https://dati.anticorruzione.it/opendata",
+      "license": null,
+      "license_status": "unknown",
+      "verdict": "STABLE",
+      "freshness_hours": 17.0,
+      "coverage_probed_pct": 97.9,
+      "coverage_status": "partial",
+      "groups_probed": 47,
+      "groups_total": 48,
+      "datasets_in_use": 15,
+      "last_inventory": "2026-12-03T17:56:10+00:00"
+    }
+  },
+  "sources_generated_at": "2026-12-03T19:53:34+00:00",
   "datasets": {
     "ispra": [
       {

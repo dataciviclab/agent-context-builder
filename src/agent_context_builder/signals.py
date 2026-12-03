@@ -173,6 +173,40 @@ class RadarSummary:
 
 
 @dataclass
+class SourceStatus:
+    """Stato osservato di una fonte, come esposto in ``topic_index.sources``.
+
+    Il modello *è* il contratto: i campi che non servono a un consumatore
+    (``avg_readiness``, ``verdict_score``, ``csv_count``, ``publisher``, ...)
+    restano in ``sources_dashboard.json`` di source-observatory e non entrano qui.
+    """
+
+    source_id: str
+    name: str = ""
+    protocol: str = ""
+    base_url: str | None = None
+    portal_url: str | None = None
+    license: str | None = None
+    license_status: str | None = None
+    verdict: str | None = None
+    freshness_hours: float | None = None
+    coverage_probed_pct: float | None = None
+    coverage_status: str | None = None
+    groups_probed: int | None = None
+    groups_total: int | None = None
+    datasets_in_use: int = 0
+    last_inventory: str | None = None
+
+
+@dataclass
+class SourcesDashboard:
+    """Stato delle fonti da ``sources_dashboard.json`` di source-observatory."""
+
+    generated_at: str
+    sources: list[SourceStatus] = field(default_factory=list)
+
+
+@dataclass
 class Analysis:
     """Public analysis / dataset page (data-explorer ``src/dataset/*.md``)."""
 
@@ -218,5 +252,42 @@ def parse_radar_summary(raw: str) -> RadarSummary:
         yellow=counts.get("YELLOW", 0),
         red=counts.get("RED", 0),
         persistent_red=data.get("persistent_red", 0),
+        sources=sources,
+    )
+
+
+def parse_sources_dashboard(raw: str) -> SourcesDashboard:
+    """Parse ``sources_dashboard.json`` (report v2).
+
+    ``coverage_pct`` è l'alias legacy di ``coverage_probed_pct`` (H5): si legge
+    quello nuovo, con fallback sul vecchio.
+    """
+    try:
+        data: dict[str, Any] = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Invalid JSON: {exc}") from exc
+
+    sources = [
+        SourceStatus(
+            source_id=s.get("source_id", ""),
+            name=s.get("name", ""),
+            protocol=s.get("protocol", ""),
+            base_url=s.get("base_url"),
+            portal_url=s.get("portal_url"),
+            license=s.get("license"),
+            license_status=s.get("license_status"),
+            verdict=s.get("verdict"),
+            freshness_hours=s.get("freshness_hours"),
+            coverage_probed_pct=s.get("coverage_probed_pct", s.get("coverage_pct")),
+            coverage_status=s.get("coverage_status"),
+            groups_probed=s.get("groups_probed", s.get("scored_items")),
+            groups_total=s.get("groups_total"),
+            datasets_in_use=int(s.get("datasets_in_use") or 0),
+            last_inventory=s.get("last_inventory"),
+        )
+        for s in data.get("sources", [])
+    ]
+    return SourcesDashboard(
+        generated_at=data.get("generated_at", "unknown"),
         sources=sources,
     )

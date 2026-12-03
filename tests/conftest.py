@@ -120,6 +120,7 @@ def make_github_mock(
     raw_file=None,
     repos_info=None,
     list_files=None,
+    raw_files=None,
 ):
     """Build a ``MagicMock(spec=GitHubCollector)`` with configured returns.
 
@@ -129,7 +130,10 @@ def make_github_mock(
     m.get_prs.return_value = prs or []
     m.get_issues.return_value = issues or []
     m.fetch_errors = fetch_errors or {}
-    m.get_raw_file.return_value = raw_file
+    if raw_files is not None:
+        m.get_raw_file.side_effect = lambda repo, path, ref="main": raw_files.get(path, raw_file)
+    else:
+        m.get_raw_file.return_value = raw_file
     m.get_repos_info.return_value = repos_info or {}
     m.list_files.return_value = list_files if list_files is not None else []
     errors = fetch_errors or {}
@@ -190,6 +194,86 @@ def sample_so_json(drift: bool = False) -> str:
             "captured_at": "2026-04-12",
             "sources_checked": len(signals),
             "signals": signals,
+        }
+    )
+
+
+def sample_sources_dashboard_json() -> str:
+    """Simulate ``sources_dashboard.json`` (report v2) from source-observatory."""
+    return json.dumps(
+        {
+            "generated_at": "2026-12-03T19:53:34+00:00",
+            "report_version": 2,
+            "total_sources": 4,
+            "summary": {"by_verdict": {"STABLE": 1, "INVENTORY_CHANGED": 1}},
+            "sources": [
+                {
+                    "source_id": "agcm",
+                    "name": "AGCM — Open Data",
+                    "protocol": "ckan",
+                    "radar": "GREEN",
+                    "verdict": "INVENTORY_CHANGED",
+                    "freshness_hours": 0.3,
+                    "coverage_probed_pct": 0.5,
+                    "coverage_status": "partial",
+                    "groups_probed": 5,
+                    "groups_total": 1086,
+                    "datasets_in_use": 0,
+                    "inventory_items": 1141,
+                    "readiness_applicable": True,
+                    "last_inventory": "2026-12-03T19:46:19+00:00",
+                },
+                {
+                    "source_id": "mur_ustat",
+                    "name": "MUR — USTAT",
+                    "protocol": "ckan",
+                    "radar": "GREEN",
+                    "verdict": "STALE",
+                    "freshness_hours": 743.0,
+                    "coverage_probed_pct": 0.0,
+                    "coverage_status": "none",
+                    "groups_probed": 0,
+                    "groups_total": 0,
+                    "datasets_in_use": 4,
+                    "inventory_items": 70,
+                    "readiness_applicable": False,
+                    "last_inventory": "2026-11-02T11:26:46+00:00",
+                },
+                {
+                    "source_id": "inps",
+                    "name": "INPS — API",
+                    "protocol": "rest",
+                    "radar": "GREEN",
+                    "verdict": "HEALTH_ONLY",
+                    "freshness_hours": None,
+                    "coverage_probed_pct": None,
+                    "coverage_status": "unknown_denominator",
+                    "groups_probed": 0,
+                    "groups_total": 0,
+                    "datasets_in_use": 21,
+                    "inventory_items": 0,
+                    "readiness_applicable": False,
+                    "last_inventory": None,
+                    "source_kind": "api",
+                    "observation_mode": "radar-only",
+                },
+                {
+                    "source_id": "anac",
+                    "name": "ANAC — Open Data",
+                    "protocol": "ckan",
+                    "radar": "GREEN",
+                    "verdict": "STABLE",
+                    "freshness_hours": 0.3,
+                    "coverage_probed_pct": 97.9,
+                    "coverage_status": "partial",
+                    "groups_probed": 47,
+                    "groups_total": 48,
+                    "datasets_in_use": 15,
+                    "inventory_items": 70,
+                    "readiness_applicable": True,
+                    "last_inventory": "2026-12-03T19:46:19+00:00",
+                },
+            ],
         }
     )
 

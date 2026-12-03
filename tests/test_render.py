@@ -19,6 +19,7 @@ from tests.conftest import (
     sample_di_registry_json,
     sample_second_registry_json,
     sample_so_json,
+    sample_sources_dashboard_json,
 )
 
 pytestmark = pytest.mark.contract
@@ -753,3 +754,51 @@ def test_bootstrap_surfaces_unknown_so_signal_contract():
 
     assert "contratto segnali SO non riconosciuto" in bootstrap
     assert "validated_metrics" in bootstrap
+
+
+def test_topic_index_exposes_source_status():
+    """topic_index.sources è il contratto macchina dello stato fonti."""
+    gh = make_github_mock(
+        raw_files={
+            "data/reports/sources_dashboard.json": sample_sources_dashboard_json(),
+        }
+    )
+    topic = _r(_cfg(), gh=gh).render_topic_index()
+
+    assert topic["sources_generated_at"] == "2026-12-03T19:53:34+00:00"
+    assert set(topic["sources"]) == {"agcm", "mur_ustat", "inps", "anac"}
+    inps = topic["sources"]["inps"]
+    assert inps["protocol"] == "rest"
+    assert inps["datasets_in_use"] == 21
+    # previsti dal contratto anche se SO non li pubblica ancora
+    assert inps["base_url"] is None
+    assert inps["portal_url"] is None
+    assert inps["license"] is None
+    assert inps["license_status"] is None
+    assert inps["verdict"] == "HEALTH_ONLY"
+    # niente metriche interne di SO nel contratto
+    assert "avg_readiness" not in inps
+    assert "publisher" not in inps
+
+
+def test_topic_index_sources_empty_without_dashboard():
+    """Senza sources_dashboard il topic_index resta valido, senza chiave dati."""
+    topic = _r(_cfg(), gh=make_github_mock(raw_file=None)).render_topic_index()
+
+    assert topic["sources"] == {}
+    assert topic["sources_generated_at"] is None
+
+
+def test_triage_source_health_stays_alerts_only():
+    """source_health non porta lo stato fonti: quello vive nel topic_index."""
+    gh = make_github_mock(
+        raw_files={
+            "data/catalog/catalog_signals.json": sample_so_json(drift=True),
+            "data/reports/sources_dashboard.json": sample_sources_dashboard_json(),
+        }
+    )
+    sh = _r(_cfg(), gh=gh).render_workspace_triage()["source_health"]
+
+    assert "dashboard" not in sh
+    assert "sources" not in sh
+    assert sh["alerts"]
