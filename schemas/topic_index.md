@@ -8,7 +8,7 @@ Explorer, `partitions`/`last_run` per dataset, `clean_rows` = somma delle partiz
 
 ## `schema_version` resta 8
 
-L'aggiunta di `sources`/`sources_generated_at` è **additiva e non bumpa la
+L'aggiunta di `sources`/`sources_generated_at` e `usage` è **additiva e non bumpa la
 versione**, di proposito. `source-observatory` valida la versione prima di leggere
 il topic_index (`scripts/sync_datasets_in_use.py`:
 `SUPPORTED_SCHEMA_VERSIONS = frozenset({7, 8})`) e su un valore non supportato
@@ -22,7 +22,7 @@ Mappa `source_id → stato`, letta da `sources_dashboard.json` di source-observa
 Serve a rispondere alle domande di explorer e MCP senza andare su SO: la fonte è
 viva (`verdict`, `freshness_hours`), quanto è stata verificata
 (`coverage_probed_pct`, `groups_probed`/`groups_total`), da dove si accede
-(`protocol`, `base_url`), cosa dipende da lei (`datasets_in_use`), quanto è
+(`protocol`, `base_url`), cosa dipende da lei (`usage[source_id].n_datasets`), quanto è
 vecchio l'inventario (`last_inventory`).
 
 **`freshness_hours` è l'età dell'osservazione, non la freschezza del dato.** È
@@ -66,6 +66,28 @@ nel contratto: restano in `sources_dashboard.json` / nel report per fonte.
 li pubblicherà (oggi li ha solo il report). Se manca il dashboard, `sources` è `{}` e
 `sources_generated_at` è `null` — il resto del topic_index resta valido.
 
+## `usage` — aggregato d'uso calcolato da ACB (additivo)
+
+Mappa `source_id → {n_datasets, n_published, tracked}`.
+
+- `n_datasets`: numero di dataset in `datasets[source_id]`.
+- `n_published`: quanti hanno `published: true`.
+- `tracked`: `true` se la fonte ha una scheda in `sources` (metadati SO);
+  `false` per i `source_id` del catalogo non presenti nel registry SO.
+
+È calcolato da ACB dai propri `datasets`. **Non** viene letto da
+`sources_dashboard.datasets_in_use` di SO: quel campo è stato rimosso dal contratto
+per evitare il ciclo ACB → SO → ACB. Chi vuole il conteggio usa `usage`; chi vuole
+la lista usa `datasets[source_id]`.
+
+Copre tutti i `source_id` del catalogo e le fonti di `sources` anche senza dataset
+(`n_datasets: 0`): `tracked` rende esplicito il buco (41 fonti note su 78 `source_id`
+al 2026-12-04).
+
+`tracked` riflette `sources` (la riga del dashboard SO), non `sources_registry.yaml`:
+una fonte presente nel registry ma senza riga dashboard resta `tracked: false`
+finché SO non la pubblica. Al 2026-12-04 `eurostat` è in questo caso (58 dataset).
+
 ## Struttura
 
 ```json
@@ -97,11 +119,14 @@ li pubblicherà (oggi li ha solo il report). Se manca il dashboard, `sources` è
       "coverage_status": "partial",
       "groups_probed": 47,
       "groups_total": 48,
-      "datasets_in_use": 15,
       "last_inventory": "2026-12-03T17:56:10+00:00"
     }
   },
   "sources_generated_at": "2026-12-03T19:53:34+00:00",
+  "usage": {
+    "anac": {"n_datasets": 15, "n_published": 2, "tracked": true},
+    "ade": {"n_datasets": 1, "n_published": 0, "tracked": false}
+  },
   "datasets": {
     "ispra": [
       {
@@ -196,6 +221,9 @@ domain (tema editoriale da data-explorer/catalog/themes.json)
 | `by_repo` | object | slug repo → dataset slugs |
 | `by_domain` | object | slug domain → dataset slugs |
 | `by_slug` | object | dataset slug → card di navigazione |
+| `sources_generated_at` | string\|null | `generated_at` di `sources_dashboard.json`; `null` se il dashboard manca |
+| `usage` | object | `source_id → {n_datasets, n_published, tracked}`; aggregato ACB, non letto da SO |
+| `usage.*.tracked` | bool | la fonte ha una scheda in `sources` (metadati SO) |
 | `checks[]` | list | Anomalie di struttura dai registry (`repo`, `id`, `status`, `detail`, `action`); vuoto = tutto a posto |
 | `datasets.*.published` | bool | Il dataset ha una pagina Explorer (`analyses_by_dataset`), non un campo editoriale del repo |
 | `datasets.*.partitions` | object | Partizione pubblicata → righe clean (assente per mart-only / non rieseguiti) |
@@ -207,6 +235,8 @@ domain (tema editoriale da data-explorer/catalog/themes.json)
 - `datasets` resta **raggruppato per source_id** con gli stessi campi di v7 (`registry_source`, `location`, `columns`, …) — `location` continua a essere materializzata per i consumer. `stage` non c'è più: usare `published`.
 - I repo non ancora migrati a registry v2 restano letti: `last_run` e `clean_rows` arrivano dai `signals` v1.
 - `repos` mantiene `description` e `url`; i campi nuovi sono aggiuntivi.
+- `sources` non contiene più `datasets_in_use`: usare `usage` o contare `datasets[source_id]`.
+- `usage` è additivo e non richiede un bump di `schema_version`.
 - `explorer_themes` è il formato atteso da `lab-dashboard/pages/08_Grafo.py`.
 
 ## Fonti upstream

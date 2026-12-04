@@ -194,7 +194,6 @@ class SourceStatus:
     coverage_status: str | None = None
     groups_probed: int | None = None
     groups_total: int | None = None
-    datasets_in_use: int = 0
     last_inventory: str | None = None
 
 
@@ -282,7 +281,6 @@ def parse_sources_dashboard(raw: str) -> SourcesDashboard:
             coverage_status=s.get("coverage_status"),
             groups_probed=s.get("groups_probed", s.get("scored_items")),
             groups_total=s.get("groups_total"),
-            datasets_in_use=int(s.get("datasets_in_use") or 0),
             last_inventory=s.get("last_inventory"),
         )
         for s in data.get("sources", [])

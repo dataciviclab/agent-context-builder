@@ -769,7 +769,7 @@ def test_topic_index_exposes_source_status():
     assert set(topic["sources"]) == {"agcm", "mur_ustat", "inps", "anac"}
     inps = topic["sources"]["inps"]
     assert inps["protocol"] == "rest"
-    assert inps["datasets_in_use"] == 21
+    assert "datasets_in_use" not in inps
     # previsti dal contratto anche se SO non li pubblica ancora
     assert inps["base_url"] is None
     assert inps["portal_url"] is None
@@ -779,6 +779,51 @@ def test_topic_index_exposes_source_status():
     # niente metriche interne di SO nel contratto
     assert "avg_readiness" not in inps
     assert "publisher" not in inps
+
+
+def test_topic_index_usage_is_local_not_from_so():
+    """usage conta i dataset ACB, non il datasets_in_use del dashboard SO."""
+    registry = {
+        "schema_version": 2,
+        "repo": "repo1",
+        "datasets": [
+            {
+                "slug": "anac_a",
+                "source_id": "anac",
+                "name": "A",
+                "period": {"start": 2020, "end": 2024},
+            },
+            {
+                "slug": "anac_b",
+                "source_id": "anac",
+                "name": "B",
+                "period": {"start": 2020, "end": 2024},
+            },
+            {
+                "slug": "ade_x",
+                "source_id": "ade",
+                "name": "X",
+                "period": {"start": 2020, "end": 2024},
+            },
+        ],
+        "marts": [],
+    }
+
+    def _raw(repo, path, ref="main"):
+        if path == "registry/registry.json":
+            return json.dumps(registry)
+        if path == "data/reports/sources_dashboard.json":
+            return sample_sources_dashboard_json()
+        return None
+
+    gh = make_github_mock()
+    gh.get_raw_file.side_effect = _raw
+    topic = _r(_cfg(repos=["repo1"]), gh=gh).render_topic_index()
+
+    # il dashboard SO dichiara anac=15: usage non lo usa
+    assert topic["usage"]["anac"] == {"n_datasets": 2, "n_published": 0, "tracked": True}
+    assert topic["usage"]["ade"] == {"n_datasets": 1, "n_published": 0, "tracked": False}
+    assert "datasets_in_use" not in topic["sources"]["anac"]
 
 
 def test_topic_index_sources_empty_without_dashboard():

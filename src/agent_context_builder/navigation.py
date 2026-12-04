@@ -209,3 +209,25 @@ def build_reverse_indexes(
         "by_domain": {k: sorted(v) for k, v in sorted(by_domain.items())},
         "by_slug": by_slug,
     }
+
+
+def build_usage(
+    datasets_by_source: dict[str, list[dict[str, Any]]],
+    tracked_sources: set[str],
+) -> dict[str, dict[str, Any]]:
+    """Aggregato d'uso per fonte, calcolato dal catalogo ACB.
+
+    ``n_datasets`` conta le entry in ``datasets_by_source``; ``n_published``
+    quelle con ``published``; ``tracked`` dice se la fonte ha una scheda in
+    ``sources`` (metadati source-observatory). Non si legge da SO: il conteggio
+    e' locale al catalogo e non deve tornare indietro dal dashboard SO.
+    """
+    usage: dict[str, dict[str, Any]] = {}
+    for source_id in sorted(set(datasets_by_source) | tracked_sources):
+        entries = datasets_by_source.get(source_id) or []
+        usage[source_id] = {
+            "n_datasets": len(entries),
+            "n_published": sum(1 for ds in entries if ds.get("published")),
+            "tracked": source_id in tracked_sources,
+        }
+    return usage

@@ -485,7 +485,8 @@ def test_parse_sources_dashboard():
     assert dashboard.generated_at == "2026-12-03T19:53:34+00:00"
     inps = next(s for s in dashboard.sources if s.source_id == "inps")
     assert inps.protocol == "rest"
-    assert inps.datasets_in_use == 21
+    # il campo legacy del dashboard SO non entra nel contratto ACB
+    assert not hasattr(inps, "datasets_in_use")
     agcm = next(s for s in dashboard.sources if s.source_id == "agcm")
     assert agcm.coverage_probed_pct == 0.5
     assert agcm.groups_probed == 5
