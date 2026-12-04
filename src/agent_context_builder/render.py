@@ -16,6 +16,7 @@ from .navigation import (
     build_explorer_themes,
     build_repo_cards,
     build_reverse_indexes,
+    build_usage,
     category_to_domain,
 )
 from .signals import (
@@ -426,11 +427,13 @@ class Renderer:
                     "coverage_status": s.coverage_status,
                     "groups_probed": s.groups_probed,
                     "groups_total": s.groups_total,
-                    "datasets_in_use": s.datasets_in_use,
                     "last_inventory": s.last_inventory,
                 }
                 for s in dashboard.sources
             }
+
+        # Uso per fonte: aggregato ACB, non riletto dal dashboard SO.
+        usage = build_usage(datasets_by_source, set(sources_status))
 
         result: dict[str, Any] = {
             "schema_version": 8,
@@ -439,6 +442,7 @@ class Renderer:
             "datasets": datasets_by_source,
             "sources": sources_status,
             "sources_generated_at": sources_generated_at,
+            "usage": usage,
             "domains": domains,
             "explorer_themes": explorer_themes,
             "operational_topics": operational_topics,

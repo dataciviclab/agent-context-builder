@@ -11,6 +11,7 @@ from agent_context_builder.navigation import (
     build_explorer_themes,
     build_repo_cards,
     build_reverse_indexes,
+    build_usage,
     category_to_domain,
 )
 from agent_context_builder.sources.explorer import ExplorerTheme
@@ -149,3 +150,26 @@ def test_reverse_indexes():
     assert idx["by_domain"]["finanza-pubblica"] == ["bdap_entrate_stato"]
     assert idx["by_slug"]["ispra_ru_base"]["registry_source"] == "rifiuti-urbani"
     assert idx["by_slug"]["ispra_ru_base"]["domain"] == "territorio-ambiente"
+
+
+def test_build_usage_counts_and_tracks_sources():
+    """usage è un aggregato ACB: conta il catalogo, non legge il dashboard SO."""
+    usage = build_usage(
+        {
+            "anac": [
+                {"slug": "anac_a", "published": True},
+                {"slug": "anac_b", "published": False},
+            ],
+            "ade": [{"slug": "ade_x", "published": False}],
+        },
+        tracked_sources={"anac", "inps"},
+    )
+
+    assert usage["anac"] == {"n_datasets": 2, "n_published": 1, "tracked": True}
+    assert usage["ade"] == {"n_datasets": 1, "n_published": 0, "tracked": False}
+    # una fonte tracciata senza dataset resta nel contratto con 0
+    assert usage["inps"] == {"n_datasets": 0, "n_published": 0, "tracked": True}
+
+
+def test_build_usage_empty():
+    assert build_usage({}, set()) == {}
