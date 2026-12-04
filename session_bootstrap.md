@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-04T20:45:42.281132
+**Generated**: 2026-12-04T22:36:43.230900
 
 ## Stato
 
@@ -14,7 +14,7 @@ Radar: 41 fonti GREEN 39 · Registry: 44 repo · 566 dataset
 - [PR] data-explorer#326: feat(platform): shell unificata, homepage e template dal prototipo (U-03)
 - [PR] dichiarazioni-italia#66: chore(post-catalog): aggiorna source catalog (schedule)
 - [PR] 1 dependabot bump (skipped)
-- [Fonte] aci: missing_data → refresh inventory
+- [Fonte] aci: missing_data → verify used items
 - [Fonte] adm_opendata: inventory change → review inventory changes
 - [Fonte] agcm: inventory change → review inventory changes
 

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T20:45:42.281132",
+  "generated_at": "2026-12-04T22:36:43.230900",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -53,7 +53,7 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 13,
+  "open_prs": 12,
   "prs": [
     {
       "number": 20,
@@ -130,13 +130,6 @@
       "title": "docs(findings): committenti e fornitori tra partecipate e acquisti pubblici",
       "repo": "partecipate-monitor",
       "url": "https://github.com/dataciviclab/partecipate-monitor/pull/28",
-      "category": "other"
-    },
-    {
-      "number": 467,
-      "title": "feat(so): licenza per fonte, stato sync e copertura",
-      "repo": "source-observatory",
-      "url": "https://github.com/dataciviclab/source-observatory/pull/467",
       "category": "other"
     },
     {
@@ -1834,7 +1827,7 @@
     },
     {
       "number": 10,
-      "title": "Assenze nella PA: il dato NoiPA \u00e8 in verifica (non 64 milioni di giorni)",
+      "title": "Assenze nella PA: 61,7 M giorni di malattia cumulati al nov 2026, non 64 M giorni/mese",
       "repo": "open-noipa",
       "url": "https://github.com/dataciviclab/open-noipa/discussions/10",
       "category": "Analisi"
@@ -2517,7 +2510,7 @@
     }
   },
   "warnings": [
-    "Many open PRs: 14"
+    "Many open PRs: 13"
   ],
   "radar": {
     "available": true,
@@ -2879,15 +2872,15 @@
   },
   "source_health": {
     "available": true,
-    "captured_at": "2026-12-04T11:04:46+00:00",
-    "sources_checked": 41,
+    "captured_at": "2026-12-04T22:23:03+00:00",
+    "sources_checked": 42,
     "unknown_signal_types": [],
     "regressions": [
       {
         "source": "aci",
         "protocol": "ckan",
-        "detail": "verdict=STALE; items=39",
-        "suggested_action": "refresh inventory"
+        "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
+        "suggested_action": "verify used items"
       },
       {
         "source": "lavoro_opendata",
@@ -2902,9 +2895,27 @@
         "suggested_action": "verify used items"
       },
       {
+        "source": "mur_ustat",
+        "protocol": "ckan",
+        "detail": "verdict=STALE; items=70",
+        "suggested_action": "refresh inventory"
+      },
+      {
         "source": "openbdap",
         "protocol": "ckan",
         "detail": "verdict=STALE; items=3688",
+        "suggested_action": "refresh inventory"
+      },
+      {
+        "source": "opencivitas",
+        "protocol": "html",
+        "detail": "verdict=STALE; items=334",
+        "suggested_action": "refresh inventory"
+      },
+      {
+        "source": "opencoesione",
+        "protocol": "html",
+        "detail": "verdict=STALE; items=402",
         "suggested_action": "refresh inventory"
       }
     ],
@@ -2914,15 +2925,15 @@
         "protocol": "ckan",
         "signal_type": "missing_data",
         "result": "regressione",
-        "detail": "verdict=STALE; items=39",
-        "suggested_action": "refresh inventory"
+        "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
+        "suggested_action": "verify used items"
       },
       {
         "source": "adm_opendata",
         "protocol": "ckan",
         "signal_type": "inventory change",
         "result": "inventory change",
-        "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.9",
+        "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.8",
         "suggested_action": "review inventory changes"
       },
       {
@@ -2946,7 +2957,7 @@
         "protocol": "sdmx",
         "signal_type": "inventory change",
         "result": "inventory change",
-        "detail": "verdict=INVENTORY_CHANGED; items=5052; probed=3663; reachable=0.0%",
+        "detail": "verdict=INVENTORY_CHANGED; items=5053; probed=3664; reachable=0.0%",
         "suggested_action": "review inventory changes"
       },
       {
@@ -2982,6 +2993,14 @@
         "suggested_action": "verify used items"
       },
       {
+        "source": "mur_ustat",
+        "protocol": "ckan",
+        "signal_type": "missing_data",
+        "result": "regressione",
+        "detail": "verdict=STALE; items=70",
+        "suggested_action": "refresh inventory"
+      },
+      {
         "source": "openbdap",
         "protocol": "ckan",
         "signal_type": "missing_data",
@@ -2990,12 +3009,20 @@
         "suggested_action": "refresh inventory"
       },
       {
+        "source": "opencivitas",
+        "protocol": "html",
+        "signal_type": "missing_data",
+        "result": "regressione",
+        "detail": "verdict=STALE; items=334",
+        "suggested_action": "refresh inventory"
+      },
+      {
         "source": "opencoesione",
         "protocol": "html",
-        "signal_type": "inventory change",
-        "result": "inventory change",
-        "detail": "verdict=INVENTORY_CHANGED; items=402; probed=145; reachable=1.4%; readiness=9.0",
-        "suggested_action": "review inventory changes"
+        "signal_type": "missing_data",
+        "result": "regressione",
+        "detail": "verdict=STALE; items=402",
+        "suggested_action": "refresh inventory"
       }
     ]
   },
