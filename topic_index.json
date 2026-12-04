@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-04T20:23:55.039034",
+  "generated_at": "2026-12-04T20:45:42.281132",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -464,7 +464,7 @@
       "sources": [
         "noipa_sparql"
       ],
-      "updated_at": "2026-11-01"
+      "updated_at": "2026-12-04"
     },
     "open-pnrr": {
       "description": "194 miliardi, 285k progetti, 7 dataset: i dati ufficiali del PNRR, puliti e interrogabili",
@@ -58808,9 +58808,19 @@
           "noipa"
         ],
         "category": "pubblica-amministrazione",
-        "clean_rows": 188504,
+        "partitions": {
+          "2019": 239890,
+          "2020": 246733,
+          "2021": 261612,
+          "2022": 257239,
+          "2023": 244914,
+          "2024": 245189,
+          "2025": 244267,
+          "2026": 231369
+        },
+        "clean_rows": 1971213,
         "last_run": {
-          "at": "2026-11-01T12:38:47.395073+00:00",
+          "at": "2026-12-04T19:49:52.952735+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -58877,9 +58887,19 @@
           "noipa"
         ],
         "category": "pubblica-amministrazione",
-        "clean_rows": 1519631,
+        "partitions": {
+          "2019": 1317928,
+          "2020": 1330755,
+          "2021": 1355209,
+          "2022": 1384373,
+          "2023": 1422196,
+          "2024": 1455230,
+          "2025": 1709585,
+          "2026": 1856397
+        },
+        "clean_rows": 11831673,
         "last_run": {
-          "at": "2026-11-01T12:47:17.350856+00:00",
+          "at": "2026-12-04T20:02:59.333129+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -58889,6 +58909,11 @@
           "multi_file": true
         },
         "columns": [
+          {
+            "name": "entry_id",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
           {
             "name": "comune_della_sede",
             "type": "VARCHAR",
@@ -58962,9 +58987,19 @@
           "noipa"
         ],
         "category": "pubblica-amministrazione",
-        "clean_rows": 261303,
+        "partitions": {
+          "2019": 265215,
+          "2020": 261772,
+          "2021": 261643,
+          "2022": 267609,
+          "2023": 303590,
+          "2024": 313513,
+          "2025": 342392,
+          "2026": 320299
+        },
+        "clean_rows": 2336033,
         "last_run": {
-          "at": "2026-11-01T12:52:09.245133+00:00",
+          "at": "2026-12-04T20:09:18.456424+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -58974,6 +59009,11 @@
           "multi_file": true
         },
         "columns": [
+          {
+            "name": "entry_id",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
           {
             "name": "provincia_della_sede",
             "type": "VARCHAR",
@@ -59006,6 +59046,11 @@
           },
           {
             "name": "inquadramento",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "inquadramento_id",
             "type": "VARCHAR",
             "role": "dimension"
           },
@@ -59046,9 +59091,17 @@
           "noipa"
         ],
         "category": "pubblica-amministrazione",
-        "clean_rows": 226672,
+        "partitions": {
+          "2021": 292986,
+          "2022": 292433,
+          "2023": 295292,
+          "2024": 298089,
+          "2025": 272537,
+          "2026": 275699
+        },
+        "clean_rows": 1727036,
         "last_run": {
-          "at": "2026-11-01T12:54:42.324364+00:00",
+          "at": "2026-12-04T20:11:51.639462+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -59058,6 +59111,11 @@
           "multi_file": true
         },
         "columns": [
+          {
+            "name": "entry_id",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
           {
             "name": "provincia_della_sede",
             "type": "VARCHAR",
@@ -59126,9 +59184,19 @@
           "noipa"
         ],
         "category": "pubblica-amministrazione",
-        "clean_rows": 250136,
+        "partitions": {
+          "2019": 283243,
+          "2020": 284799,
+          "2021": 288023,
+          "2022": 293560,
+          "2023": 309445,
+          "2024": 314880,
+          "2025": 327892,
+          "2026": 314651
+        },
+        "clean_rows": 2416493,
         "last_run": {
-          "at": "2026-11-01T12:57:35.798057+00:00",
+          "at": "2026-12-04T20:15:10.203177+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -59138,6 +59206,11 @@
           "multi_file": true
         },
         "columns": [
+          {
+            "name": "entry_id",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
           {
             "name": "comune_della_sede",
             "type": "VARCHAR",
@@ -59211,9 +59284,19 @@
           "noipa"
         ],
         "category": "pubblica-amministrazione",
-        "clean_rows": 1166754,
+        "partitions": {
+          "2019": 1121513,
+          "2020": 1252912,
+          "2021": 1289030,
+          "2022": 1324753,
+          "2023": 1403130,
+          "2024": 1418576,
+          "2025": 1512941,
+          "2026": 1461616
+        },
+        "clean_rows": 10784471,
         "last_run": {
-          "at": "2026-11-01T13:05:54.961557+00:00",
+          "at": "2026-12-04T20:33:57.250272+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -59223,6 +59306,11 @@
           "multi_file": true
         },
         "columns": [
+          {
+            "name": "entry_id",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
           {
             "name": "comune_della_sede",
             "type": "VARCHAR",
