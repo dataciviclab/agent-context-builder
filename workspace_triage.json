@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T07:33:48.422194",
+  "generated_at": "2026-12-04T11:19:15.960292",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -53,15 +53,8 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 16,
+  "open_prs": 13,
   "prs": [
-    {
-      "number": 108,
-      "title": "feat(acb): stato delle fonti in topic_index.sources",
-      "repo": "agent-context-builder",
-      "url": "https://github.com/dataciviclab/agent-context-builder/pull/108",
-      "category": "other"
-    },
     {
       "number": 20,
       "title": "feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)",
@@ -81,13 +74,6 @@
       "title": "feat(pipeline): snapshot dei dati e build del sito senza loader, in ombra (U-02, lotto B)",
       "repo": "data-explorer",
       "url": "https://github.com/dataciviclab/data-explorer/pull/328",
-      "category": "other"
-    },
-    {
-      "number": 327,
-      "title": "fix(loader): tre loader non deterministici \u2014 tiebreaker su ordinamenti con pareggi",
-      "repo": "data-explorer",
-      "url": "https://github.com/dataciviclab/data-explorer/pull/327",
       "category": "other"
     },
     {
@@ -151,13 +137,6 @@
       "title": "docs(findings): committenti e fornitori tra partecipate e acquisti pubblici",
       "repo": "partecipate-monitor",
       "url": "https://github.com/dataciviclab/partecipate-monitor/pull/28",
-      "category": "other"
-    },
-    {
-      "number": 466,
-      "title": "feat(so): base_url, portal_url e license_status nella riga dashboard",
-      "repo": "source-observatory",
-      "url": "https://github.com/dataciviclab/source-observatory/pull/466",
       "category": "other"
     },
     {
@@ -2531,7 +2510,7 @@
     }
   },
   "warnings": [
-    "Many open PRs: 17"
+    "Many open PRs: 14"
   ],
   "radar": {
     "available": true,
@@ -2893,15 +2872,15 @@
   },
   "source_health": {
     "available": true,
-    "captured_at": "2026-12-03T19:46:19+00:00",
+    "captured_at": "2026-12-04T11:04:46+00:00",
     "sources_checked": 41,
     "unknown_signal_types": [],
     "regressions": [
       {
         "source": "aci",
         "protocol": "ckan",
-        "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
-        "suggested_action": "verify used items"
+        "detail": "verdict=STALE; items=39",
+        "suggested_action": "refresh inventory"
       },
       {
         "source": "lavoro_opendata",
@@ -2928,8 +2907,8 @@
         "protocol": "ckan",
         "signal_type": "missing_data",
         "result": "regressione",
-        "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
-        "suggested_action": "verify used items"
+        "detail": "verdict=STALE; items=39",
+        "suggested_action": "refresh inventory"
       },
       {
         "source": "adm_opendata",
@@ -2960,7 +2939,7 @@
         "protocol": "sdmx",
         "signal_type": "inventory change",
         "result": "inventory change",
-        "detail": "verdict=INVENTORY_CHANGED; items=5051; probed=3662; reachable=0.0%",
+        "detail": "verdict=INVENTORY_CHANGED; items=5052; probed=3663; reachable=0.0%",
         "suggested_action": "review inventory changes"
       },
       {
