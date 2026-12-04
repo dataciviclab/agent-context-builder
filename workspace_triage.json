@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T12:19:02.543939",
+  "generated_at": "2026-12-04T07:33:48.422194",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -53,8 +53,15 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 12,
+  "open_prs": 16,
   "prs": [
+    {
+      "number": 108,
+      "title": "feat(acb): stato delle fonti in topic_index.sources",
+      "repo": "agent-context-builder",
+      "url": "https://github.com/dataciviclab/agent-context-builder/pull/108",
+      "category": "other"
+    },
     {
       "number": 20,
       "title": "feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)",
@@ -67,6 +74,27 @@
       "title": "feat(anac-cross): codice IPA della stazione appaltante (#13)",
       "repo": "appalti-pubblici",
       "url": "https://github.com/dataciviclab/appalti-pubblici/pull/19",
+      "category": "other"
+    },
+    {
+      "number": 328,
+      "title": "feat(pipeline): snapshot dei dati e build del sito senza loader, in ombra (U-02, lotto B)",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/pull/328",
+      "category": "other"
+    },
+    {
+      "number": 327,
+      "title": "fix(loader): tre loader non deterministici \u2014 tiebreaker su ordinamenti con pareggi",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/pull/327",
+      "category": "other"
+    },
+    {
+      "number": 326,
+      "title": "feat(shell): shell unica DataCivicLab e template dal prototipo (U-03)",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/pull/326",
       "category": "other"
     },
     {
@@ -88,13 +116,6 @@
       "title": "refactor(raw): source CKAN native al posto di prefetch.py",
       "repo": "giustizia-amministrativa",
       "url": "https://github.com/dataciviclab/giustizia-amministrativa/pull/26",
-      "category": "other"
-    },
-    {
-      "number": 105,
-      "title": "feat(branding): marchio canonico nel pacchetto e tema allineato",
-      "repo": "lab-connectors",
-      "url": "https://github.com/dataciviclab/lab-connectors/pull/105",
       "category": "other"
     },
     {
@@ -133,6 +154,13 @@
       "category": "other"
     },
     {
+      "number": 466,
+      "title": "feat(so): base_url, portal_url e license_status nella riga dashboard",
+      "repo": "source-observatory",
+      "url": "https://github.com/dataciviclab/source-observatory/pull/466",
+      "category": "other"
+    },
+    {
       "number": 532,
       "title": "fix(sdmx,clean): streaming per cubi grandi (unpivot, export, union_by_name)",
       "repo": "toolkit",
@@ -140,7 +168,7 @@
       "category": "other"
     }
   ],
-  "open_issues": 64,
+  "open_issues": 65,
   "issues": [
     {
       "number": 40,
@@ -182,6 +210,13 @@
       "title": "[data] Mart massime: date tipizzate (norma_data/parametro_data)",
       "repo": "costituzione-italiana",
       "url": "https://github.com/dataciviclab/costituzione-italiana/issues/44",
+      "category": "other"
+    },
+    {
+      "number": 325,
+      "title": "Loader non deterministici: tre su nove cambiano output tra due run (tie senza tiebreaker)",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/issues/325",
       "category": "other"
     },
     {
@@ -2496,15 +2531,15 @@
     }
   },
   "warnings": [
-    "Many open PRs: 13"
+    "Many open PRs: 17"
   ],
   "radar": {
     "available": true,
-    "generated_at": "2026-12-03T02:03:42.556519+00:00",
-    "probe_date": "2026-12-03",
+    "generated_at": "2026-12-04T04:10:20.723177+00:00",
+    "probe_date": "2026-12-04",
     "sources_total": 41,
-    "green": 36,
-    "yellow": 5,
+    "green": 39,
+    "yellow": 2,
     "red": 0,
     "persistent_red": 0,
     "sources": [
@@ -2518,16 +2553,16 @@
       },
       {
         "id": "anac",
-        "status": "YELLOW",
+        "status": "GREEN",
         "protocol": "ckan",
-        "http_code": "403",
+        "http_code": "200",
         "note": null,
         "red_streak": 0
       },
       {
         "id": "inps",
         "status": "GREEN",
-        "protocol": "ckan",
+        "protocol": "rest",
         "http_code": "200",
         "note": null,
         "red_streak": 0
@@ -2536,8 +2571,8 @@
         "id": "openbdap",
         "status": "YELLOW",
         "protocol": "ckan",
-        "http_code": "-",
-        "note": "Retry timeout/connection: Timeout (ReadTimeout)",
+        "http_code": "200",
+        "note": "CKAN API returned non-JSON content",
         "red_streak": 0
       },
       {
@@ -2598,17 +2633,17 @@
       },
       {
         "id": "mur_ustat",
-        "status": "YELLOW",
+        "status": "GREEN",
         "protocol": "ckan",
-        "http_code": "-",
-        "note": "Retry timeout/connection: Timeout (ConnectTimeout)",
+        "http_code": "200",
+        "note": null,
         "red_streak": 0
       },
       {
         "id": "opencoesione",
-        "status": "YELLOW",
+        "status": "GREEN",
         "protocol": "html",
-        "http_code": "403",
+        "http_code": "200",
         "note": null,
         "red_streak": 0
       },
@@ -2839,35 +2874,11 @@
     ],
     "unhealthy": [
       {
-        "id": "anac",
-        "status": "YELLOW",
-        "protocol": "ckan",
-        "http_code": "403",
-        "note": null,
-        "red_streak": 0
-      },
-      {
         "id": "openbdap",
         "status": "YELLOW",
         "protocol": "ckan",
-        "http_code": "-",
-        "note": "Retry timeout/connection: Timeout (ReadTimeout)",
-        "red_streak": 0
-      },
-      {
-        "id": "mur_ustat",
-        "status": "YELLOW",
-        "protocol": "ckan",
-        "http_code": "-",
-        "note": "Retry timeout/connection: Timeout (ConnectTimeout)",
-        "red_streak": 0
-      },
-      {
-        "id": "opencoesione",
-        "status": "YELLOW",
-        "protocol": "html",
-        "http_code": "403",
-        "note": null,
+        "http_code": "200",
+        "note": "CKAN API returned non-JSON content",
         "red_streak": 0
       },
       {
@@ -2882,56 +2893,32 @@
   },
   "source_health": {
     "available": true,
-    "captured_at": "2026-12-03T12:00:15+00:00",
+    "captured_at": "2026-12-03T19:46:19+00:00",
     "sources_checked": 41,
     "unknown_signal_types": [],
     "regressions": [
       {
         "source": "aci",
         "protocol": "ckan",
-        "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%; readiness=0.4",
+        "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
         "suggested_action": "verify used items"
-      },
-      {
-        "source": "adm_opendata",
-        "protocol": "ckan",
-        "detail": "verdict=NO_DATA",
-        "suggested_action": "run inventory/validate"
-      },
-      {
-        "source": "anac",
-        "protocol": "ckan",
-        "detail": "verdict=NO_DATA",
-        "suggested_action": "run inventory/validate"
       },
       {
         "source": "lavoro_opendata",
         "protocol": "ckan",
-        "detail": "verdict=UNREACHABLE; items=83; probed=83; reachable=0.0%; readiness=1.0",
+        "detail": "verdict=UNREACHABLE; items=83; probed=83; reachable=0.0%",
         "suggested_action": "verify used items"
       },
       {
         "source": "mit_opendata",
         "protocol": "ckan",
-        "detail": "verdict=UNREACHABLE; items=71; probed=56; reachable=0.0%; readiness=0.9",
+        "detail": "verdict=UNREACHABLE; items=71; probed=56; reachable=0.0%",
         "suggested_action": "verify used items"
-      },
-      {
-        "source": "mur_ustat",
-        "protocol": "ckan",
-        "detail": "verdict=STALE; items=70; probed=17; reachable=0.0%; readiness=1.0",
-        "suggested_action": "refresh inventory"
       },
       {
         "source": "openbdap",
         "protocol": "ckan",
-        "detail": "verdict=NO_DATA",
-        "suggested_action": "run inventory/validate"
-      },
-      {
-        "source": "opencoesione",
-        "protocol": "html",
-        "detail": "verdict=STALE; items=561; probed=248; reachable=12.1%; readiness=1.0",
+        "detail": "verdict=STALE; items=3688",
         "suggested_action": "refresh inventory"
       }
     ],
@@ -2941,47 +2928,31 @@
         "protocol": "ckan",
         "signal_type": "missing_data",
         "result": "regressione",
-        "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%; readiness=0.4",
+        "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
         "suggested_action": "verify used items"
       },
       {
         "source": "adm_opendata",
         "protocol": "ckan",
-        "signal_type": "missing_data",
-        "result": "regressione",
-        "detail": "verdict=NO_DATA",
-        "suggested_action": "run inventory/validate"
+        "signal_type": "inventory change",
+        "result": "inventory change",
+        "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.9",
+        "suggested_action": "review inventory changes"
       },
       {
         "source": "agcm",
         "protocol": "ckan",
         "signal_type": "inventory change",
         "result": "inventory change",
-        "detail": "verdict=INVENTORY_CHANGED; items=1141; probed=1086; reachable=0.5%; readiness=1.0",
+        "detail": "verdict=INVENTORY_CHANGED; items=1141; probed=1086; reachable=0.5%; readiness=9.8",
         "suggested_action": "review inventory changes"
-      },
-      {
-        "source": "anac",
-        "protocol": "ckan",
-        "signal_type": "missing_data",
-        "result": "regressione",
-        "detail": "verdict=NO_DATA",
-        "suggested_action": "run inventory/validate"
       },
       {
         "source": "covip",
         "protocol": "html",
         "signal_type": "inventory change",
         "result": "inventory change",
-        "detail": "verdict=INVENTORY_CHANGED; items=18; probed=1; reachable=0.0%; readiness=1.0",
-        "suggested_action": "review inventory changes"
-      },
-      {
-        "source": "inps",
-        "protocol": "ckan",
-        "signal_type": "inventory change",
-        "result": "inventory change",
-        "detail": "verdict=INVENTORY_CHANGED; items=2517; probed=1814; reachable=99.0%; readiness=9.9",
+        "detail": "verdict=INVENTORY_CHANGED; items=18; probed=1; reachable=0.0%",
         "suggested_action": "review inventory changes"
       },
       {
@@ -2997,7 +2968,7 @@
         "protocol": "ckan",
         "signal_type": "missing_data",
         "result": "regressione",
-        "detail": "verdict=UNREACHABLE; items=83; probed=83; reachable=0.0%; readiness=1.0",
+        "detail": "verdict=UNREACHABLE; items=83; probed=83; reachable=0.0%",
         "suggested_action": "verify used items"
       },
       {
@@ -3021,32 +2992,24 @@
         "protocol": "ckan",
         "signal_type": "missing_data",
         "result": "regressione",
-        "detail": "verdict=UNREACHABLE; items=71; probed=56; reachable=0.0%; readiness=0.9",
+        "detail": "verdict=UNREACHABLE; items=71; probed=56; reachable=0.0%",
         "suggested_action": "verify used items"
-      },
-      {
-        "source": "mur_ustat",
-        "protocol": "ckan",
-        "signal_type": "missing_data",
-        "result": "regressione",
-        "detail": "verdict=STALE; items=70; probed=17; reachable=0.0%; readiness=1.0",
-        "suggested_action": "refresh inventory"
       },
       {
         "source": "openbdap",
         "protocol": "ckan",
         "signal_type": "missing_data",
         "result": "regressione",
-        "detail": "verdict=NO_DATA",
-        "suggested_action": "run inventory/validate"
+        "detail": "verdict=STALE; items=3688",
+        "suggested_action": "refresh inventory"
       },
       {
         "source": "opencoesione",
         "protocol": "html",
-        "signal_type": "missing_data",
-        "result": "regressione",
-        "detail": "verdict=STALE; items=561; probed=248; reachable=12.1%; readiness=1.0",
-        "suggested_action": "refresh inventory"
+        "signal_type": "inventory change",
+        "result": "inventory change",
+        "detail": "verdict=INVENTORY_CHANGED; items=402; probed=145; reachable=1.4%; readiness=9.0",
+        "suggested_action": "review inventory changes"
       }
     ]
   },
@@ -3208,11 +3171,11 @@
       "repo": "filiere-agroalimentari",
       "available": true,
       "source_repo": "dataciviclab/filiere-agroalimentari",
-      "updated_at": "2026-11-24",
+      "updated_at": "2026-12-03",
       "datasets": 7,
       "marts": 15,
       "checks": 0,
-      "codelists": 0,
+      "codelists": 2,
       "gcs": 6,
       "reason": ""
     },
