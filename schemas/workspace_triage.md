@@ -23,7 +23,8 @@ Pubblicato su branch `context`. Consumato da `lab-dashboard` e agenti MCP.
   },
   "source_health": {
     "available": true,
-    "sources_checked": 36,
+    "captured_at": "2026-12-03T19:53:34+00:00",
+    "sources_checked": 41,
     "unknown_signal_types": [],
     "regressions": [],
     "alerts": []
@@ -55,3 +56,11 @@ Default (senza section): riepilogo compatto.
 Con `section=`: solo la sezione richiesta.
 
 Sezioni disponibili: `radar`, `prs`, `issues`, `discussions`, `registry`, `git`, `warnings`, `pipeline`, `source_health`.
+
+### Perché `source_health` non contiene lo stato delle fonti
+
+`source_health` è il canale di **attenzione**: segnali `missing_data`/`inventory change`
+e `regressions`, che il bootstrap e la dashboard mostrano come cose da guardare.
+Lo stato per fonte (verdict, freschezza, copertura, tipo di accesso) vive in
+`topic_index.sources`, il registro macchina che explorer e MCP interrogano.
+Tenerli separati evita di pubblicare un catalogo dentro un canale di alert.

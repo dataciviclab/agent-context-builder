@@ -7,7 +7,9 @@ from lab_connectors.registry import Registry
 
 from agent_context_builder.signals import (
     parse_source_observatory_signals,
+    parse_sources_dashboard,
 )
+from tests.conftest import sample_sources_dashboard_json
 
 
 def _sample_json(signals: list[dict] | None = None) -> str:
@@ -473,3 +475,20 @@ def test_legacy_payload_from_source_observatory_produces_alerts():
     }
     assert [s.source for s in so.regressions] == ["opencoesione", "down_demo"]
     assert so.drift_alerts[0].suggested_action == "refresh inventory"
+
+
+@pytest.mark.contract
+def test_parse_sources_dashboard():
+    dashboard = parse_sources_dashboard(sample_sources_dashboard_json())
+
+    assert len(dashboard.sources) == 4
+    assert dashboard.generated_at == "2026-12-03T19:53:34+00:00"
+    inps = next(s for s in dashboard.sources if s.source_id == "inps")
+    assert inps.protocol == "rest"
+    assert inps.datasets_in_use == 21
+    agcm = next(s for s in dashboard.sources if s.source_id == "agcm")
+    assert agcm.coverage_probed_pct == 0.5
+    assert agcm.groups_probed == 5
+    assert agcm.groups_total == 1086
+    assert agcm.base_url is None
+    assert agcm.license is None
