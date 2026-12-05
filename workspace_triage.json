@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-05T12:06:28.726593",
+  "generated_at": "2026-12-05T19:57:10.835487",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -54,8 +54,15 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 13,
+  "open_prs": 11,
   "prs": [
+    {
+      "number": 114,
+      "title": "feat(acb): passthrough licenze, pulizia RadarSource e check slug duplicati",
+      "repo": "agent-context-builder",
+      "url": "https://github.com/dataciviclab/agent-context-builder/pull/114",
+      "category": "other"
+    },
     {
       "number": 20,
       "title": "feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)",
@@ -68,27 +75,6 @@
       "title": "feat(anac-cross): codice IPA della stazione appaltante (#13)",
       "repo": "appalti-pubblici",
       "url": "https://github.com/dataciviclab/appalti-pubblici/pull/19",
-      "category": "other"
-    },
-    {
-      "number": 330,
-      "title": "fix(anni): loader e pagine senza finestre di anni hardcoded",
-      "repo": "data-explorer",
-      "url": "https://github.com/dataciviclab/data-explorer/pull/330",
-      "category": "other"
-    },
-    {
-      "number": 328,
-      "title": "feat(pipeline): snapshot dei dati e build del sito senza loader, in ombra (U-02, lotto B)",
-      "repo": "data-explorer",
-      "url": "https://github.com/dataciviclab/data-explorer/pull/328",
-      "category": "other"
-    },
-    {
-      "number": 326,
-      "title": "feat(platform): shell unificata, homepage e template dal prototipo (U-03)",
-      "repo": "data-explorer",
-      "url": "https://github.com/dataciviclab/data-explorer/pull/326",
       "category": "other"
     },
     {
@@ -120,13 +106,6 @@
       "category": "other"
     },
     {
-      "number": 32,
-      "title": "chore(post-catalog): aggiorna source catalog (schedule)",
-      "repo": "open-mur",
-      "url": "https://github.com/dataciviclab/open-mur/pull/32",
-      "category": "other"
-    },
-    {
       "number": 21,
       "title": "feat(compose): finanziamento universitario (SIOPE + BDAP)",
       "repo": "open-mur",
@@ -141,6 +120,13 @@
       "category": "other"
     },
     {
+      "number": 471,
+      "title": "data(so): mur_ustat dichiara IODL 2.0 (70/70 item)",
+      "repo": "source-observatory",
+      "url": "https://github.com/dataciviclab/source-observatory/pull/471",
+      "category": "other"
+    },
+    {
       "number": 532,
       "title": "fix(sdmx,clean): streaming per cubi grandi (unpivot, export, union_by_name)",
       "repo": "toolkit",
@@ -148,8 +134,15 @@
       "category": "other"
     }
   ],
-  "open_issues": 65,
+  "open_issues": 68,
   "issues": [
+    {
+      "number": 113,
+      "title": "[ACB\u2192DE] Proposta: marts, source_name e provenienza editoriale nel topic_index",
+      "repo": "agent-context-builder",
+      "url": "https://github.com/dataciviclab/agent-context-builder/issues/113",
+      "category": "other"
+    },
     {
       "number": 40,
       "title": "anac_aggiudicazioni: IMPORTO_AGGIUDICAZIONE \u00e8 la base d'asta dal 2024 \u2014 chiarimento chiesto ad ANAC",
@@ -190,6 +183,20 @@
       "title": "[data] Mart massime: date tipizzate (norma_data/parametro_data)",
       "repo": "costituzione-italiana",
       "url": "https://github.com/dataciviclab/costituzione-italiana/issues/44",
+      "category": "other"
+    },
+    {
+      "number": 333,
+      "title": "Pagine /temi: corpo nel nuovo design system (follow-up U-03, D-U03-TEMI-01)",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/issues/333",
+      "category": "other"
+    },
+    {
+      "number": 984,
+      "title": "inps-pensioni: mojibake \u00abcontabilit\u00c3  separata\u00bb da correggere nel dato",
+      "repo": "dataset-incubator",
+      "url": "https://github.com/dataciviclab/dataset-incubator/issues/984",
       "category": "other"
     },
     {
@@ -2511,7 +2518,7 @@
     }
   },
   "warnings": [
-    "Many open PRs: 14"
+    "Many open PRs: 12"
   ],
   "radar": {
     "available": true,
@@ -2881,15 +2888,15 @@
   },
   "source_health": {
     "available": true,
-    "captured_at": "2026-12-05T09:49:33+00:00",
-    "sources_checked": 42,
+    "captured_at": "2026-12-05T19:41:57+00:00",
+    "sources_checked": 43,
     "unknown_signal_types": [],
     "regressions": [
       {
         "source": "aci",
         "protocol": "ckan",
-        "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
-        "suggested_action": "verify used items"
+        "detail": "verdict=STALE; items=39",
+        "suggested_action": "refresh inventory"
       },
       {
         "source": "lavoro_opendata",
@@ -2916,15 +2923,15 @@
         "protocol": "ckan",
         "signal_type": "missing_data",
         "result": "regressione",
-        "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
-        "suggested_action": "verify used items"
+        "detail": "verdict=STALE; items=39",
+        "suggested_action": "refresh inventory"
       },
       {
         "source": "adm_opendata",
         "protocol": "ckan",
         "signal_type": "inventory change",
         "result": "inventory change",
-        "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.9",
+        "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.8",
         "suggested_action": "review inventory changes"
       },
       {
@@ -3195,7 +3202,7 @@
       "repo": "gu-monitor",
       "available": true,
       "source_repo": "dataciviclab/gu-monitor",
-      "updated_at": "2026-12-04",
+      "updated_at": "2026-12-05",
       "datasets": 1,
       "marts": 3,
       "checks": 0,
@@ -3231,7 +3238,7 @@
       "repo": "inpa-reclutamento",
       "available": true,
       "source_repo": "dataciviclab/inpa-reclutamento",
-      "updated_at": "2026-12-04",
+      "updated_at": "2026-12-05",
       "datasets": 4,
       "marts": 12,
       "checks": 0,
@@ -3459,7 +3466,7 @@
       "repo": "open-siope",
       "available": true,
       "source_repo": "dataciviclab/open-siope",
-      "updated_at": "2026-11-25",
+      "updated_at": "2026-12-05",
       "datasets": 10,
       "marts": 15,
       "checks": 0,
@@ -3471,7 +3478,7 @@
       "repo": "opencivitas",
       "available": true,
       "source_repo": "dataciviclab/opencivitas",
-      "updated_at": "2026-12-04",
+      "updated_at": "2026-12-05",
       "datasets": 7,
       "marts": 8,
       "checks": 0,
@@ -3543,7 +3550,7 @@
       "repo": "rna-aiuti-stato",
       "available": true,
       "source_repo": "dataciviclab/rna-aiuti-stato",
-      "updated_at": "2026-11-25",
+      "updated_at": "2026-12-05",
       "datasets": 2,
       "marts": 16,
       "checks": 0,
