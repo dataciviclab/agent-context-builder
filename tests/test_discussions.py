@@ -39,6 +39,36 @@ def test_get_discussions_no_token():
 
 
 @pytest.mark.adapter
+def test_collector_reuses_one_http_client(monkeypatch):
+    """Un solo HttpClient per collector, riusato su tutti i repo."""
+    created: list[dict] = []
+    posts: list[dict] = []
+
+    class FakeClient:
+        def __init__(self, *args, **kwargs):
+            created.append(kwargs)
+
+        def post(self, *args, **kwargs):
+            posts.append(kwargs)
+            return HttpResult(
+                response=fake_response(
+                    200,
+                    json_data={"data": {"repository": {"discussions": {"nodes": []}}}},
+                ),
+                err=None,
+            )
+
+    monkeypatch.setattr("agent_context_builder.discussions.HttpClient", FakeClient)
+
+    collector = DiscussionCollector(org="dataciviclab", token="fake-token")
+    collector.get_discussions(["repo1", "repo2"])
+
+    assert len(created) == 1
+    assert created[0]["use_session"] is True
+    assert len(posts) == 2
+
+
+@pytest.mark.adapter
 def test_get_discussions_api_error(fake_http):
     """HTTP errors are captured in fetch_errors, not raised."""
     fake_http.responses[_GRAPHQL_URL] = HttpResult(
