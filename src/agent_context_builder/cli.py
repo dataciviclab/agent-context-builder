@@ -6,6 +6,7 @@ from pathlib import Path
 import click
 
 from .config import load_config
+from .contract import validate_artifact
 from .discussions import DiscussionCollector
 from .git_local import GitLocalCollector
 from .github import GitHubCollector
@@ -95,23 +96,34 @@ def build(
         fixed_timestamp=generated_at,
     )
 
-    # Generate session_bootstrap.md
+    # Generate all artifacts first. Machine artifacts are validated before
+    # anything is written, so a schema failure cannot leave a partial build.
     click.echo("Generating session_bootstrap.md")
     bootstrap = renderer.render_session_bootstrap()
+
+    click.echo("Generating workspace_triage.json")
+    triage = renderer.render_workspace_triage()
+
+    click.echo("Generating topic_index.json")
+    topics = renderer.render_topic_index()
+
+    for name, payload in (
+        ("workspace_triage", triage),
+        ("topic_index", topics),
+    ):
+        try:
+            validate_artifact(name, payload)
+        except ValueError as exc:
+            raise click.ClickException(str(exc)) from exc
+
     bootstrap_path = out_dir / "session_bootstrap.md"
     bootstrap_path.write_text(bootstrap)
     click.echo(f"  → {bootstrap_path} ({len(bootstrap.split(chr(10)))} lines)")
 
-    # Generate workspace_triage.json
-    click.echo("Generating workspace_triage.json")
-    triage = renderer.render_workspace_triage()
     triage_path = out_dir / "workspace_triage.json"
     triage_path.write_text(json.dumps(triage, indent=2))
     click.echo(f"  → {triage_path}")
 
-    # Generate topic_index.json
-    click.echo("Generating topic_index.json")
-    topics = renderer.render_topic_index()
     topics_path = out_dir / "topic_index.json"
     topics_path.write_text(json.dumps(topics, indent=2))
     click.echo(f"  → {topics_path}")

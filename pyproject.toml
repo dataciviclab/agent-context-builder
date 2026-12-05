@@ -16,6 +16,7 @@ keywords = ["agent", "context", "github", "triage"]
 
 dependencies = [
     "click>=8.0",
+    "jsonschema>=4.0",
     "pydantic>=2.0",
     "pyyaml>=6.0",
     "lab-connectors @ git+https://github.com/dataciviclab/lab-connectors.git",
@@ -39,6 +40,9 @@ Repository = "https://github.com/dataciviclab/agent-context-builder"
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["agent_context_builder*"]
+
+[tool.setuptools.package-data]
+"agent_context_builder.schemas" = ["*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -9,8 +9,11 @@ artifact che dicono ad agenti e umani *"dove cerco, cosa ho, cosa è successo"*.
 | Artifact | Schema | Ruolo |
 |---|---|---|
 | `session_bootstrap.md` | — | Orientamento rapido (markdown) |
-| `workspace_triage.json` | v1 | Stato Lab: radar, PR, issues, discussions, registry, pipeline |
-| `topic_index.json` | v7 | Navigation index: domains → repos → sources → datasets + analisi pubbliche |
+| `workspace_triage.json` | v2 | Stato Lab: radar, PR, issues, discussions, registry, pipeline |
+| `topic_index.json` | v8 | Navigation index: domains → repos → sources → datasets + analisi pubbliche |
+
+I due artifact JSON sono validati contro il JSON Schema in
+`src/agent_context_builder/schemas/` prima della scrittura.
 
 Branch `context`:
 ```text

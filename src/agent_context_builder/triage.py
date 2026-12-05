@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from .config import Config
+from .contract import TRIAGE_SCHEMA_VERSION
 from .discussions import Discussion, DiscussionCollector
 from .git_local import GitLocalCollector, GitState
 from .github import PR, GitHubCollector
@@ -46,6 +47,7 @@ def build_workspace_triage(
     actionable_discussions = [d for d in discussions if d.actionable]
 
     return {
+        "schema_version": TRIAGE_SCHEMA_VERSION,
         "generated_at": fixed_timestamp,
         "workspace_root": str(config.workspace_root) if config.workspace_root else None,
         "repos": config.repos,

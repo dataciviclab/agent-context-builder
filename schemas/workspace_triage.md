@@ -1,11 +1,14 @@
-# workspace_triage.json — Schema v1
+# workspace_triage.json — Schema v2
 
 Pubblicato su branch `context`. Consumato da `lab-dashboard` e agenti MCP.
+Il contratto machine-readable è in
+`src/agent_context_builder/schemas/workspace_triage.schema.json`; questo documento è la guida umana.
 
 ## Struttura
 
 ```json
 {
+  "schema_version": 2,
   "generated_at": "2026-08-28T10:00:00",
   "repos": ["dataset-incubator", "eurostat", ...],
   "prs": [{"number": 1, "title": "...", "repo": "...", "url": "...", "category": "..."}],
@@ -42,7 +45,7 @@ Pubblicato su branch `context`. Consumato da `lab-dashboard` e agenti MCP.
 }
 ```
 
-## v2 (registry) — cosa cambia
+## Registry v2 — cosa cambia
 
 - `registry_summary[]`: niente più `signals`/`signals_detail`/`entities`. La
   freschezza per dataset vive in `topic_index.datasets[].last_run`
