@@ -48,7 +48,10 @@
       }
     },
     "sources_generated_at": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "usage": {
       "type": "object",
@@ -132,7 +135,10 @@
           "type": "string"
         },
         "domain": {
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "n_datasets": {
           "type": "integer",
@@ -149,14 +155,23 @@
           }
         },
         "updated_at": {
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": true
     },
     "dataset": {
       "type": "object",
-      "required": ["slug", "name", "source_id", "registry_source", "published"],
+      "required": [
+        "slug",
+        "name",
+        "source_id",
+        "registry_source",
+        "published"
+      ],
       "properties": {
         "slug": {
           "type": "string",
@@ -169,7 +184,10 @@
           "type": "string"
         },
         "source_id": {
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "source": {
           "type": "string"
@@ -181,7 +199,10 @@
           "type": "boolean"
         },
         "period": {
-          "type": ["object", "null"]
+          "type": [
+            "object",
+            "null"
+          ]
         },
         "tags": {
           "type": "array",
@@ -196,13 +217,22 @@
           "type": "object"
         },
         "clean_rows": {
-          "type": ["integer", "null"]
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "last_run": {
-          "type": ["object", "null"]
+          "type": [
+            "object",
+            "null"
+          ]
         },
         "location": {
-          "type": ["object", "null"]
+          "type": [
+            "object",
+            "null"
+          ]
         },
         "columns": {
           "type": "array",
@@ -229,44 +259,108 @@
           "type": "string"
         },
         "base_url": {
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "portal_url": {
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "license": {
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "license_status": {
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "verdict": {
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "freshness_hours": {
-          "type": ["number", "null"]
+          "type": [
+            "number",
+            "null"
+          ]
         },
         "coverage_probed_pct": {
-          "type": ["number", "null"]
+          "type": [
+            "number",
+            "null"
+          ]
         },
         "coverage_status": {
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "groups_probed": {
-          "type": ["integer", "null"]
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "groups_total": {
-          "type": ["integer", "null"]
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "last_inventory": {
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license_title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license_attribution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "licenses": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/license_entry"
+          }
         }
       },
       "additionalProperties": true
     },
     "usage": {
       "type": "object",
-      "required": ["n_datasets", "n_published", "tracked"],
+      "required": [
+        "n_datasets",
+        "n_published",
+        "tracked"
+      ],
       "properties": {
         "n_datasets": {
           "type": "integer",
@@ -281,6 +375,30 @@
         }
       },
       "additionalProperties": true
+    },
+    "license_entry": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "url",
+        "items"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "items": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

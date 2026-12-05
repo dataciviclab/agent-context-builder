@@ -46,11 +46,8 @@ il trigger `freshness_unknown` (`docs/runbook.md`); (3) inventario vuoto, nessun
 riga da datare. Un `null` non significa «fonte mai inventariata»: `freshness_basis`
 non è esposto, quindi per distinguere serve il report per fonte di SO.
 
-**`base_url`, `portal_url` e `license_status` sono pubblicati da SO; `license` resta
-nullable e oggi è `null` quando la fonte non dichiara una licenza.** Servono alla
-scheda fonte: `base_url` e `portal_url` sono già valorizzati, `license_status`
-distingue `unknown` da un campo assente, `license` si popola quando SO deriva una
-licenza dichiarata.
+**`base_url`, `portal_url` e i campi licenza sono pubblicati da SO.** Servono alla
+scheda fonte: link alla fonte, link alla licenza, etichetta leggibile.
 
 - `base_url` è l'**endpoint usato per l'accesso/probe** (per le fonti CKAN è
   `.../api/3/action/package_list?limit=1`): serve a un agente, non a un umano.
@@ -60,11 +57,30 @@ licenza dichiarata.
   reale: 19/41 radice del portale CKAN, 2 origine (`inps`, `mef_finanze`), 3 da
   `area_pages`, 17 identici a `base_url` — 24/41 diversi. È questo che va linkato
   in una scheda.
-- `license` + `license_status`: oggi nessuna fonte dichiara una licenza, quindi
-  `license` è `null` e `license_status` è `"unknown"`. I due campi insieme
-  distinguono **«la fonte non dichiara»** (`unknown`) da **«non l'abbiamo letta»**
-  (campo assente, `null`) — senza `license_status` un `null` è ambiguo e chi
-  scrive la scheda tende a dire «non dichiarata» a torto.
+- `license` + `license_status` + `license_title` + `license_url` +
+  `license_attribution`: `license` è l'identificatore (`cc-by-4.0`, `iodl-2.0`,
+  `eu-reuse-2011-833`, …), gli altri sono l'etichetta leggibile, la pagina della
+  licenza e il testo di citazione quando la fonte lo richiede.
+  `license_status` vale `declared` (una licenza unica), `mixed` (la fonte ne
+  dichiara più d'una) o `unknown` (non dichiarata / non verificabile).
+- `licenses[]`: presente **solo** per `mixed`, con una voce per licenza
+  (`id`, `title`, `url`, `items`) ordinata per numero di item. Con
+  `license_status: "mixed"` il campo `license` è `null`: non esiste un valore
+  unico, e sceglierne uno sarebbe una nostra decisione, non della fonte.
+
+**`license: null` va letto sempre insieme a `license_status`:**
+
+| `license_status` | `license` | `licenses` | Significato |
+|---|---|---|---|
+| `declared` | id | assente | una sola licenza: titolo e URL sono valorizzati |
+| `mixed` | `null` | ≥ 2 voci | la fonte dichiara più licenze: nessun valore unico esiste |
+| `unknown` | `null` | assente | non dichiarata, oppure non verificabile |
+
+`license: null` non significa mai «pubblico dominio» né «senza licenza». Con
+`unknown` la licenza non è dichiarata a monte o non è verificabile; con `mixed`
+la fonte dichiara più licenze, elencate in `licenses[]`, e non esiste un valore
+unico. La scheda deve dire «non dichiarata a monte» per `unknown` e «licenze
+diverse» per `mixed`.
 
 Le metriche interne di SO (`avg_readiness`, `verdict_score`, `csv_count`,
 `reachable`, `publisher`, `source_kind`, `observation_mode`, ...) **non** entrano
@@ -121,7 +137,16 @@ finché SO non la pubblica. Al 2026-12-04 `eurostat` è in questo caso (58 datas
       "base_url": "https://dati.anticorruzione.it/opendata/api/3/action/package_list?limit=1",
       "portal_url": "https://dati.anticorruzione.it/opendata",
       "license": null,
-      "license_status": "unknown",
+      "license_status": "mixed",
+      "license_title": null,
+      "license_url": null,
+      "license_attribution": null,
+      "licenses": [
+        {"id": "cc-by-sa-4.0", "title": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+         "url": "https://creativecommons.org/licenses/by-sa/4.0/", "items": 61},
+        {"id": "cc-by-4.0", "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+         "url": "https://creativecommons.org/licenses/by/4.0/", "items": 9}
+      ],
       "verdict": "STABLE",
       "freshness_hours": 17.0,
       "coverage_probed_pct": 97.9,
@@ -129,6 +154,24 @@ finché SO non la pubblica. Al 2026-12-04 `eurostat` è in questo caso (58 datas
       "groups_probed": 47,
       "groups_total": 48,
       "last_inventory": "2026-12-03T17:56:10+00:00"
+    },
+    "agcm": {
+      "name": "AGCM — Open Data",
+      "protocol": "ckan",
+      "base_url": "https://dati.agcm.it/api/3/action/package_list?limit=1",
+      "portal_url": "https://dati.agcm.it",
+      "license": "cc-by-4.0",
+      "license_status": "declared",
+      "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_attribution": null,
+      "verdict": "INVENTORY_CHANGED",
+      "freshness_hours": 0.1,
+      "coverage_probed_pct": 0.5,
+      "coverage_status": "partial",
+      "groups_probed": 5,
+      "groups_total": 1086,
+      "last_inventory": "2026-12-03T19:46:19+00:00"
     }
   },
   "sources_generated_at": "2026-12-03T19:53:34+00:00",
@@ -233,7 +276,7 @@ domain (tema editoriale da data-explorer/catalog/themes.json)
 | `sources_generated_at` | string\|null | `generated_at` di `sources_dashboard.json`; `null` se il dashboard manca |
 | `usage` | object | `source_id → {n_datasets, n_published, tracked}`; aggregato ACB, non letto da SO |
 | `usage.*.tracked` | bool | la fonte ha una scheda in `sources` (metadati SO) |
-| `checks[]` | list | Anomalie di struttura dai registry (`repo`, `id`, `status`, `detail`, `action`); vuoto = tutto a posto |
+| `checks[]` | list | Anomalie di struttura dai registry (`repo`, `id`, `status`, `detail`, `action`) più i check cross-repo; vuoto = tutto a posto. `duplicate_slug` segnala uno slug definito in 2+ repo: `by_slug` ne tiene uno solo, gli altri non sono raggiungibili |
 | `datasets.*.published` | bool | Il dataset ha una pagina Explorer (`analyses_by_dataset`), non un campo editoriale del repo |
 | `datasets.*.partitions` | object | Partizione pubblicata → righe clean (assente per mart-only / non rieseguiti) |
 | `datasets.*.last_run` | object | `{at, year, status}` dell'esecuzione più recente su tutte le partizioni |

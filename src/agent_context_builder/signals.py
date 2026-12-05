@@ -149,7 +149,6 @@ class RadarSource:
     observation_mode: str
     http_code: str
     last_check: str
-    datasets_in_use: list[str] = field(default_factory=list)
     note: str | None = None
     red_streak: int = 0
 
@@ -188,6 +187,10 @@ class SourceStatus:
     portal_url: str | None = None
     license: str | None = None
     license_status: str | None = None
+    license_title: str | None = None
+    license_url: str | None = None
+    license_attribution: str | None = None
+    licenses: list[dict[str, Any]] | None = None
     verdict: str | None = None
     freshness_hours: float | None = None
     coverage_probed_pct: float | None = None
@@ -236,7 +239,6 @@ def parse_radar_summary(raw: str) -> RadarSummary:
             observation_mode=s.get("observation_mode", ""),
             http_code=s.get("http_code", "-"),
             last_check=s.get("last_check", ""),
-            datasets_in_use=s.get("datasets_in_use") or [],
             note=s.get("note"),
             red_streak=s.get("red_streak", 0),
         )
@@ -275,6 +277,10 @@ def parse_sources_dashboard(raw: str) -> SourcesDashboard:
             portal_url=s.get("portal_url"),
             license=s.get("license"),
             license_status=s.get("license_status"),
+            license_title=s.get("license_title"),
+            license_url=s.get("license_url"),
+            license_attribution=s.get("license_attribution"),
+            licenses=s.get("licenses"),
             verdict=s.get("verdict"),
             freshness_hours=s.get("freshness_hours"),
             coverage_probed_pct=s.get("coverage_probed_pct", s.get("coverage_pct")),
