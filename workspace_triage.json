@@ -1,5 +1,6 @@
 {
-  "generated_at": "2026-12-05T06:21:45.926135",
+  "schema_version": 2,
+  "generated_at": "2026-12-05T10:58:35.408533",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -2865,7 +2866,7 @@
   },
   "source_health": {
     "available": true,
-    "captured_at": "2026-12-04T22:23:03+00:00",
+    "captured_at": "2026-12-05T09:49:33+00:00",
     "sources_checked": 42,
     "unknown_signal_types": [],
     "regressions": [
@@ -2888,27 +2889,9 @@
         "suggested_action": "verify used items"
       },
       {
-        "source": "mur_ustat",
-        "protocol": "ckan",
-        "detail": "verdict=STALE; items=70",
-        "suggested_action": "refresh inventory"
-      },
-      {
         "source": "openbdap",
         "protocol": "ckan",
         "detail": "verdict=STALE; items=3688",
-        "suggested_action": "refresh inventory"
-      },
-      {
-        "source": "opencivitas",
-        "protocol": "html",
-        "detail": "verdict=STALE; items=334",
-        "suggested_action": "refresh inventory"
-      },
-      {
-        "source": "opencoesione",
-        "protocol": "html",
-        "detail": "verdict=STALE; items=402",
         "suggested_action": "refresh inventory"
       }
     ],
@@ -2926,7 +2909,7 @@
         "protocol": "ckan",
         "signal_type": "inventory change",
         "result": "inventory change",
-        "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.8",
+        "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.9",
         "suggested_action": "review inventory changes"
       },
       {
@@ -2986,14 +2969,6 @@
         "suggested_action": "verify used items"
       },
       {
-        "source": "mur_ustat",
-        "protocol": "ckan",
-        "signal_type": "missing_data",
-        "result": "regressione",
-        "detail": "verdict=STALE; items=70",
-        "suggested_action": "refresh inventory"
-      },
-      {
         "source": "openbdap",
         "protocol": "ckan",
         "signal_type": "missing_data",
@@ -3002,20 +2977,12 @@
         "suggested_action": "refresh inventory"
       },
       {
-        "source": "opencivitas",
-        "protocol": "html",
-        "signal_type": "missing_data",
-        "result": "regressione",
-        "detail": "verdict=STALE; items=334",
-        "suggested_action": "refresh inventory"
-      },
-      {
         "source": "opencoesione",
         "protocol": "html",
-        "signal_type": "missing_data",
-        "result": "regressione",
-        "detail": "verdict=STALE; items=402",
-        "suggested_action": "refresh inventory"
+        "signal_type": "inventory change",
+        "result": "inventory change",
+        "detail": "verdict=INVENTORY_CHANGED; items=402; probed=145; reachable=1.4%; readiness=9.0",
+        "suggested_action": "review inventory changes"
       }
     ]
   },
