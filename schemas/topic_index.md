@@ -76,9 +76,11 @@ scheda fonte: link alla fonte, link alla licenza, etichetta leggibile.
 | `mixed` | `null` | ≥ 2 voci | la fonte dichiara più licenze: nessun valore unico esiste |
 | `unknown` | `null` | assente | non dichiarata, oppure non verificabile |
 
-`null` non significa «pubblico dominio»: significa che la fonte non dichiara una
-licenza, oppure che non è verificabile. La scheda deve dire «non dichiarata a
-monte» per `unknown` e «licenze diverse» per `mixed`, mai «senza licenza».
+`license: null` non significa mai «pubblico dominio» né «senza licenza». Con
+`unknown` la licenza non è dichiarata a monte o non è verificabile; con `mixed`
+la fonte dichiara più licenze, elencate in `licenses[]`, e non esiste un valore
+unico. La scheda deve dire «non dichiarata a monte» per `unknown` e «licenze
+diverse» per `mixed`.
 
 Le metriche interne di SO (`avg_readiness`, `verdict_score`, `csv_count`,
 `reachable`, `publisher`, `source_kind`, `observation_mode`, ...) **non** entrano
