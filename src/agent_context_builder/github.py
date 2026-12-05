@@ -111,7 +111,7 @@ class GitHubCollector:
         self.org = org
         self.token = token
         self.base_url = "https://api.github.com"
-        self._http = http_client or HttpClient(timeout=10)
+        self._http = http_client or HttpClient(timeout=10, use_session=True)
         # Populated by get_prs/get_issues — maps "<repo>:prs" or "<repo>:issues" to error message
         self.fetch_errors: dict[str, str] = {}
         # PR richieste due volte (bootstrap + triage): una fetch per (repos, state).

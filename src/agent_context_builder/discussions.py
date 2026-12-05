@@ -83,7 +83,7 @@ class DiscussionCollector:
         if not self.token:
             raise ValueError("GitHub token required for GraphQL Discussions API")
 
-        client = self._http or HttpClient(timeout=10)
+        client = self._http or HttpClient(timeout=10, use_session=True)
         result = client.post(
             _GRAPHQL_URL,
             json={"query": _QUERY, "variables": {"owner": self.org, "repo": repo, "first": first}},
