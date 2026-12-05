@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-05T11:36:46.990144",
+  "generated_at": "2026-12-05T12:06:28.726593",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -54,7 +54,7 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 12,
+  "open_prs": 13,
   "prs": [
     {
       "number": 20,
@@ -68,6 +68,13 @@
       "title": "feat(anac-cross): codice IPA della stazione appaltante (#13)",
       "repo": "appalti-pubblici",
       "url": "https://github.com/dataciviclab/appalti-pubblici/pull/19",
+      "category": "other"
+    },
+    {
+      "number": 330,
+      "title": "fix(anni): loader e pagine senza finestre di anni hardcoded",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/pull/330",
       "category": "other"
     },
     {
@@ -2504,14 +2511,14 @@
     }
   },
   "warnings": [
-    "Many open PRs: 13"
+    "Many open PRs: 14"
   ],
   "radar": {
     "available": true,
-    "generated_at": "2026-12-04T04:10:20.723177+00:00",
-    "probe_date": "2026-12-04",
-    "sources_total": 41,
-    "green": 39,
+    "generated_at": "2026-12-05T11:49:53.716658+00:00",
+    "probe_date": "2026-12-05",
+    "sources_total": 42,
+    "green": 40,
     "yellow": 2,
     "red": 0,
     "persistent_red": 0,
@@ -2838,6 +2845,14 @@
       },
       {
         "id": "istat_dbnomics",
+        "status": "GREEN",
+        "protocol": "rest",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
+      },
+      {
+        "id": "eurostat",
         "status": "GREEN",
         "protocol": "rest",
         "http_code": "200",
