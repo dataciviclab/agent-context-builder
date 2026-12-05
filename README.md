@@ -100,6 +100,8 @@ pip install -e ".[dev]"
 agent-context build --config dataciviclab.config.yml --out generated/
 ```
 
+`--timing` stampa i tempi per fase (bootstrap, triage, topic_index, validation, write).
+
 ## Sviluppo
 
 ```bash

@@ -70,7 +70,8 @@ jobs:
           agent-context build \
             --config dataciviclab.config.yml \
             --out generated/ \
-            --github-token "$GITHUB_TOKEN"
+            --github-token "$GITHUB_TOKEN" \
+            --timing
 
       - name: Publish to context branch
         env:

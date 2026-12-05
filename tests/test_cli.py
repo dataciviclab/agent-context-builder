@@ -136,6 +136,37 @@ def test_build_rejects_invalid_topic_index(tmp_path: Path):
     assert not (out / "topic_index.json").exists()
 
 
+def test_build_timing_output(tmp_path: Path):
+    """--timing stampa i tempi per fase senza cambiare gli artifact."""
+    config_path, cfg = _minimal_config(tmp_path)
+    out = tmp_path / "out_timing"
+
+    with (
+        patch("agent_context_builder.cli.load_config", return_value=cfg),
+        patch("agent_context_builder.cli.GitHubCollector"),
+        patch("agent_context_builder.cli.GitLocalCollector"),
+        patch("agent_context_builder.cli.Renderer") as rdr_cls,
+    ):
+        rdr_cls.return_value = _mock_renderer()
+        runner = CliRunner()
+        result = runner.invoke(
+            cli,
+            [
+                "build",
+                "--config",
+                str(config_path),
+                "--out",
+                str(out),
+                "--timing",
+            ],
+        )
+
+    assert result.exit_code == 0, result.output
+    assert "Timings:" in result.output
+    assert "bootstrap" in result.output
+    assert "total" in result.output
+
+
 def test_build_without_token_skips_discussions(tmp_path: Path):
     """When --github-token is not set, discussions collector is None."""
     config_path, cfg = _minimal_config(tmp_path)

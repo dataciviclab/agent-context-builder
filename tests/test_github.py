@@ -79,6 +79,31 @@ class TestGetRepoPrs:
         assert "some-repo:prs" in collector.fetch_errors
         assert "HTTP 403" in collector.fetch_errors["some-repo:prs"]
 
+    def test_get_prs_is_cached_between_calls(self, fake_http):
+        """Bootstrap e triage chiedono le stesse PR: una sola fetch."""
+        _register_get(
+            fake_http,
+            f"{_GITHUB_API}/pulls",
+            status=200,
+            json_data=[
+                {
+                    "number": 1,
+                    "title": "feat: test",
+                    "html_url": "https://example.test/pr/1",
+                    "state": "open",
+                    "user": {"login": "dev"},
+                }
+            ],
+        )
+        collector = _make_collector(fake_http)
+
+        first = collector.get_prs(["some-repo"])
+        second = collector.get_prs(["some-repo"])
+
+        assert first == second
+        pulls = [r for r in fake_http.requests if r[1] == f"{_GITHUB_API}/pulls"]
+        assert len(pulls) == 1
+
 
 class TestGetIssues:
     """get_issues deve propagare 4xx come errori."""

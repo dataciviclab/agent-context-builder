@@ -1,6 +1,7 @@
 """Command-line interface for agent-context-builder."""
 
 import json
+import time
 from pathlib import Path
 
 import click
@@ -50,12 +51,19 @@ def cli():
     default=None,
     help="Fixed timestamp for deterministic output (ISO format, for testing)",
 )
+@click.option(
+    "--timing",
+    is_flag=True,
+    default=False,
+    help="Print per-phase timings to stdout.",
+)
 def build(
     config: str,
     out: str,
     github_token: str | None,
     workspace_root: str | None,
     generated_at: str | None,
+    timing: bool,
 ):
     """Build context artifacts.
 
@@ -65,6 +73,8 @@ def build(
     config_path = Path(config)
     out_dir = Path(out)
     out_dir.mkdir(parents=True, exist_ok=True)
+    build_start = time.perf_counter()
+    timings: dict[str, float] = {}
 
     click.echo(f"Loading config from {config_path}")
     cfg = load_config(config_path)
@@ -99,14 +109,21 @@ def build(
     # Generate all artifacts first. Machine artifacts are validated before
     # anything is written, so a schema failure cannot leave a partial build.
     click.echo("Generating session_bootstrap.md")
+    phase_start = time.perf_counter()
     bootstrap = renderer.render_session_bootstrap()
+    timings["bootstrap"] = time.perf_counter() - phase_start
 
     click.echo("Generating workspace_triage.json")
+    phase_start = time.perf_counter()
     triage = renderer.render_workspace_triage()
+    timings["triage"] = time.perf_counter() - phase_start
 
     click.echo("Generating topic_index.json")
+    phase_start = time.perf_counter()
     topics = renderer.render_topic_index()
+    timings["topic_index"] = time.perf_counter() - phase_start
 
+    phase_start = time.perf_counter()
     for name, payload in (
         ("workspace_triage", triage),
         ("topic_index", topics),
@@ -115,7 +132,9 @@ def build(
             validate_artifact(name, payload)
         except ValueError as exc:
             raise click.ClickException(str(exc)) from exc
+    timings["validation"] = time.perf_counter() - phase_start
 
+    phase_start = time.perf_counter()
     bootstrap_path = out_dir / "session_bootstrap.md"
     bootstrap_path.write_text(bootstrap)
     click.echo(f"  → {bootstrap_path} ({len(bootstrap.split(chr(10)))} lines)")
@@ -127,6 +146,12 @@ def build(
     topics_path = out_dir / "topic_index.json"
     topics_path.write_text(json.dumps(topics, indent=2))
     click.echo(f"  → {topics_path}")
+    timings["write"] = time.perf_counter() - phase_start
+    timings["total"] = time.perf_counter() - build_start
+
+    if timing:
+        parts = [f"{name} {seconds:.2f}s" for name, seconds in timings.items()]
+        click.echo("Timings: " + " · ".join(parts))
 
     click.echo(f"\n✓ Build complete: {len(list(out_dir.glob('*')))} artifacts")
 
