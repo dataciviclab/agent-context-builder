@@ -146,6 +146,9 @@ class GitHubCollector:
         key = (tuple(repos), state)
         if key in self._pr_cache:
             return list(self._pr_cache[key])
+        # Cache per-run, inclusi i risultati parziali: bootstrap e triage devono
+        # vedere lo stesso set. Gli errori restano in fetch_errors; un fallimento
+        # transitorio non viene ritentato nella seconda chiamata dello stesso build.
         for repo in repos:
             try:
                 prs.extend(self._get_repo_prs(repo, state))

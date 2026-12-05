@@ -104,6 +104,59 @@ class TestGetRepoPrs:
         pulls = [r for r in fake_http.requests if r[1] == f"{_GITHUB_API}/pulls"]
         assert len(pulls) == 1
 
+    def test_get_prs_returns_a_copy_of_the_list(self, fake_http):
+        """Mutare la lista restituita non inquina la cache."""
+        _register_get(
+            fake_http,
+            f"{_GITHUB_API}/pulls",
+            status=200,
+            json_data=[
+                {
+                    "number": 1,
+                    "title": "feat: test",
+                    "html_url": "https://example.test/pr/1",
+                    "state": "open",
+                    "user": {"login": "dev"},
+                }
+            ],
+        )
+        collector = _make_collector(fake_http)
+
+        first = collector.get_prs(["some-repo"])
+        first.append(None)
+        second = collector.get_prs(["some-repo"])
+
+        assert len(second) == 1
+
+    def test_get_prs_caches_partial_results(self, fake_http):
+        """Un errore resta in fetch_errors e non viene ritentato nel build."""
+        _register_get(fake_http, f"{_GITHUB_API}/pulls", status=403)
+        collector = _make_collector(fake_http)
+
+        assert collector.get_prs(["some-repo"]) == []
+        assert collector.get_prs(["some-repo"]) == []
+
+        pulls = [r for r in fake_http.requests if r[1] == f"{_GITHUB_API}/pulls"]
+        assert len(pulls) == 1
+        assert "some-repo:prs" in collector.fetch_errors
+
+    def test_get_prs_state_is_part_of_cache_key(self, fake_http):
+        """Stati diversi non condividono la cache."""
+        states: list[str] = []
+
+        def responder(url, **kwargs):
+            state = kwargs["params"]["state"]
+            states.append(state)
+            return HttpResult(response=fake_response(200, json_data=[]), err=None)
+
+        fake_http.responses[f"{_GITHUB_API}/pulls"] = responder
+        collector = _make_collector(fake_http)
+
+        collector.get_prs(["some-repo"], state="open")
+        collector.get_prs(["some-repo"], state="closed")
+
+        assert states == ["open", "closed"]
+
 
 class TestGetIssues:
     """get_issues deve propagare 4xx come errori."""
