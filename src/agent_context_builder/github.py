@@ -107,6 +107,8 @@ class GitHubCollector:
             org: GitHub organization
             token: GitHub API token (optional)
             http_client: Optional pre-configured HttpClient (for testing).
+                If provided, its configuration (including ``use_session``) is
+                used as-is.
         """
         self.org = org
         self.token = token

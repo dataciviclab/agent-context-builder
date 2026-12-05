@@ -52,11 +52,12 @@ class DiscussionCollector:
         Args:
             org: GitHub organization
             token: GitHub API token. GraphQL requires authentication.
-            http_client: Optional pre-configured HttpClient (for testing).
+            http_client: Optional pre-configured HttpClient (for testing). If
+                omitted, one client is created and reused for all repos.
         """
         self.org = org
         self.token = token
-        self._http = http_client
+        self._http = http_client or HttpClient(timeout=10, use_session=True)
         # Maps "<repo>:discussions" to error message — populated during collection
         self.fetch_errors: dict[str, str] = {}
 
@@ -83,7 +84,7 @@ class DiscussionCollector:
         if not self.token:
             raise ValueError("GitHub token required for GraphQL Discussions API")
 
-        client = self._http or HttpClient(timeout=10, use_session=True)
+        client = self._http
         result = client.post(
             _GRAPHQL_URL,
             json={"query": _QUERY, "variables": {"owner": self.org, "repo": repo, "first": first}},
