@@ -222,6 +222,10 @@ def sample_sources_dashboard_json() -> str:
                     "inventory_items": 1141,
                     "readiness_applicable": True,
                     "last_inventory": "2026-12-03T19:46:19+00:00",
+                    "license": "cc-by-4.0",
+                    "license_status": "declared",
+                    "license_title": "CC BY 4.0",
+                    "license_url": "https://creativecommons.org/licenses/by/4.0/",
                 },
                 {
                     "source_id": "mur_ustat",
@@ -256,6 +260,17 @@ def sample_sources_dashboard_json() -> str:
                     "last_inventory": None,
                     "source_kind": "api",
                     "observation_mode": "radar-only",
+                    "license": None,
+                    "license_status": "mixed",
+                    "licenses": [
+                        {"id": "cc-by", "title": "CC BY", "url": "https://x/cc-by/", "items": 2393},
+                        {
+                            "id": "iodl-2.0",
+                            "title": "IODL 2.0",
+                            "url": "https://x/iodl/",
+                            "items": 104,
+                        },
+                    ],
                 },
                 {
                     "source_id": "anac",

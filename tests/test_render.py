@@ -775,7 +775,13 @@ def test_topic_index_exposes_source_status():
     assert inps["base_url"] is None
     assert inps["portal_url"] is None
     assert inps["license"] is None
-    assert inps["license_status"] is None
+    assert inps["license_status"] == "mixed"
+    assert [e["id"] for e in inps["licenses"]] == ["cc-by", "iodl-2.0"]
+    agcm = topic["sources"]["agcm"]
+    assert agcm["license"] == "cc-by-4.0"
+    assert agcm["license_title"] == "CC BY 4.0"
+    assert agcm["license_url"].startswith("https://creativecommons.org/")
+    assert "licenses" not in agcm
     assert inps["verdict"] == "HEALTH_ONLY"
     # niente metriche interne di SO nel contratto
     assert "avg_readiness" not in inps
@@ -869,3 +875,36 @@ def test_workspace_triage_matches_json_schema():
     triage = _r(_cfg(), gh=make_github_mock(raw_file=None)).render_workspace_triage()
     validate_artifact("workspace_triage", triage)
     assert triage["schema_version"] == TRIAGE_SCHEMA_VERSION
+
+
+def test_topic_index_flags_duplicate_slug() -> None:
+    """Due repo che definiscono lo stesso slug: by_slug ne tiene uno, ma il check lo dice."""
+    config = _cfg(repos=["repo1", "repo2"])
+
+    def _raw(repo, path, ref="main"):
+        if path != "registry/registry.json":
+            return None
+        return json.dumps(
+            {
+                "schema_version": 2,
+                "repo": repo,
+                "datasets": [
+                    {
+                        "slug": "same_slug",
+                        "name": "Same",
+                        "source_id": f"src_{repo}",
+                        "period": {"start": 2020, "end": 2024},
+                    }
+                ],
+            }
+        )
+
+    gh = make_github_mock()
+    gh.get_raw_file.side_effect = _raw
+
+    topic = _r(config, gh=gh).render_topic_index()
+
+    dup = [c for c in topic["checks"] if c["id"] == "duplicate_slug"]
+    assert len(dup) == 1
+    assert "repo1" in dup[0]["detail"] and "repo2" in dup[0]["detail"]
+    assert dup[0]["status"] == "warn"

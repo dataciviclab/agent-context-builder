@@ -235,6 +235,7 @@ class Renderer:
         registries = self._registry_fetcher.fetch(self.config.repos)
         merged = DIRegistry(schema_version=1, repo="merged")
         slug_to_repo: dict[str, str] = {}
+        slug_repos: dict[str, list[str]] = {}
         checks: list[dict[str, Any]] = []
         repo_updated: dict[str, str] = {}
         for repo_name, reg in registries.items():
@@ -244,6 +245,7 @@ class Renderer:
                 repo_updated[repo_name] = reg.updated_at
             for ds in reg.datasets:
                 slug_to_repo[ds.slug] = repo_name
+                slug_repos.setdefault(ds.slug, []).append(repo_name)
             merged.datasets.extend(reg.datasets)
             merged.marts.extend(reg.marts)
             merged.signals.extend(reg.signals)
@@ -253,6 +255,23 @@ class Renderer:
                 merged.entities.update(reg.entities)
             if isinstance(reg.codelists, list):
                 merged.codelists.extend(reg.codelists)
+        # Slug definito in più repo: il topic_index ne tiene uno solo (by_slug),
+        # gli altri spariscono in silenzio. Meglio un check esplicito.
+        for slug, repos in sorted(slug_repos.items()):
+            unique = sorted(set(repos))
+            if len(unique) > 1:
+                checks.append(
+                    {
+                        "id": "duplicate_slug",
+                        "status": "warn",
+                        "detail": (
+                            f"«{slug}» è definito in più repo ({', '.join(unique)}); "
+                            f"by_slug tiene la voce di {slug_to_repo[slug]}, le altre "
+                            "non sono raggiungibili per slug."
+                        ),
+                        "repo": slug_to_repo[slug],
+                    }
+                )
         if not merged.datasets:
             return None
         return merged, slug_to_repo, checks, repo_updated
@@ -430,6 +449,10 @@ class Renderer:
                     "portal_url": s.portal_url,
                     "license": s.license,
                     "license_status": s.license_status,
+                    "license_title": s.license_title,
+                    "license_url": s.license_url,
+                    "license_attribution": s.license_attribution,
+                    **({"licenses": s.licenses} if s.licenses else {}),
                     "verdict": s.verdict,
                     "freshness_hours": s.freshness_hours,
                     "coverage_probed_pct": s.coverage_probed_pct,

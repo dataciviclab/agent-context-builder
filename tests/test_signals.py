@@ -492,4 +492,8 @@ def test_parse_sources_dashboard():
     assert agcm.groups_probed == 5
     assert agcm.groups_total == 1086
     assert agcm.base_url is None
-    assert agcm.license is None
+    assert agcm.license == "cc-by-4.0"
+    assert agcm.license_title == "CC BY 4.0"
+    assert agcm.license_url.startswith("https://creativecommons.org/")
+    assert inps.licenses is not None and len(inps.licenses) == 2
+    assert inps.license_status == "mixed"
