@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dataciviclab/agent-context-builder/schemas/workspace_triage.schema.json",
+  "title": "workspace_triage.json",
+  "description": "Stato operativo del Lab. Schema permissivo: richiede la forma delle sezioni contrattuali, lascia passare i campi additivi.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "repos",
+    "open_prs",
+    "prs",
+    "open_issues",
+    "issues",
+    "open_discussions",
+    "discussions",
+    "github_fetch_errors",
+    "git_state",
+    "warnings",
+    "radar",
+    "source_health",
+    "pipeline_state",
+    "registry_summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "workspace_root": {
+      "type": ["string", "null"]
+    },
+    "repos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_prs": {
+      "type": ["integer", "null"]
+    },
+    "prs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "open_issues": {
+      "type": ["integer", "null"]
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "open_discussions": {
+      "type": ["integer", "null"]
+    },
+    "discussions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "github_fetch_errors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "git_state": {
+      "type": "object"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "radar": {
+      "type": "object"
+    },
+    "source_health": {
+      "type": "object"
+    },
+    "pipeline_state": {
+      "type": "object"
+    },
+    "registry_summary": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

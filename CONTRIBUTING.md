@@ -16,8 +16,8 @@ Produce tre artifact:
 | Artifact | Formato | Ruolo |
 |---|---|---|
 | `session_bootstrap.md` | Markdown | Orientamento rapido per agenti e umani (~40 righe) |
-| `workspace_triage.json` | JSON v1 | PR, issue, discussion, warning, git state |
-| `topic_index.json` | JSON v2 | Repos attivi, dataset per fonte, topic operativi |
+| `workspace_triage.json` | JSON v2 | PR, issue, discussion, warning, git state |
+| `topic_index.json` | JSON v8 | Repos attivi, dataset per fonte, topic operativi |
 
 La CI aggiorna gli artifact ogni 6 ore sul branch `context`.
 

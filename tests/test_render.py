@@ -9,6 +9,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from agent_context_builder.config import Config
+from agent_context_builder.contract import TRIAGE_SCHEMA_VERSION, validate_artifact
 from agent_context_builder.discussions import Discussion, DiscussionCollector
 from agent_context_builder.github import PR, RepoInfo
 from agent_context_builder.render import Renderer
@@ -847,3 +848,16 @@ def test_triage_source_health_stays_alerts_only():
     assert "dashboard" not in sh
     assert "sources" not in sh
     assert sh["alerts"]
+
+
+def test_topic_index_matches_json_schema():
+    """Il payload renderizzato rispetta il contratto machine-readable."""
+    topic = _r(_cfg(), gh=make_github_mock(raw_file=None)).render_topic_index()
+    validate_artifact("topic_index", topic)
+
+
+def test_workspace_triage_matches_json_schema():
+    """Il triage v2 rispetta il contratto machine-readable."""
+    triage = _r(_cfg(), gh=make_github_mock(raw_file=None)).render_workspace_triage()
+    validate_artifact("workspace_triage", triage)
+    assert triage["schema_version"] == TRIAGE_SCHEMA_VERSION

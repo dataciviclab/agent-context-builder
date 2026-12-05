@@ -1,6 +1,8 @@
 # topic_index.json — Schema v8
 
 Pubblicato su branch `context`. Consumato da `data-explorer`, `lab-dashboard` e agenti MCP.
+Il contratto machine-readable è in
+`src/agent_context_builder/schemas/topic_index.schema.json`; questo documento è la guida umana.
 
 v8 allinea il catalogo al **registry v2** dei repo: `published` derivato dalle pagine
 Explorer, `partitions`/`last_run` per dataset, `clean_rows` = somma delle partizioni,
@@ -9,12 +11,10 @@ Explorer, `partitions`/`last_run` per dataset, `clean_rows` = somma delle partiz
 ## `schema_version` resta 8
 
 L'aggiunta di `sources`/`sources_generated_at` e `usage` è **additiva e non bumpa la
-versione**, di proposito. `source-observatory` valida la versione prima di leggere
-il topic_index (`scripts/sync_datasets_in_use.py`:
-`SUPPORTED_SCHEMA_VERSIONS = frozenset({7, 8})`) e su un valore non supportato
-**solleva e ferma il sync**. Un bump non annunciato non rompe un consumatore in
-modo visibile: gli toglie i dati in silenzio. Si bumpa solo per un cambio di forma
-dei campi esistenti (`datasets`, `repos`, `by_slug`), non per un blocco nuovo.
+versione**, di proposito. I consumer leggono `schema_version` e ignorano i campi che
+non conoscono; un bump non annunciato non rompe un consumatore in modo visibile, gli
+toglie i dati in silenzio. Si bumpa solo per un cambio di forma dei campi esistenti
+(`datasets`, `repos`, `by_slug`), non per un blocco nuovo.
 
 ## `sources` — stato osservato delle fonti (additivo)
 
@@ -41,9 +41,11 @@ il trigger `freshness_unknown` (`docs/runbook.md`); (3) inventario vuoto, nessun
 riga da datare. Un `null` non significa «fonte mai inventariata»: `freshness_basis`
 non è esposto, quindi per distinguere serve il report per fonte di SO.
 
-**`base_url`, `portal_url` e `license` sono nel contratto come nullable, anche se
-SO non li pubblica ancora.** Servono alla scheda fonte, e se non fossero qui il
-giorno in cui SO li esporrà servirebbe un cambio di codice in ACB *e* in DE.
+**`base_url`, `portal_url` e `license_status` sono pubblicati da SO; `license` resta
+nullable e oggi è `null` quando la fonte non dichiara una licenza.** Servono alla
+scheda fonte: `base_url` e `portal_url` sono già valorizzati, `license_status`
+distingue `unknown` da un campo assente, `license` si popola quando SO deriva una
+licenza dichiarata.
 
 - `base_url` è l'**endpoint usato per l'accesso/probe** (per le fonti CKAN è
   `.../api/3/action/package_list?limit=1`): serve a un agente, non a un umano.

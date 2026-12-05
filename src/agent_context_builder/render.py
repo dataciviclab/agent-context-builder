@@ -8,6 +8,11 @@ from typing import Any
 from lab_connectors.registry import to_url_slug
 
 from .config import Config
+from .contract import (
+    BOOTSTRAP_FORMAT_VERSION,
+    TOPIC_INDEX_SCHEMA_VERSION,
+    TRIAGE_SCHEMA_VERSION,
+)
 from .discussions import DiscussionCollector
 from .git_local import GitLocalCollector
 from .github import GitHubCollector
@@ -72,6 +77,10 @@ class Renderer:
         lines.append("# Session Bootstrap")
         lines.append("")
         lines.append(f"**Generated**: {self.fixed_timestamp}")
+        lines.append(
+            f"**Artifacts**: topic_index v{TOPIC_INDEX_SCHEMA_VERSION} · "
+            f"triage v{TRIAGE_SCHEMA_VERSION} · bootstrap v{BOOTSTRAP_FORMAT_VERSION}"
+        )
         if self.config.workspace_root:
             lines.append(f"**Workspace**: {self.config.workspace_root}")
 
@@ -436,7 +445,7 @@ class Renderer:
         usage = build_usage(datasets_by_source, set(sources_status))
 
         result: dict[str, Any] = {
-            "schema_version": 8,
+            "schema_version": TOPIC_INDEX_SCHEMA_VERSION,
             "generated_at": self.fixed_timestamp,
             "repos": repo_cards,
             "datasets": datasets_by_source,

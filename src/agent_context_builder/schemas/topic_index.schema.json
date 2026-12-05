@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dataciviclab/agent-context-builder/schemas/topic_index.schema.json",
+  "title": "topic_index.json",
+  "description": "Catalogo e navigazione del Lab. Schema permissivo: richiede la forma dei campi contrattuali, lascia passare i campi additivi.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "repos",
+    "datasets",
+    "sources",
+    "usage",
+    "domains",
+    "explorer_themes",
+    "operational_topics",
+    "analyses",
+    "analyses_by_dataset",
+    "checks",
+    "by_repo",
+    "by_domain",
+    "by_slug"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 8
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "repos": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/repo"
+      }
+    },
+    "datasets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/dataset"
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "sources_generated_at": {
+      "type": ["string", "null"]
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/usage"
+      }
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "explorer_themes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "operational_topics": {
+      "type": "object"
+    },
+    "analyses": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "analyses_by_dataset": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "by_repo": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "by_domain": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "by_slug": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "repo": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "domain": {
+          "type": ["string", "null"]
+        },
+        "n_datasets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_published": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "updated_at": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "dataset": {
+      "type": "object",
+      "required": ["slug", "name", "source_id", "registry_source", "published"],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url_slug": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": ["string", "null"]
+        },
+        "source": {
+          "type": "string"
+        },
+        "registry_source": {
+          "type": "string"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "period": {
+          "type": ["object", "null"]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "type": "string"
+        },
+        "partitions": {
+          "type": "object"
+        },
+        "clean_rows": {
+          "type": ["integer", "null"]
+        },
+        "last_run": {
+          "type": ["object", "null"]
+        },
+        "location": {
+          "type": ["object", "null"]
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "mart_refs": {
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "protocol": {
+          "type": "string"
+        },
+        "base_url": {
+          "type": ["string", "null"]
+        },
+        "portal_url": {
+          "type": ["string", "null"]
+        },
+        "license": {
+          "type": ["string", "null"]
+        },
+        "license_status": {
+          "type": ["string", "null"]
+        },
+        "verdict": {
+          "type": ["string", "null"]
+        },
+        "freshness_hours": {
+          "type": ["number", "null"]
+        },
+        "coverage_probed_pct": {
+          "type": ["number", "null"]
+        },
+        "coverage_status": {
+          "type": ["string", "null"]
+        },
+        "groups_probed": {
+          "type": ["integer", "null"]
+        },
+        "groups_total": {
+          "type": ["integer", "null"]
+        },
+        "last_inventory": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "usage": {
+      "type": "object",
+      "required": ["n_datasets", "n_published", "tracked"],
+      "properties": {
+        "n_datasets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_published": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tracked": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

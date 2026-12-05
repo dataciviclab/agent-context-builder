@@ -1,4 +1,4 @@
-"""Navigation graph builders for topic_index.json (schema v7).
+"""Navigation graph builders for topic_index.json (schema v8).
 
 Pure functions: no I/O. Input is the flat dataset list + themes + repo info;
 output are the navigation sections consumed by dashboards and by the

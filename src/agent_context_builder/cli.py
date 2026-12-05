@@ -6,6 +6,7 @@ from pathlib import Path
 import click
 
 from .config import load_config
+from .contract import validate_artifact
 from .discussions import DiscussionCollector
 from .git_local import GitLocalCollector
 from .github import GitHubCollector
@@ -105,6 +106,10 @@ def build(
     # Generate workspace_triage.json
     click.echo("Generating workspace_triage.json")
     triage = renderer.render_workspace_triage()
+    try:
+        validate_artifact("workspace_triage", triage)
+    except ValueError as exc:
+        raise click.ClickException(str(exc)) from exc
     triage_path = out_dir / "workspace_triage.json"
     triage_path.write_text(json.dumps(triage, indent=2))
     click.echo(f"  → {triage_path}")
@@ -112,6 +117,10 @@ def build(
     # Generate topic_index.json
     click.echo("Generating topic_index.json")
     topics = renderer.render_topic_index()
+    try:
+        validate_artifact("topic_index", topics)
+    except ValueError as exc:
+        raise click.ClickException(str(exc)) from exc
     topics_path = out_dir / "topic_index.json"
     topics_path.write_text(json.dumps(topics, indent=2))
     click.echo(f"  → {topics_path}")

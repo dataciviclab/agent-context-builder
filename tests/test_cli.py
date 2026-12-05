@@ -11,6 +11,7 @@ from click.testing import CliRunner
 
 from agent_context_builder.cli import cli
 from agent_context_builder.config import Config
+from agent_context_builder.contract import TOPIC_INDEX_SCHEMA_VERSION, TRIAGE_SCHEMA_VERSION
 
 pytestmark = pytest.mark.contract
 
@@ -30,20 +31,41 @@ def _mock_renderer():
     m = MagicMock()
     m.render_session_bootstrap.return_value = "# Session Bootstrap\n"
     m.render_workspace_triage.return_value = {
+        "schema_version": TRIAGE_SCHEMA_VERSION,
+        "generated_at": "2026-01-01T00:00:00",
+        "workspace_root": None,
+        "repos": [],
         "open_prs": 0,
+        "prs": [],
         "open_issues": 0,
+        "issues": [],
         "open_discussions": 0,
-        "warnings": [],
+        "discussions": [],
         "github_fetch_errors": {},
         "git_state": {},
+        "warnings": [],
+        "radar": {"available": False},
         "source_health": {"available": False},
-        "dataset_catalog": {"available": False},
-        "discussions": [],
+        "pipeline_state": {"available": False},
+        "registry_summary": [],
     }
     m.render_topic_index.return_value = {
+        "schema_version": TOPIC_INDEX_SCHEMA_VERSION,
+        "generated_at": "2026-01-01T00:00:00",
         "repos": {},
         "datasets": {},
+        "sources": {},
+        "sources_generated_at": None,
+        "usage": {},
+        "domains": [],
+        "explorer_themes": [],
         "operational_topics": {},
+        "analyses": [],
+        "analyses_by_dataset": {},
+        "checks": [],
+        "by_repo": {},
+        "by_domain": {},
+        "by_slug": {},
     }
     return m
 
@@ -79,6 +101,37 @@ def test_build_creates_three_artifacts(tmp_path: Path):
     assert (out / "session_bootstrap.md").read_text() == "# Session Bootstrap\n"
     triage = json.loads((out / "workspace_triage.json").read_text())
     assert triage["open_prs"] == 0
+
+
+def test_build_rejects_invalid_topic_index(tmp_path: Path):
+    """La validazione pre-write blocca un artifact fuori schema."""
+    config_path, cfg = _minimal_config(tmp_path)
+    out = tmp_path / "out_invalid"
+    renderer = _mock_renderer()
+    renderer.render_topic_index.return_value = {"schema_version": TOPIC_INDEX_SCHEMA_VERSION}
+
+    with (
+        patch("agent_context_builder.cli.load_config", return_value=cfg),
+        patch("agent_context_builder.cli.GitHubCollector"),
+        patch("agent_context_builder.cli.GitLocalCollector"),
+        patch("agent_context_builder.cli.Renderer") as rdr_cls,
+    ):
+        rdr_cls.return_value = renderer
+        runner = CliRunner()
+        result = runner.invoke(
+            cli,
+            [
+                "build",
+                "--config",
+                str(config_path),
+                "--out",
+                str(out),
+            ],
+        )
+
+    assert result.exit_code != 0
+    assert "does not match its schema" in result.output
+    assert not (out / "topic_index.json").exists()
 
 
 def test_build_without_token_skips_discussions(tmp_path: Path):
