@@ -269,6 +269,7 @@ class Renderer:
                             f"by_slug tiene la voce di {slug_to_repo[slug]}, le altre "
                             "non sono raggiungibili per slug."
                         ),
+                        "action": "consolida lo slug in un repo o rinominalo nell'altro",
                         "repo": slug_to_repo[slug],
                     }
                 )

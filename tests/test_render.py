@@ -858,7 +858,12 @@ def test_triage_source_health_stays_alerts_only():
 
 def test_topic_index_matches_json_schema():
     """Il payload renderizzato rispetta il contratto machine-readable."""
-    topic = _r(_cfg(), gh=make_github_mock(raw_file=None)).render_topic_index()
+    gh = make_github_mock(
+        raw_files={"data/reports/sources_dashboard.json": sample_sources_dashboard_json()}
+    )
+    topic = _r(_cfg(), gh=gh).render_topic_index()
+
+    assert topic["sources"], "serve almeno una fonte per esercitare i campi licenza"
     validate_artifact("topic_index", topic)
 
 
@@ -908,3 +913,4 @@ def test_topic_index_flags_duplicate_slug() -> None:
     assert len(dup) == 1
     assert "repo1" in dup[0]["detail"] and "repo2" in dup[0]["detail"]
     assert dup[0]["status"] == "warn"
+    assert dup[0]["action"]
