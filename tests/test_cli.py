@@ -131,6 +131,8 @@ def test_build_rejects_invalid_topic_index(tmp_path: Path):
 
     assert result.exit_code != 0
     assert "does not match its schema" in result.output
+    assert not (out / "session_bootstrap.md").exists()
+    assert not (out / "workspace_triage.json").exists()
     assert not (out / "topic_index.json").exists()
 
 

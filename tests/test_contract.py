@@ -50,6 +50,21 @@ def test_schemas_load():
     assert load_schema("workspace_triage")["title"] == "workspace_triage.json"
 
 
+def test_schema_version_constants_match_contract():
+    """Il const dello schema non può divergere dalla costante Python."""
+    topic = load_schema("topic_index")
+    triage = load_schema("workspace_triage")
+    assert topic["properties"]["schema_version"]["const"] == TOPIC_INDEX_SCHEMA_VERSION
+    assert triage["properties"]["schema_version"]["const"] == TRIAGE_SCHEMA_VERSION
+
+
+def test_additive_blocks_are_not_required():
+    """sources/usage restano additivi: un v8 senza di loro deve valere."""
+    required = set(load_schema("topic_index")["required"])
+    assert "sources" not in required
+    assert "usage" not in required
+
+
 def test_unknown_schema_raises():
     with pytest.raises(ValueError, match="Unknown artifact schema"):
         load_schema("nope")

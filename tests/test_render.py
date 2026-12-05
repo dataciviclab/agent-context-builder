@@ -856,6 +856,14 @@ def test_topic_index_matches_json_schema():
     validate_artifact("topic_index", topic)
 
 
+def test_topic_index_schema_tolerates_old_v8_without_additive_blocks():
+    """sources/usage sono additivi: un v8 precedente resta valido."""
+    topic = _r(_cfg(), gh=make_github_mock(raw_file=None)).render_topic_index()
+    topic.pop("sources")
+    topic.pop("usage")
+    validate_artifact("topic_index", topic)
+
+
 def test_workspace_triage_matches_json_schema():
     """Il triage v2 rispetta il contratto machine-readable."""
     triage = _r(_cfg(), gh=make_github_mock(raw_file=None)).render_workspace_triage()

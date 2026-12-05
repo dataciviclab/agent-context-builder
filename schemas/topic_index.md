@@ -16,9 +16,14 @@ non conoscono; un bump non annunciato non rompe un consumatore in modo visibile,
 toglie i dati in silenzio. Si bumpa solo per un cambio di forma dei campi esistenti
 (`datasets`, `repos`, `by_slug`), non per un blocco nuovo.
 
+`sources` e `usage` **non sono in `required`**: un v8 prodotto prima di #108/#109
+resta valido; il build li scrive sempre, ma il contratto non li impone ai lettori.
+
 ## `sources` — stato osservato delle fonti (additivo)
 
 Mappa `source_id → stato`, letta da `sources_dashboard.json` di source-observatory.
+Blocco **opzionale nello schema** (additivo): il build lo scrive sempre, ma un v8
+prodotto prima di #108 resta valido.
 Serve a rispondere alle domande di explorer e MCP senza andare su SO: la fonte è
 viva (`verdict`, `freshness_hours`), quanto è stata verificata
 (`coverage_probed_pct`, `groups_probed`/`groups_total`), da dove si accede
@@ -71,6 +76,8 @@ li pubblicherà (oggi li ha solo il report). Se manca il dashboard, `sources` è
 ## `usage` — aggregato d'uso calcolato da ACB (additivo)
 
 Mappa `source_id → {n_datasets, n_published, tracked}`.
+Blocco **opzionale nello schema** (additivo): il build lo scrive sempre, ma un v8
+prodotto prima di #109 resta valido.
 
 - `n_datasets`: numero di dataset in `datasets[source_id]`.
 - `n_published`: quanti hanno `published: true`.
