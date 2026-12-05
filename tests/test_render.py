@@ -914,3 +914,35 @@ def test_topic_index_flags_duplicate_slug() -> None:
     assert "repo1" in dup[0]["detail"] and "repo2" in dup[0]["detail"]
     assert dup[0]["status"] == "warn"
     assert dup[0]["action"]
+
+
+def test_topic_index_emits_licenses_only_for_mixed() -> None:
+    """Regressione: la lista non esce se lo stato non è mixed, anche se presente."""
+    payload = json.loads(sample_sources_dashboard_json())
+    for source in payload["sources"]:
+        if source["source_id"] == "agcm":
+            source["license"] = None
+            source["license_status"] = "unknown"
+            source["licenses"] = [
+                {"id": "cc-by", "title": "CC BY", "url": "https://x/", "items": 1},
+                {"id": "iodl-2.0", "title": "IODL", "url": "https://y/", "items": 1},
+            ]
+    gh = make_github_mock(raw_files={"data/reports/sources_dashboard.json": json.dumps(payload)})
+
+    topic = _r(_cfg(), gh=gh).render_topic_index()
+
+    assert topic["sources"]["agcm"]["license_status"] == "unknown"
+    assert "licenses" not in topic["sources"]["agcm"]
+    assert "licenses" in topic["sources"]["inps"]
+
+
+def test_topic_index_schema_rejects_untyped_licenses() -> None:
+    """Lo schema tipizza licenses[]: una stringa non deve passare."""
+    gh = make_github_mock(
+        raw_files={"data/reports/sources_dashboard.json": sample_sources_dashboard_json()}
+    )
+    topic = _r(_cfg(), gh=gh).render_topic_index()
+    topic["sources"]["inps"]["licenses"] = "cc-by, iodl"
+
+    with pytest.raises(ValueError):
+        validate_artifact("topic_index", topic)

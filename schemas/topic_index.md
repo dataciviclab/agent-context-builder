@@ -68,9 +68,17 @@ scheda fonte: link alla fonte, link alla licenza, etichetta leggibile.
   `license_status: "mixed"` il campo `license` è `null`: non esiste un valore
   unico, e sceglierne uno sarebbe una nostra decisione, non della fonte.
 
-Un `null` in `license` non significa «pubblico dominio»: significa che la fonte
-non dichiara una licenza, oppure che non è verificabile. La scheda deve dire
-«non dichiarata a monte», non «senza licenza».
+**`license: null` va letto sempre insieme a `license_status`:**
+
+| `license_status` | `license` | `licenses` | Significato |
+|---|---|---|---|
+| `declared` | id | assente | una sola licenza: titolo e URL sono valorizzati |
+| `mixed` | `null` | ≥ 2 voci | la fonte dichiara più licenze: nessun valore unico esiste |
+| `unknown` | `null` | assente | non dichiarata, oppure non verificabile |
+
+`null` non significa «pubblico dominio»: significa che la fonte non dichiara una
+licenza, oppure che non è verificabile. La scheda deve dire «non dichiarata a
+monte» per `unknown` e «licenze diverse» per `mixed`, mai «senza licenza».
 
 Le metriche interne di SO (`avg_readiness`, `verdict_score`, `csv_count`,
 `reachable`, `publisher`, `source_kind`, `observation_mode`, ...) **non** entrano
@@ -126,10 +134,17 @@ finché SO non la pubblica. Al 2026-12-04 `eurostat` è in questo caso (58 datas
       "protocol": "ckan",
       "base_url": "https://dati.anticorruzione.it/opendata/api/3/action/package_list?limit=1",
       "portal_url": "https://dati.anticorruzione.it/opendata",
-      "license": "cc-by-4.0",
-      "license_status": "declared",
-      "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license": null,
+      "license_status": "mixed",
+      "license_title": null,
+      "license_url": null,
+      "license_attribution": null,
+      "licenses": [
+        {"id": "cc-by-sa-4.0", "title": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+         "url": "https://creativecommons.org/licenses/by-sa/4.0/", "items": 61},
+        {"id": "cc-by-4.0", "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+         "url": "https://creativecommons.org/licenses/by/4.0/", "items": 9}
+      ],
       "verdict": "STABLE",
       "freshness_hours": 17.0,
       "coverage_probed_pct": 97.9,
@@ -137,6 +152,24 @@ finché SO non la pubblica. Al 2026-12-04 `eurostat` è in questo caso (58 datas
       "groups_probed": 47,
       "groups_total": 48,
       "last_inventory": "2026-12-03T17:56:10+00:00"
+    },
+    "agcm": {
+      "name": "AGCM — Open Data",
+      "protocol": "ckan",
+      "base_url": "https://dati.agcm.it/api/3/action/package_list?limit=1",
+      "portal_url": "https://dati.agcm.it",
+      "license": "cc-by-4.0",
+      "license_status": "declared",
+      "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_attribution": null,
+      "verdict": "INVENTORY_CHANGED",
+      "freshness_hours": 0.1,
+      "coverage_probed_pct": 0.5,
+      "coverage_status": "partial",
+      "groups_probed": 5,
+      "groups_total": 1086,
+      "last_inventory": "2026-12-03T19:46:19+00:00"
     }
   },
   "sources_generated_at": "2026-12-03T19:53:34+00:00",

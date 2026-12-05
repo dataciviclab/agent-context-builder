@@ -453,7 +453,11 @@ class Renderer:
                     "license_title": s.license_title,
                     "license_url": s.license_url,
                     "license_attribution": s.license_attribution,
-                    **({"licenses": s.licenses} if s.licenses else {}),
+                    **(
+                        {"licenses": s.licenses}
+                        if s.license_status == "mixed" and s.licenses
+                        else {}
+                    ),
                     "verdict": s.verdict,
                     "freshness_hours": s.freshness_hours,
                     "coverage_probed_pct": s.coverage_probed_pct,
