@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-06T06:06:11.290842",
+  "generated_at": "2026-12-06T19:56:36.989700",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -54,7 +54,7 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 10,
+  "open_prs": 9,
   "prs": [
     {
       "number": 20,
@@ -71,10 +71,10 @@
       "category": "other"
     },
     {
-      "number": 334,
-      "title": "fix(a11y): resolve remaining U-03 keyboard and contrast violations",
+      "number": 337,
+      "title": "feat(u-02): pre-flight del traffico GCS prima dei loader del job dati (P5)",
       "repo": "data-explorer",
-      "url": "https://github.com/dataciviclab/data-explorer/pull/334",
+      "url": "https://github.com/dataciviclab/data-explorer/pull/337",
       "category": "other"
     },
     {
@@ -85,24 +85,10 @@
       "category": "other"
     },
     {
-      "number": 34,
-      "title": "chore(post-catalog): aggiorna source catalog (schedule)",
-      "repo": "giustizia-amministrativa",
-      "url": "https://github.com/dataciviclab/giustizia-amministrativa/pull/34",
-      "category": "other"
-    },
-    {
-      "number": 26,
-      "title": "refactor(raw): source CKAN native al posto di prefetch.py",
-      "repo": "giustizia-amministrativa",
-      "url": "https://github.com/dataciviclab/giustizia-amministrativa/pull/26",
-      "category": "other"
-    },
-    {
-      "number": 23,
-      "title": "chore(post-catalog): aggiorna source catalog (schedule)",
-      "repo": "open-consip",
-      "url": "https://github.com/dataciviclab/open-consip/pull/23",
+      "number": 38,
+      "title": "refactor(scripts): HttpClient condiviso in common.py (API INPS)",
+      "repo": "open-inps",
+      "url": "https://github.com/dataciviclab/open-inps/pull/38",
       "category": "other"
     },
     {
@@ -120,6 +106,13 @@
       "category": "other"
     },
     {
+      "number": 591,
+      "title": "fix(preflight): filtra le fonti per raw.sources[].year",
+      "repo": "toolkit",
+      "url": "https://github.com/dataciviclab/toolkit/pull/591",
+      "category": "other"
+    },
+    {
       "number": 532,
       "title": "fix(sdmx,clean): streaming per cubi grandi (unpivot, export, union_by_name)",
       "repo": "toolkit",
@@ -127,7 +120,7 @@
       "category": "other"
     }
   ],
-  "open_issues": 70,
+  "open_issues": 69,
   "issues": [
     {
       "number": 113,
@@ -176,6 +169,13 @@
       "title": "[data] Mart massime: date tipizzate (norma_data/parametro_data)",
       "repo": "costituzione-italiana",
       "url": "https://github.com/dataciviclab/costituzione-italiana/issues/44",
+      "category": "other"
+    },
+    {
+      "number": 338,
+      "title": "editorial-manifest: contratto unico DE\u2192ACB per pagine, schede e temi",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/issues/338",
       "category": "other"
     },
     {
@@ -288,13 +288,6 @@
       "title": "source-check: ISMEA Mercati \u2014 prezzi origine e ingresso",
       "repo": "filiere-agroalimentari",
       "url": "https://github.com/dataciviclab/filiere-agroalimentari/issues/4",
-      "category": "other"
-    },
-    {
-      "number": 25,
-      "title": "refactor(raw): migrare prefetch.py a source CKAN native (N source + download_all)",
-      "repo": "giustizia-amministrativa",
-      "url": "https://github.com/dataciviclab/giustizia-amministrativa/issues/25",
       "category": "other"
     },
     {
@@ -564,6 +557,20 @@
       "category": "other"
     },
     {
+      "number": 590,
+      "title": "[Bug] probe: HEAD 401/404/405 trattato come definitivo e MIME SDMX non riconosciuto",
+      "repo": "toolkit",
+      "url": "https://github.com/dataciviclab/toolkit/issues/590",
+      "category": "other"
+    },
+    {
+      "number": 589,
+      "title": "[Bug] preflight ignora raw.sources[].year: --years sonda fonti di altri anni",
+      "repo": "toolkit",
+      "url": "https://github.com/dataciviclab/toolkit/issues/589",
+      "category": "other"
+    },
+    {
       "number": 584,
       "title": "[Task] Fase 2 \u2014 rimuovere il server MCP toolkit (dopo 2026-12-19)",
       "repo": "toolkit",
@@ -589,27 +596,6 @@
       "title": "[Task] Templating ricorsivo di post_data nei source args",
       "repo": "toolkit",
       "url": "https://github.com/dataciviclab/toolkit/issues/561",
-      "category": "other"
-    },
-    {
-      "number": 548,
-      "title": "[Bug] preflight non applica url_suffix_by_year: falsi negativi su fonti con suffisso per anno",
-      "repo": "toolkit",
-      "url": "https://github.com/dataciviclab/toolkit/issues/548",
-      "category": "other"
-    },
-    {
-      "number": 540,
-      "title": "[Bug] raw.sources[].client.headers fa crashare 5 plugin su 7 (TypeError)",
-      "repo": "toolkit",
-      "url": "https://github.com/dataciviclab/toolkit/issues/540",
-      "category": "other"
-    },
-    {
-      "number": 539,
-      "title": "[Bug] --strict-config documentato ma rimosso (#304): dead code + doc drift",
-      "repo": "toolkit",
-      "url": "https://github.com/dataciviclab/toolkit/issues/539",
       "category": "other"
     },
     {
@@ -2525,14 +2511,14 @@
     }
   },
   "warnings": [
-    "Many open PRs: 11"
+    "Many open PRs: 10"
   ],
   "radar": {
     "available": true,
-    "generated_at": "2026-12-05T11:49:53.716658+00:00",
-    "probe_date": "2026-12-05",
-    "sources_total": 42,
-    "green": 40,
+    "generated_at": "2026-12-06T11:46:59.087582+00:00",
+    "probe_date": "2026-12-06",
+    "sources_total": 45,
+    "green": 43,
     "yellow": 2,
     "red": 0,
     "persistent_red": 0,
@@ -2651,6 +2637,14 @@
       },
       {
         "id": "mef_finanze",
+        "status": "GREEN",
+        "protocol": "html",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
+      },
+      {
+        "id": "mef_tesoro",
         "status": "GREEN",
         "protocol": "html",
         "http_code": "200",
@@ -2872,6 +2866,22 @@
         "http_code": "200",
         "note": null,
         "red_streak": 0
+      },
+      {
+        "id": "normattiva",
+        "status": "GREEN",
+        "protocol": "rest",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
+      },
+      {
+        "id": "oecd",
+        "status": "GREEN",
+        "protocol": "sdmx",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
       }
     ],
     "unhealthy": [
@@ -2895,8 +2905,8 @@
   },
   "source_health": {
     "available": true,
-    "captured_at": "2026-12-05T20:36:38+00:00",
-    "sources_checked": 43,
+    "captured_at": "2026-12-06T09:39:04+00:00",
+    "sources_checked": 45,
     "unknown_signal_types": [],
     "regressions": [
       {
@@ -2938,7 +2948,7 @@
         "protocol": "ckan",
         "signal_type": "inventory change",
         "result": "inventory change",
-        "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.8",
+        "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.9",
         "suggested_action": "review inventory changes"
       },
       {
@@ -3185,7 +3195,7 @@
       "repo": "giustizia-amministrativa",
       "available": true,
       "source_repo": "dataciviclab/giustizia-amministrativa",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-06",
       "datasets": 15,
       "marts": 35,
       "checks": 0,
@@ -3209,7 +3219,7 @@
       "repo": "gu-monitor",
       "available": true,
       "source_repo": "dataciviclab/gu-monitor",
-      "updated_at": "2026-12-05",
+      "updated_at": "2026-12-06",
       "datasets": 1,
       "marts": 3,
       "checks": 0,
@@ -3245,7 +3255,7 @@
       "repo": "inpa-reclutamento",
       "available": true,
       "source_repo": "dataciviclab/inpa-reclutamento",
-      "updated_at": "2026-12-05",
+      "updated_at": "2026-12-06",
       "datasets": 4,
       "marts": 12,
       "checks": 0,
@@ -3353,7 +3363,7 @@
       "repo": "open-consip",
       "available": true,
       "source_repo": "dataciviclab/open-consip",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-06",
       "datasets": 11,
       "marts": 16,
       "checks": 0,
@@ -3461,7 +3471,7 @@
       "repo": "open-politica",
       "available": true,
       "source_repo": "dataciviclab/open-politica",
-      "updated_at": "2026-12-03",
+      "updated_at": "2026-12-06",
       "datasets": 36,
       "marts": 71,
       "checks": 0,

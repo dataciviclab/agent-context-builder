@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-06T06:06:11.290842",
+  "generated_at": "2026-12-06T19:56:36.989700",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -201,7 +201,7 @@
         "dataciviclab_composite",
         "openga"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-06"
     },
     "giustizia-statistiche": {
       "description": "Statistiche giudiziarie Ministero Giustizia: flussi civile/penale, indicatori, intercettazioni, spese",
@@ -226,7 +226,7 @@
       "sources": [
         "gazzetta_ufficiale"
       ],
-      "updated_at": "2026-12-05"
+      "updated_at": "2026-12-06"
     },
     "imprese-italia": {
       "description": "Demografia d'impresa italiana: stock, flussi, variazioni e specializzazione territoriale dal Registro delle Imprese",
@@ -264,7 +264,7 @@
       "sources": [
         "inpa_reclutamento"
       ],
-      "updated_at": "2026-12-05"
+      "updated_at": "2026-12-06"
     },
     "italia-corpus": {
       "description": "La legislazione italiana a portata di ricerca \u2014 20.807 atti (22.409 espressioni) da Normattiva in formato aperto.",
@@ -375,7 +375,7 @@
         "consip_open_data",
         "dataciviclab_composite"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-06"
     },
     "open-conto-annuale": {
       "description": "1,8 milioni di microdati sul personale della PA italiana \u2014 chi lavora nel pubblico, dove e con quali ruoli.",
@@ -492,7 +492,7 @@
         "dati_camera",
         "dati_senato"
       ],
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-06"
     },
     "open-siope": {
       "description": "La spesa pubblica italiana \u2014 comuni, ASL, regioni, universit\u00e0. Dati SIOPE aperti e interrogabili.",
@@ -3116,7 +3116,7 @@
         },
         "clean_rows": 29283,
         "last_run": {
-          "at": "2026-12-02T01:29:11.582804+00:00",
+          "at": "2026-12-06T15:48:06.042467+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -3266,7 +3266,7 @@
         },
         "clean_rows": 1110758,
         "last_run": {
-          "at": "2026-12-02T01:29:12.542826+00:00",
+          "at": "2026-12-06T15:48:06.727175+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -3405,7 +3405,7 @@
         },
         "clean_rows": 94793,
         "last_run": {
-          "at": "2026-12-02T01:29:15.469387+00:00",
+          "at": "2026-12-06T15:48:08.813271+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -3530,7 +3530,7 @@
         },
         "clean_rows": 330,
         "last_run": {
-          "at": "2026-12-02T01:29:16.591120+00:00",
+          "at": "2026-12-06T15:48:09.613547+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -4703,155 +4703,145 @@
         ]
       },
       {
-        "slug": "consip_composto",
-        "url_slug": "consip-composto",
-        "name": "Consip Composto",
+        "slug": "consip_anac_imprese",
+        "url_slug": "consip-anac-imprese",
+        "name": "Consip Anac Imprese",
         "source_id": "dataciviclab_composite",
         "period": {
-          "start": 2024,
+          "start": 2026,
           "end": 2026
         },
         "registry_source": "open-consip",
         "published": false,
-        "description": "Compose CONSIP: snapshot unificato anno \u00d7 regione da tutti i dataset Consip.",
+        "description": "Compose CONSIP+ANAC: profilo impresa dual-use (P.IVA/CF match). Unisce operatori economici CONSIP con aggiudicatari ANAC.",
         "tags": [
-          "finanza-pubblica",
           "consip",
-          "compose",
-          "cross"
+          "anac",
+          "appalti",
+          "imprese",
+          "compose"
         ],
-        "category": "finanza-pubblica",
+        "category": "appalti",
+        "partitions": {
+          "2026": 765752
+        },
+        "clean_rows": 765752,
+        "last_run": {
+          "at": "2026-12-06T13:20:31.964187+00:00",
+          "year": 2026,
+          "status": "SUCCESS"
+        },
         "location": {
           "type": "gcs",
-          "path": "gs://dataciviclab-clean/open_consip/consip_composto/*/consip_composto_*_clean.parquet",
-          "multi_file": true
+          "path": "gs://dataciviclab-clean/open-consip/consip_anac_imprese/2026/consip_anac_imprese_2026_clean.parquet",
+          "multi_file": false
         },
         "columns": [
           {
-            "name": "anno",
-            "type": "INTEGER",
-            "role": "dimension",
-            "semantic_type": "year"
-          },
-          {
-            "name": "regione",
+            "name": "partita_iva",
             "type": "VARCHAR",
             "role": "dimension",
-            "semantic_type": "region_code"
+            "semantic_type": "fiscal_code"
           },
           {
-            "name": "n_gare",
+            "name": "denominazione",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "forma_societaria",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "regione_sede",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "provincia_sede",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "comune_sede",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "latitudine",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "longitudine",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "agg_consip",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "abilitazioni_consip",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "transazioni_consip",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "contratti_attivi_consip",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "agg_anac",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "partecipazioni_anac",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "subappalti_anac",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "ruolo_prevalente",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "totale_attivita_anac",
             "type": "BIGINT",
             "role": "metric"
           },
           {
-            "name": "n_aggiudicate",
-            "type": "DOUBLE",
+            "name": "ha_consip",
+            "type": "INTEGER",
             "role": "metric"
           },
           {
-            "name": "tasso_aggiudicazione",
-            "type": "DOUBLE",
+            "name": "ha_anac",
+            "type": "INTEGER",
             "role": "metric"
           },
           {
-            "name": "base_asta_totale",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "valore_aggiudicato_totale",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "incidenza_prezzo",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "fornitori_medi_asp",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "n_contratti_mepa",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "valore_contratti_mepa",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "fornitori_medi_mepa",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "tempi_medi_stipula",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "n_imprese_totali",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "n_imprese_con_agg",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "n_imprese_con_contratti",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "tot_aggiudicazioni",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "spesa_utility",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "ordini_utility",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "spesa_ordini",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "n_ordini_totali",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "n_pa_con_ordini",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "n_pa_totali",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "n_po_totali",
-            "type": "DOUBLE",
-            "role": "metric"
+            "name": "profilo",
+            "type": "VARCHAR",
+            "role": "dimension"
           }
         ],
         "mart_refs": [
-          "consip_composto__mart_riepilogo"
+          "consip_anac_imprese__mart_imprese_dual_use",
+          "consip_anac_imprese__mart_analisi_mercato"
         ]
       },
       {
@@ -39278,7 +39268,7 @@
         },
         "clean_rows": 275076,
         "last_run": {
-          "at": "2026-12-02T01:10:32.068283+00:00",
+          "at": "2026-12-06T15:29:17.784149+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -39404,7 +39394,7 @@
         },
         "clean_rows": 304829,
         "last_run": {
-          "at": "2026-12-02T01:12:41.159405+00:00",
+          "at": "2026-12-06T15:31:25.171868+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -39531,7 +39521,7 @@
         },
         "clean_rows": 23210,
         "last_run": {
-          "at": "2026-12-02T01:14:58.270792+00:00",
+          "at": "2026-12-06T15:33:38.117744+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -39657,7 +39647,7 @@
         },
         "clean_rows": 29953,
         "last_run": {
-          "at": "2026-12-02T01:15:08.586532+00:00",
+          "at": "2026-12-06T15:33:48.153095+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -39752,7 +39742,7 @@
         },
         "clean_rows": 428029,
         "last_run": {
-          "at": "2026-12-02T01:18:20.572353+00:00",
+          "at": "2026-12-06T15:36:55.792707+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -39835,7 +39825,7 @@
         },
         "clean_rows": 2211,
         "last_run": {
-          "at": "2026-12-02T01:20:25.154110+00:00",
+          "at": "2026-12-06T15:38:55.942046+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -39900,7 +39890,7 @@
         },
         "clean_rows": 208184,
         "last_run": {
-          "at": "2026-12-02T01:21:47.031960+00:00",
+          "at": "2026-12-06T15:40:18.439813+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -39970,7 +39960,7 @@
         },
         "clean_rows": 3908,
         "last_run": {
-          "at": "2026-12-02T01:23:33.528377+00:00",
+          "at": "2026-12-06T15:42:02.482949+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -40050,7 +40040,7 @@
         },
         "clean_rows": 507643,
         "last_run": {
-          "at": "2026-12-02T01:26:50.145869+00:00",
+          "at": "2026-12-06T15:45:42.018701+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -40177,7 +40167,7 @@
         },
         "clean_rows": 194152,
         "last_run": {
-          "at": "2026-12-02T01:24:53.771090+00:00",
+          "at": "2026-12-06T15:43:18.721292+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -40252,7 +40242,7 @@
         },
         "clean_rows": 35408,
         "last_run": {
-          "at": "2026-12-02T01:16:32.843093+00:00",
+          "at": "2026-12-06T15:35:12.160617+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -41961,7 +41951,7 @@
         },
         "clean_rows": 100112,
         "last_run": {
-          "at": "2026-12-05T15:09:00.047796+00:00",
+          "at": "2026-12-06T15:08:53.036350+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43866,11 +43856,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 1885
+          "2026": 1820
         },
-        "clean_rows": 1885,
+        "clean_rows": 1820,
         "last_run": {
-          "at": "2026-12-05T15:20:18.864073+00:00",
+          "at": "2026-12-06T15:23:39.261882+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44042,11 +44032,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 7584
+          "2026": 7586
         },
-        "clean_rows": 7584,
+        "clean_rows": 7586,
         "last_run": {
-          "at": "2026-12-05T15:20:33.761063+00:00",
+          "at": "2026-12-06T15:23:53.162129+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -49259,7 +49249,7 @@
         },
         "clean_rows": 75851,
         "last_run": {
-          "at": "2026-12-02T00:55:31.791010+00:00",
+          "at": "2026-12-06T13:12:58.399831+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -49365,7 +49355,7 @@
         },
         "clean_rows": 5638,
         "last_run": {
-          "at": "2026-12-02T00:55:47.563898+00:00",
+          "at": "2026-12-06T13:13:08.136438+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -49552,13 +49542,13 @@
         ],
         "category": "finanza-pubblica",
         "partitions": {
-          "2024": 711073,
-          "2025": 494745,
-          "2026": 296544
+          "2024": 790532,
+          "2025": 549989,
+          "2026": 329250
         },
-        "clean_rows": 1502362,
+        "clean_rows": 1669771,
         "last_run": {
-          "at": "2026-12-02T00:56:33.212781+00:00",
+          "at": "2026-12-06T13:13:58.487253+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -49568,6 +49558,12 @@
           "multi_file": true
         },
         "columns": [
+          {
+            "name": "anno_riferimento",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "year"
+          },
           {
             "name": "denominazione_iniziativa",
             "type": "VARCHAR",
@@ -49664,7 +49660,7 @@
         },
         "clean_rows": 21577,
         "last_run": {
-          "at": "2026-12-02T00:56:52.084107+00:00",
+          "at": "2026-12-06T13:14:18.075800+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -49762,13 +49758,13 @@
         ],
         "category": "appalti",
         "partitions": {
-          "2024": 15930,
-          "2025": 19590,
-          "2026": 22123
+          "2024": 15931,
+          "2025": 19591,
+          "2026": 22143
         },
-        "clean_rows": 57643,
+        "clean_rows": 57665,
         "last_run": {
-          "at": "2026-12-02T00:57:27.088116+00:00",
+          "at": "2026-12-06T13:14:36.850083+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -49930,12 +49926,12 @@
         "category": "economia",
         "partitions": {
           "2024": 243744,
-          "2025": 294618,
-          "2026": 323319
+          "2025": 294631,
+          "2026": 323335
         },
-        "clean_rows": 861681,
+        "clean_rows": 861710,
         "last_run": {
-          "at": "2026-12-02T00:59:43.910507+00:00",
+          "at": "2026-12-06T13:16:04.923012+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -50054,7 +50050,7 @@
         },
         "clean_rows": 52119,
         "last_run": {
-          "at": "2026-12-02T01:01:02.616864+00:00",
+          "at": "2026-12-06T13:16:54.958151+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -50178,7 +50174,7 @@
         },
         "clean_rows": 331161,
         "last_run": {
-          "at": "2026-12-02T01:02:05.560164+00:00",
+          "at": "2026-12-06T13:17:32.851297+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -50297,13 +50293,13 @@
         ],
         "category": "appalti",
         "partitions": {
-          "2024": 811313,
-          "2025": 955039,
-          "2026": 1046400
+          "2024": 846633,
+          "2025": 1007414,
+          "2026": 1102996
         },
-        "clean_rows": 2812752,
+        "clean_rows": 2957043,
         "last_run": {
-          "at": "2026-12-02T01:03:53.424641+00:00",
+          "at": "2026-12-06T13:19:21.268011+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -50412,7 +50408,7 @@
         },
         "clean_rows": 51301,
         "last_run": {
-          "at": "2026-12-02T01:04:51.312918+00:00",
+          "at": "2026-12-06T13:20:29.034635+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -61922,7 +61918,7 @@
         },
         "clean_rows": 127127,
         "last_run": {
-          "at": "2026-12-03T11:43:43.170217+00:00",
+          "at": "2026-12-06T15:28:04.362724+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -62666,7 +62662,7 @@
         },
         "clean_rows": 8332429,
         "last_run": {
-          "at": "2026-12-03T11:42:34.740208+00:00",
+          "at": "2026-12-06T15:27:06.837689+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -63916,7 +63912,7 @@
         },
         "clean_rows": 1241092,
         "last_run": {
-          "at": "2026-12-03T11:43:06.351311+00:00",
+          "at": "2026-12-06T15:27:31.958100+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -69026,7 +69022,7 @@
       "coverage_status": "partial",
       "groups_probed": 2,
       "groups_total": 5,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "adm_opendata": {
       "name": "ADM \u2014 Open Data",
@@ -69044,7 +69040,7 @@
       "coverage_status": "full",
       "groups_probed": 33,
       "groups_total": 33,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "agcm": {
       "name": "AGCM \u2014 Open Data",
@@ -69062,7 +69058,7 @@
       "coverage_status": "partial",
       "groups_probed": 5,
       "groups_total": 1086,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "agenas": {
       "name": "AGENAS \u2014 Statistiche",
@@ -69098,7 +69094,7 @@
       "coverage_status": "not_applicable",
       "groups_probed": 0,
       "groups_total": 27,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "aifa": {
       "name": "AIFA \u2014 Dati",
@@ -69116,7 +69112,7 @@
       "coverage_status": "full",
       "groups_probed": 28,
       "groups_total": 28,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "anac": {
       "name": "ANAC \u2014 Open Data",
@@ -69148,7 +69144,7 @@
       "coverage_status": "partial",
       "groups_probed": 47,
       "groups_total": 48,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "arera": {
       "name": "ARERA \u2014 Dati e statistiche",
@@ -69184,7 +69180,7 @@
       "coverage_status": "full",
       "groups_probed": 32,
       "groups_total": 32,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "consip_open_data": {
       "name": "Consip \u2014 Open Data",
@@ -69202,7 +69198,7 @@
       "coverage_status": "full",
       "groups_probed": 16,
       "groups_total": 16,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "corte_costituzionale": {
       "name": "Corte Costituzionale \u2014 Open Data",
@@ -69220,7 +69216,7 @@
       "coverage_status": "none",
       "groups_probed": 0,
       "groups_total": 5,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "covip": {
       "name": "COVIP \u2014 Open Data",
@@ -69238,7 +69234,7 @@
       "coverage_status": "none",
       "groups_probed": 0,
       "groups_total": 1,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "dait": {
       "name": "DAIT \u2014 Open Data",
@@ -69274,7 +69270,7 @@
       "coverage_status": "full",
       "groups_probed": 99,
       "groups_total": 99,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "dati_senato": {
       "name": "Senato della Repubblica \u2014 Linked Data",
@@ -69292,7 +69288,7 @@
       "coverage_status": "full",
       "groups_probed": 100,
       "groups_total": 100,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "eligendo": {
       "name": "Eligendo \u2014 Archivio elettorale",
@@ -69346,7 +69342,7 @@
       "coverage_status": "not_applicable",
       "groups_probed": 0,
       "groups_total": 8,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "gse": {
       "name": "GSE \u2014 Open Data",
@@ -69382,7 +69378,7 @@
       "coverage_status": "partial",
       "groups_probed": 4,
       "groups_total": 7,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "inps": {
       "name": "INPS \u2014 Osservatori Statistici (API)",
@@ -69432,7 +69428,7 @@
       "coverage_status": "full",
       "groups_probed": 133,
       "groups_total": 133,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "istat_dbnomics": {
       "name": "ISTAT \u2014 DBnomics",
@@ -69468,7 +69464,7 @@
       "coverage_status": "not_applicable",
       "groups_probed": 0,
       "groups_total": 3664,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "lavoro_opendata": {
       "name": "Ministero del Lavoro \u2014 Open Data",
@@ -69486,7 +69482,7 @@
       "coverage_status": "full",
       "groups_probed": 83,
       "groups_total": 83,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "mef_dag": {
       "name": "MEF \u2014 DAG Pensioni",
@@ -69522,7 +69518,25 @@
       "coverage_status": "partial",
       "groups_probed": 9,
       "groups_total": 11,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
+    },
+    "mef_tesoro": {
+      "name": "MEF \u2014 Dipartimento del Tesoro (debito pubblico)",
+      "protocol": "html",
+      "base_url": "https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/",
+      "portal_url": "https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/archivio_dati_storici/",
+      "license": null,
+      "license_status": "unknown",
+      "license_title": null,
+      "license_url": null,
+      "license_attribution": null,
+      "verdict": "STABLE",
+      "freshness_hours": 0.1,
+      "coverage_probed_pct": 88.0,
+      "coverage_status": "partial",
+      "groups_probed": 22,
+      "groups_total": 25,
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "mim_opendata": {
       "name": "MIM \u2014 Open Data (Istruzione e Merito)",
@@ -69540,7 +69554,7 @@
       "coverage_status": "full",
       "groups_probed": 28,
       "groups_total": 28,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "mimit_rna": {
       "name": "MIMIT \u2014 RNA Aiuti di Stato",
@@ -69558,7 +69572,7 @@
       "coverage_status": "not_applicable",
       "groups_probed": 0,
       "groups_total": 43,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "ministero_interno": {
       "name": "Ministero dell'Interno \u2014 Open Data",
@@ -69608,7 +69622,7 @@
       "coverage_status": "partial",
       "groups_probed": 40,
       "groups_total": 44,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "ministero_turismo_opendata": {
       "name": "Ministero del Turismo \u2014 Open Data",
@@ -69670,7 +69684,7 @@
       "coverage_status": "partial",
       "groups_probed": 46,
       "groups_total": 56,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "mur_ustat": {
       "name": "MUR \u2014 USTAT Open Data",
@@ -69688,7 +69702,7 @@
       "coverage_status": "full",
       "groups_probed": 17,
       "groups_total": 17,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "noipa_sparql": {
       "name": "NoiPA \u2014 SPARQL",
@@ -69706,7 +69720,7 @@
       "coverage_status": "full",
       "groups_probed": 99,
       "groups_total": 99,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "normattiva": {
       "name": "Normattiva \u2014 Banca dati normativa",
@@ -69726,6 +69740,24 @@
       "groups_total": null,
       "last_inventory": null
     },
+    "oecd": {
+      "name": "OECD \u2014 SDMX",
+      "protocol": "sdmx",
+      "base_url": "https://sdmx.oecd.org/public/rest/dataflow/all",
+      "portal_url": "https://sdmx.oecd.org/public/rest/dataflow/all",
+      "license": null,
+      "license_status": "unknown",
+      "license_title": null,
+      "license_url": null,
+      "license_attribution": null,
+      "verdict": "HEALTH_ONLY",
+      "freshness_hours": null,
+      "coverage_probed_pct": null,
+      "coverage_status": "unknown_denominator",
+      "groups_probed": 0,
+      "groups_total": null,
+      "last_inventory": null
+    },
     "openbdap": {
       "name": "OpenBDAP \u2014 Ragioneria Generale dello Stato",
       "protocol": "ckan",
@@ -69737,7 +69769,7 @@
       "license_url": "https://opendefinition.org/licenses/cc-by/",
       "license_attribution": null,
       "verdict": "STALE",
-      "freshness_hours": 126.7,
+      "freshness_hours": 139.8,
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "groups_probed": 0,
@@ -69760,7 +69792,7 @@
       "coverage_status": "partial",
       "groups_probed": 60,
       "groups_total": 85,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "opencoesione": {
       "name": "OpenCoesione",
@@ -69778,7 +69810,7 @@
       "coverage_status": "partial",
       "groups_probed": 2,
       "groups_total": 145,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "openga": {
       "name": "Giustizia Amministrativa \u2014 Open Data",
@@ -69796,7 +69828,7 @@
       "coverage_status": "full",
       "groups_probed": 405,
       "groups_total": 405,
-      "last_inventory": "2026-12-05T20:36:38+00:00"
+      "last_inventory": "2026-12-06T09:39:04+00:00"
     },
     "pagopa": {
       "name": "PagoPA \u2014 Open Data",
@@ -69853,7 +69885,7 @@
       "last_inventory": null
     }
   },
-  "sources_generated_at": "2026-12-05T20:43:31+00:00",
+  "sources_generated_at": "2026-12-06T09:45:27+00:00",
   "usage": {
     "aci": {
       "n_datasets": 10,
@@ -70143,7 +70175,7 @@
     "mef_tesoro": {
       "n_datasets": 8,
       "n_published": 1,
-      "tracked": false
+      "tracked": true
     },
     "mim_opendata": {
       "n_datasets": 7,
@@ -70203,7 +70235,7 @@
     "oecd": {
       "n_datasets": 12,
       "n_published": 0,
-      "tracked": false
+      "tracked": true
     },
     "open_cooperazione": {
       "n_datasets": 1,
@@ -70484,9 +70516,9 @@
         "camcom_stock_marche",
         "camcom_stock_marche_6cifre",
         "camcom_variazione",
+        "consip_anac_imprese",
         "consip_bandi_e_gare",
         "consip_cataloghi",
-        "consip_composto",
         "consip_consumi_convenzione",
         "consip_gare_asp",
         "consip_operatori_economici",
@@ -71022,9 +71054,9 @@
         "camcom_stock_marche",
         "camcom_stock_marche_6cifre",
         "camcom_variazione",
+        "consip_anac_imprese",
         "consip_bandi_e_gare",
         "consip_cataloghi",
-        "consip_composto",
         "consip_consumi_convenzione",
         "consip_gare_asp",
         "consip_operatori_economici",
@@ -72398,9 +72430,9 @@
     ],
     "open-consip": [
       "consip_amministrazioni",
+      "consip_anac_imprese",
       "consip_bandi_e_gare",
       "consip_cataloghi",
-      "consip_composto",
       "consip_consumi_convenzione",
       "consip_gare_asp",
       "consip_operatori_economici",
@@ -72717,9 +72749,9 @@
       "camcom_stock_marche",
       "camcom_stock_marche_6cifre",
       "camcom_variazione",
+      "consip_anac_imprese",
       "consip_bandi_e_gare",
       "consip_cataloghi",
-      "consip_composto",
       "consip_consumi_convenzione",
       "consip_gare_asp",
       "consip_operatori_economici",
@@ -78565,6 +78597,22 @@
       ],
       "description": null
     },
+    "consip_anac_imprese": {
+      "name": "Consip Anac Imprese",
+      "published": false,
+      "source_id": "dataciviclab_composite",
+      "registry_source": "open-consip",
+      "domain": "finanza-pubblica",
+      "category": "appalti",
+      "tags": [
+        "consip",
+        "anac",
+        "appalti",
+        "imprese",
+        "compose"
+      ],
+      "description": "Compose CONSIP+ANAC: profilo impresa dual-use (P.IVA/CF match). Unisce operatori economici CONSIP con aggiudicatari ANAC."
+    },
     "consip_bandi_e_gare": {
       "name": "Consip Bandi E Gare",
       "published": false,
@@ -78596,21 +78644,6 @@
         "cpv"
       ],
       "description": null
-    },
-    "consip_composto": {
-      "name": "Consip Composto",
-      "published": false,
-      "source_id": "dataciviclab_composite",
-      "registry_source": "open-consip",
-      "domain": "finanza-pubblica",
-      "category": "finanza-pubblica",
-      "tags": [
-        "finanza-pubblica",
-        "consip",
-        "compose",
-        "cross"
-      ],
-      "description": "Compose CONSIP: snapshot unificato anno \u00d7 regione da tutti i dataset Consip."
     },
     "consip_consumi_convenzione": {
       "name": "Consip Consumi Convenzione",
