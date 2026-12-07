@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+from dataclasses import asdict
 from unittest.mock import MagicMock
 
 import pytest
@@ -223,3 +225,167 @@ def test_fetch_schede_skips_cards_without_dataset():
         files=["rotto.yml"], raw_map={"catalog/cards/rotto.yml": "title: senza dataset\n"}
     )
     assert ExplorerFetcher(collector).fetch_schede() == set()
+
+
+# ── editorial-manifest (dataciviclab/data-explorer#338) ─────────────────────
+
+_MANIFEST_PATH = "catalog/editorial-manifest.json"
+
+_MANIFEST = {
+    "schema_version": 1,
+    "themes": [
+        {
+            "slug": "finanza",
+            "name": "Finanza",
+            "description": "Entrate",
+            "icon": "💰",
+            "categories": ["finanza-pubblica"],
+            "intro": "Testo",
+        }
+    ],
+    "cards": [
+        {
+            "slug": "istat-pil-territoriale",
+            "dataset": "istat_pil_territoriale",
+            "title": "PIL",
+            "description": "PIL territoriale",
+            "source": "ISTAT",
+        }
+    ],
+    "pages": [
+        {
+            "slug": "rifiuti-urbani",
+            "url_slug": "rifiuti-urbani",
+            "title": "Rifiuti urbani",
+            "description": "Dati ISPRA",
+            "datasets": ["ispra_ru_base"],
+            "status": "published",
+            "data_driven": True,
+            "source": "ISPRA",
+            "period": "2020-2024",
+        }
+    ],
+    "provenance": [],
+}
+
+
+def _manifest_raw(manifest=None):
+    return json.dumps(manifest or _MANIFEST, ensure_ascii=False)
+
+
+def _legacy_collector():
+    raw_map = {
+        "src/dataset/rifiuti-urbani.md": (
+            "---\ntitle: Rifiuti urbani\ndescription: Dati ISPRA\n"
+            "dataset_slug: ispra_ru_base\nsource: ISPRA\nperiod: 2020-2024\n"
+            "data_driven: true\n---\n"
+        ),
+        "catalog/cards/istat-pil-territoriale.yml": (
+            "dataset: istat_pil_territoriale\ntitle: PIL\n"
+        ),
+        "catalog/themes.json": _manifest_raw({"temi": _MANIFEST["themes"]}),
+    }
+    collector = _mock_collector(raw_map=raw_map)
+
+    def _list(repo, path, ref="main", suffix=""):
+        return {
+            "src/dataset": ["rifiuti-urbani.md"],
+            "catalog/cards": ["istat-pil-territoriale.yml"],
+        }.get(path, [])
+
+    collector.list_files.side_effect = _list
+    return collector
+
+
+@pytest.mark.contract
+def test_manifest_analyses_without_file_listing():
+    collector = _mock_collector(raw_map={_MANIFEST_PATH: _manifest_raw()})
+    analyses = ExplorerFetcher(collector).fetch_analyses()
+
+    assert len(analyses) == 1
+    assert analyses[0].slug == "rifiuti-urbani"
+    assert analyses[0].datasets == ["ispra_ru_base"]
+    assert analyses[0].status == "published"
+    assert analyses[0].path == "src/dataset/rifiuti-urbani.md"
+    collector.list_files.assert_not_called()
+
+
+@pytest.mark.contract
+def test_manifest_schede_from_cards():
+    collector = _mock_collector(raw_map={_MANIFEST_PATH: _manifest_raw()})
+    assert ExplorerFetcher(collector).fetch_schede() == {"istat_pil_territoriale"}
+
+
+@pytest.mark.contract
+def test_manifest_themes():
+    collector = _mock_collector(raw_map={_MANIFEST_PATH: _manifest_raw()})
+    themes = ExplorerFetcher(collector).fetch_themes()
+    assert [t.slug for t in themes] == ["finanza"]
+    assert themes[0].categories == ["finanza-pubblica"]
+
+
+@pytest.mark.contract
+def test_manifest_single_fetch_for_all_sections():
+    collector = _mock_collector(raw_map={_MANIFEST_PATH: _manifest_raw()})
+    fetcher = ExplorerFetcher(collector)
+    fetcher.fetch_analyses()
+    fetcher.fetch_schede()
+    fetcher.fetch_themes()
+    # Una sola lettura per il manifest; nessun listing, nessun themes.json.
+    assert collector.get_raw_file.call_count == 1
+    collector.list_files.assert_not_called()
+    assert fetcher.manifest_warning() is None
+
+
+@pytest.mark.contract
+def test_manifest_missing_falls_back_with_warning():
+    collector = _mock_collector(
+        files=["rifiuti-urbani.md"],
+        raw_map={_MANIFEST_PATH: None},
+    )
+    fetcher = ExplorerFetcher(collector)
+    analyses = fetcher.fetch_analyses()
+
+    assert len(analyses) == 1
+    assert "editorial-manifest assente" in (fetcher.manifest_warning() or "")
+    collector.list_files.assert_called_once()
+
+
+@pytest.mark.contract
+def test_manifest_unsupported_schema_falls_back():
+    raw = _manifest_raw({**_MANIFEST, "schema_version": 99})
+    collector = _mock_collector(files=[], raw_map={_MANIFEST_PATH: raw})
+    fetcher = ExplorerFetcher(collector)
+
+    assert fetcher.fetch_analyses() == []
+    assert "schema_version 99" in (fetcher.manifest_warning() or "")
+
+
+@pytest.mark.contract
+def test_manifest_invalid_json_falls_back():
+    collector = _mock_collector(files=[], raw_map={_MANIFEST_PATH: "not-json"})
+    fetcher = ExplorerFetcher(collector)
+
+    assert fetcher.fetch_themes() == []
+    assert "non è JSON valido" in (fetcher.manifest_warning() or "")
+
+
+@pytest.mark.contract
+def test_manifest_and_legacy_build_the_same_analyses():
+    manifest_analyses = ExplorerFetcher(
+        _mock_collector(raw_map={_MANIFEST_PATH: _manifest_raw()})
+    ).fetch_analyses()
+    legacy_analyses = ExplorerFetcher(_legacy_collector()).fetch_analyses()
+
+    assert [asdict(a) for a in manifest_analyses] == [asdict(a) for a in legacy_analyses]
+
+
+@pytest.mark.contract
+def test_manifest_and_legacy_build_the_same_themes_and_schede():
+    manifest_fetcher = ExplorerFetcher(_mock_collector(raw_map={_MANIFEST_PATH: _manifest_raw()}))
+    legacy_fetcher = ExplorerFetcher(_legacy_collector())
+
+    assert [asdict(t) for t in manifest_fetcher.fetch_themes()] == [
+        asdict(t) for t in legacy_fetcher.fetch_themes()
+    ]
+    assert manifest_fetcher.fetch_schede() == legacy_fetcher.fetch_schede()
