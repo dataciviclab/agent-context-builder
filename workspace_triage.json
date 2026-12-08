@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-08T01:25:08.657268",
+  "generated_at": "2026-12-08T17:45:31.053316",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -54,20 +54,13 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 18,
+  "open_prs": 16,
   "prs": [
     {
       "number": 115,
       "title": "feat(sources): leggi il manifest editoriale di data-explorer (#338)",
       "repo": "agent-context-builder",
       "url": "https://github.com/dataciviclab/agent-context-builder/pull/115",
-      "category": "other"
-    },
-    {
-      "number": 44,
-      "title": "chore(post-catalog): aggiorna source catalog (schedule)",
-      "repo": "appalti-pubblici",
-      "url": "https://github.com/dataciviclab/appalti-pubblici/pull/44",
       "category": "other"
     },
     {
@@ -82,6 +75,13 @@
       "title": "feat(anac-cross): codice IPA della stazione appaltante (#13)",
       "repo": "appalti-pubblici",
       "url": "https://github.com/dataciviclab/appalti-pubblici/pull/19",
+      "category": "other"
+    },
+    {
+      "number": 356,
+      "title": "fix(loader): anni Terna dal registry, non dalla listing del bucket",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/pull/356",
       "category": "other"
     },
     {
@@ -120,10 +120,10 @@
       "category": "other"
     },
     {
-      "number": 53,
+      "number": 54,
       "title": "chore(post-merge): aggiorna registry (schedule)",
       "repo": "gu-monitor",
-      "url": "https://github.com/dataciviclab/gu-monitor/pull/53",
+      "url": "https://github.com/dataciviclab/gu-monitor/pull/54",
       "category": "other"
     },
     {
@@ -131,20 +131,6 @@
       "title": "chore(post-catalog): aggiorna source catalog (schedule)",
       "repo": "indice-pa",
       "url": "https://github.com/dataciviclab/indice-pa/pull/27",
-      "category": "other"
-    },
-    {
-      "number": 69,
-      "title": "chore(post-merge): aggiorna registry (schedule)",
-      "repo": "inpa-reclutamento",
-      "url": "https://github.com/dataciviclab/inpa-reclutamento/pull/69",
-      "category": "other"
-    },
-    {
-      "number": 113,
-      "title": "chore(post-merge): aggiorna registry (schedule)",
-      "repo": "legal-graph",
-      "url": "https://github.com/dataciviclab/legal-graph/pull/113",
       "category": "other"
     },
     {
@@ -183,7 +169,7 @@
       "category": "other"
     }
   ],
-  "open_issues": 69,
+  "open_issues": 68,
   "issues": [
     {
       "number": 113,
@@ -631,13 +617,6 @@
       "title": "[Task] Fase 2 \u2014 rimuovere l'adapter MCP so_mcp (dopo 2026-12-19)",
       "repo": "source-observatory",
       "url": "https://github.com/dataciviclab/source-observatory/issues/473",
-      "category": "other"
-    },
-    {
-      "number": 590,
-      "title": "[Bug] probe: HEAD 401/404/405 trattato come definitivo; resta il Range 416 (ISTAT)",
-      "repo": "toolkit",
-      "url": "https://github.com/dataciviclab/toolkit/issues/590",
       "category": "other"
     },
     {
@@ -2574,23 +2553,23 @@
     }
   },
   "warnings": [
-    "Many open PRs: 25"
+    "Many open PRs: 23"
   ],
   "radar": {
     "available": true,
-    "generated_at": "2026-12-07T13:09:40.591301+00:00",
-    "probe_date": "2026-12-07",
+    "generated_at": "2026-12-08T14:21:01.707778+00:00",
+    "probe_date": "2026-12-08",
     "sources_total": 45,
-    "green": 42,
+    "green": 41,
     "yellow": 2,
-    "red": 1,
-    "persistent_red": 0,
+    "red": 2,
+    "persistent_red": 1,
     "sources": [
       {
         "id": "istat_sdmx",
-        "status": "GREEN",
+        "status": "RED",
         "protocol": "sdmx",
-        "http_code": "200",
+        "http_code": "500",
         "note": null,
         "red_streak": 0
       },
@@ -2640,7 +2619,7 @@
         "protocol": "sparql",
         "http_code": "503",
         "note": null,
-        "red_streak": 0
+        "red_streak": 2
       },
       {
         "id": "dati_senato",
@@ -2949,6 +2928,14 @@
     ],
     "unhealthy": [
       {
+        "id": "istat_sdmx",
+        "status": "RED",
+        "protocol": "sdmx",
+        "http_code": "500",
+        "note": null,
+        "red_streak": 0
+      },
+      {
         "id": "openbdap",
         "status": "YELLOW",
         "protocol": "ckan",
@@ -2962,7 +2949,7 @@
         "protocol": "sparql",
         "http_code": "503",
         "note": null,
-        "red_streak": 0
+        "red_streak": 2
       },
       {
         "id": "gse",
@@ -3292,7 +3279,7 @@
       "repo": "giustizia-statistiche",
       "available": true,
       "source_repo": "dataciviclab/giustizia-statistiche",
-      "updated_at": "2026-12-06",
+      "updated_at": "2026-12-08",
       "datasets": 18,
       "marts": 29,
       "checks": 0,
@@ -3304,7 +3291,7 @@
       "repo": "gu-monitor",
       "available": true,
       "source_repo": "dataciviclab/gu-monitor",
-      "updated_at": "2026-12-06",
+      "updated_at": "2026-12-07",
       "datasets": 1,
       "marts": 3,
       "checks": 0,
@@ -3340,7 +3327,7 @@
       "repo": "inpa-reclutamento",
       "available": true,
       "source_repo": "dataciviclab/inpa-reclutamento",
-      "updated_at": "2026-12-06",
+      "updated_at": "2026-12-07",
       "datasets": 4,
       "marts": 12,
       "checks": 0,
@@ -3388,7 +3375,7 @@
       "repo": "legal-graph",
       "available": true,
       "source_repo": "dataciviclab/legal-graph",
-      "updated_at": "2026-12-04",
+      "updated_at": "2026-12-07",
       "datasets": 3,
       "marts": 13,
       "checks": 0,
@@ -3424,7 +3411,7 @@
       "repo": "open-ccnl",
       "available": true,
       "source_repo": "dataciviclab/open-ccnl",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-08",
       "datasets": 7,
       "marts": 22,
       "checks": 0,

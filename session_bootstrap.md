@@ -1,18 +1,18 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-08T01:25:08.657268
+**Generated**: 2026-12-08T17:45:31.053316
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
 
-Radar: 45 fonti GREEN 42 · RED 1 · Registry: 44 repo · 566 dataset
+Radar: 45 fonti GREEN 41 · RED 2 · Registry: 44 repo · 566 dataset
 
 ## Richiede attenzione
 
 - [PR] agent-context-builder#115: feat(sources): leggi il manifest editoriale di data-explorer (#338)
-- [PR] appalti-pubblici#44: chore(post-catalog): aggiorna source catalog (schedule)
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
+- [PR] data-explorer#356: fix(loader): anni Terna dal registry, non dalla listing del bucket
 - [PR] data-explorer#346: feat(u-02): logs_report.py — consuntivo P5 dai usage log GCS
 - [PR] 7 dependabot bump (skipped)
 - [Fonte] aci: missing_data → refresh inventory
