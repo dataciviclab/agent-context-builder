@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-08T17:45:31.053316
+**Generated**: 2026-12-09T03:19:54.302555
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
