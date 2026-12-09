@@ -1,19 +1,19 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-09T03:19:54.302555
+**Generated**: 2026-12-09T20:04:27.628836
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
 
-Radar: 45 fonti GREEN 41 · RED 2 · Registry: 44 repo · 566 dataset
+Radar: 45 fonti GREEN 42 · RED 1 · Registry: 44 repo · 566 dataset
 
 ## Richiede attenzione
 
 - [PR] agent-context-builder#115: feat(sources): leggi il manifest editoriale di data-explorer (#338)
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
-- [PR] data-explorer#356: fix(loader): anni Terna dal registry, non dalla listing del bucket
-- [PR] data-explorer#346: feat(u-02): logs_report.py — consuntivo P5 dai usage log GCS
+- [PR] data-explorer#358: fix(shell): righe del footer in IBM Plex Mono come nel prototipo (U-03)
+- [PR] data-explorer#357: docs(u-02): consuntivo P5 del ciclo 1 — verde a 129,6 MB su 364,8
 - [PR] 7 dependabot bump (skipped)
 - [Fonte] aci: missing_data → refresh inventory
 - [Fonte] adm_opendata: inventory change → review inventory changes

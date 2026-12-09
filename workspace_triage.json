@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-09T03:19:54.302555",
+  "generated_at": "2026-12-09T20:04:27.628836",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -54,7 +54,7 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 17,
+  "open_prs": 20,
   "prs": [
     {
       "number": 115,
@@ -75,6 +75,20 @@
       "title": "feat(anac-cross): codice IPA della stazione appaltante (#13)",
       "repo": "appalti-pubblici",
       "url": "https://github.com/dataciviclab/appalti-pubblici/pull/19",
+      "category": "other"
+    },
+    {
+      "number": 358,
+      "title": "fix(shell): righe del footer in IBM Plex Mono come nel prototipo (U-03)",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/pull/358",
+      "category": "other"
+    },
+    {
+      "number": 357,
+      "title": "docs(u-02): consuntivo P5 del ciclo 1 \u2014 verde a 129,6 MB su 364,8",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/pull/357",
       "category": "other"
     },
     {
@@ -117,6 +131,13 @@
       "title": "chore(post-catalog): aggiorna source catalog (schedule)",
       "repo": "giustizia-amministrativa",
       "url": "https://github.com/dataciviclab/giustizia-amministrativa/pull/39",
+      "category": "other"
+    },
+    {
+      "number": 55,
+      "title": "chore(post-merge): aggiorna registry (schedule)",
+      "repo": "gu-monitor",
+      "url": "https://github.com/dataciviclab/gu-monitor/pull/55",
       "category": "other"
     },
     {
@@ -2560,23 +2581,23 @@
     }
   },
   "warnings": [
-    "Many open PRs: 24"
+    "Many open PRs: 27"
   ],
   "radar": {
     "available": true,
-    "generated_at": "2026-12-08T14:21:01.707778+00:00",
-    "probe_date": "2026-12-08",
+    "generated_at": "2026-12-09T16:28:57.253123+00:00",
+    "probe_date": "2026-12-09",
     "sources_total": 45,
-    "green": 41,
+    "green": 42,
     "yellow": 2,
-    "red": 2,
+    "red": 1,
     "persistent_red": 1,
     "sources": [
       {
         "id": "istat_sdmx",
-        "status": "RED",
+        "status": "GREEN",
         "protocol": "sdmx",
-        "http_code": "500",
+        "http_code": "200",
         "note": null,
         "red_streak": 0
       },
@@ -2626,7 +2647,7 @@
         "protocol": "sparql",
         "http_code": "503",
         "note": null,
-        "red_streak": 2
+        "red_streak": 3
       },
       {
         "id": "dati_senato",
@@ -2935,14 +2956,6 @@
     ],
     "unhealthy": [
       {
-        "id": "istat_sdmx",
-        "status": "RED",
-        "protocol": "sdmx",
-        "http_code": "500",
-        "note": null,
-        "red_streak": 0
-      },
-      {
         "id": "openbdap",
         "status": "YELLOW",
         "protocol": "ckan",
@@ -2956,7 +2969,7 @@
         "protocol": "sparql",
         "http_code": "503",
         "note": null,
-        "red_streak": 2
+        "red_streak": 3
       },
       {
         "id": "gse",
