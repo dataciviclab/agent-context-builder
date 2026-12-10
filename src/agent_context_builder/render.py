@@ -19,10 +19,12 @@ from .github import GitHubCollector
 from .navigation import (
     build_domains,
     build_explorer_themes,
+    build_marts_index,
     build_repo_cards,
     build_reverse_indexes,
     build_usage,
     category_to_domain,
+    marts_checks,
 )
 from .signals import (
     Analysis,
@@ -339,6 +341,7 @@ class Renderer:
         flat_datasets: list[dict[str, Any]] = []
         checks: list[dict[str, Any]] = []
         repo_updated: dict[str, str] = {}
+        marts_index: dict[str, dict[str, Any]] = {}
         if result_catalog:
             catalog, slug_to_repo, checks, repo_updated = result_catalog
             # Compat v1: `last_run`/righe stavano nei signals; ora nel dataset.
@@ -410,6 +413,13 @@ class Renderer:
                     entry["mart_refs"] = ds.mart_refs
                 datasets_by_source.setdefault(source, []).append(entry)
                 flat_datasets.append(entry)
+
+        # Mart: vista di query (location già risolta da LC) + reconciliation
+        # con mart_refs. Stanno qui, non nei consumer: a query time non si
+        # carica il registry del repo produttore.
+        if result_catalog:
+            marts_index = build_marts_index(catalog.marts)
+            checks.extend(marts_checks(catalog.datasets, catalog.marts, slug_to_repo))
 
         # Editorial themes + navigation graph
         themes = self._explorer_fetcher.fetch_themes()
@@ -490,6 +500,7 @@ class Renderer:
             "generated_at": self.fixed_timestamp,
             "repos": repo_cards,
             "datasets": datasets_by_source,
+            "marts": marts_index,
             "sources": sources_status,
             "sources_generated_at": sources_generated_at,
             "usage": usage,
