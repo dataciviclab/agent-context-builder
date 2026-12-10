@@ -472,6 +472,19 @@ class Renderer:
         # Uso per fonte: aggregato ACB, non riletto dal dashboard SO.
         usage = build_usage(datasets_by_source, set(sources_status))
 
+        # Contratto editoriale (dataciviclab/data-explorer#338): se data-explorer
+        # non pubblica il manifest, il fetcher usa i file. L'anomalia viaggia in
+        # `checks`, non silenziosa: `published`/`analyses` dipendono da lì.
+        editorial_warning = self._explorer_fetcher.manifest_warning()
+        if editorial_warning:
+            checks.append(
+                {
+                    "id": "editorial_manifest",
+                    "status": "warn",
+                    "detail": editorial_warning,
+                }
+            )
+
         result: dict[str, Any] = {
             "schema_version": TOPIC_INDEX_SCHEMA_VERSION,
             "generated_at": self.fixed_timestamp,

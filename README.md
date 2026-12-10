@@ -38,8 +38,9 @@ domain (tema editoriale)
 | tutti i repo config | `registry/registry.json` | Dataset (slug, columns, location, stage), signals, marts |
 | `source-observatory` | `data/radar/radar_summary.json` | Radar 36 fonti (GREEN/YELLOW/RED) |
 | `source-observatory` | `data/catalog/catalog_signals.json` | Drift inventariale |
-| `data-explorer` | `catalog/themes.json` | Temi editoriali (domain layer) |
-| `data-explorer` | `src/dataset/*.md` | Pagine pubbliche / analisi (frontmatter YAML) |
+| `data-explorer` | `catalog/editorial-manifest.json` | Pagine, schede e temi in una fetch (fallback sui file sotto) |
+| `data-explorer` | `catalog/themes.json` | Temi editoriali (domain layer) — fallback |
+| `data-explorer` | `src/dataset/*.md` | Pagine pubbliche / analisi (frontmatter YAML) — fallback |
 
 ### Auto-discovery repo
 
