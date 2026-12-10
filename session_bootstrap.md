@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-09T20:04:27.628836
+**Generated**: 2026-12-10T13:18:40.289970
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -12,8 +12,8 @@ Radar: 45 fonti GREEN 42 · RED 1 · Registry: 44 repo · 566 dataset
 - [PR] agent-context-builder#115: feat(sources): leggi il manifest editoriale di data-explorer (#338)
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
-- [PR] data-explorer#358: fix(shell): righe del footer in IBM Plex Mono come nel prototipo (U-03)
-- [PR] data-explorer#357: docs(u-02): consuntivo P5 del ciclo 1 — verde a 129,6 MB su 364,8
+- [PR] data-explorer#361: feat(i18n): U-05 lotto 1, infrastruttura IT/EN e homepage inglese (D-G)
+- [PR] data-explorer#360: feat(temi): pagine tematiche con i componenti del catalogo (U-03, #333)
 - [PR] 7 dependabot bump (skipped)
 - [Fonte] aci: missing_data → refresh inventory
 - [Fonte] adm_opendata: inventory change → review inventory changes
