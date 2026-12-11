@@ -59,6 +59,25 @@
         "$ref": "#/$defs/usage"
       }
     },
+    "marts": {
+      "description": "Vista di query dei mart: slug dataset__table → dataset, layout e location già risolta da lab-connectors. Additiva: assente = artefatto vecchio, {} = nessun mart noto.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["dataset"],
+        "properties": {
+          "dataset": {
+            "type": "string"
+          },
+          "layout": {
+            "type": "string"
+          },
+          "location": {
+            "type": "object"
+          }
+        }
+      }
+    },
     "domains": {
       "type": "array",
       "items": {

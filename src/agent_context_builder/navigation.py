@@ -19,6 +19,8 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from typing import Any
 
+from lab_connectors.registry.models import Mart
+
 from .sources.explorer import ExplorerTheme
 
 # Repo roles (AGENTS.md §2 map). Everything else defaults to "dati".
@@ -209,6 +211,106 @@ def build_reverse_indexes(
         "by_domain": {k: sorted(v) for k, v in sorted(by_domain.items())},
         "by_slug": by_slug,
     }
+
+
+def build_marts_index(marts: list[Mart]) -> dict[str, dict[str, Any]]:
+    """Vista di query dei mart: slug → dataset, layout e location.
+
+    La ``location`` è già risolta da ``lab_connectors`` alla parse del
+    registry v2 (sintesi del contratto ``gcs``): qui non si ricostruisce
+    nessun path. ``layout`` documenta come il mart è partizionato, ma i
+    consumer non devono interpretarlo (niente parsing dei path); ``year`` e
+    ``primary_key`` restano fuori dalla vista finché non serve una semantica
+    temporale esplicita.
+    """
+    index: dict[str, dict[str, Any]] = {}
+    for mart in marts:
+        if not mart.slug or mart.slug in index:
+            continue
+        entry: dict[str, Any] = {"dataset": mart.dataset, "layout": mart.layout}
+        if mart.location.path:
+            entry["location"] = {
+                "type": mart.location.type,
+                "path": mart.location.path,
+                "multi_file": mart.location.multi_file,
+            }
+        index[mart.slug] = entry
+    return index
+
+
+def marts_checks(
+    datasets: list[Any],
+    marts: list[Mart],
+    slug_to_repo: dict[str, str],
+) -> list[dict[str, Any]]:
+    """Reconciliation ``mart_refs`` ↔ ``marts``: warning, mai errore fatale.
+
+    Un ``mart_refs`` orfano o un mart senza dataset sono difetti di registry:
+    il consumer non deve scoprirli a query time. Arrivano in ``checks`` con
+    il repo di provenienza.
+    """
+    dataset_slugs = {ds.slug for ds in datasets}
+    seen: dict[str, str] = {}
+    checks: list[dict[str, Any]] = []
+
+    for mart in marts:
+        if not mart.slug:
+            continue
+        repo = slug_to_repo.get(mart.dataset, "")
+        if mart.slug in seen:
+            checks.append(
+                {
+                    "id": "mart_slug_duplicate",
+                    "status": "warn",
+                    "detail": (
+                        f"il mart «{mart.slug}» è dichiarato in più repo "
+                        f"({seen[mart.slug]}, {repo}): vince il primo in ordine di catalogo"
+                    ),
+                    "action": "consolida il mart in un repo o rinominalo",
+                    "repo": seen[mart.slug],
+                    "also_in": repo,
+                }
+            )
+            continue
+        seen[mart.slug] = repo
+        if mart.dataset and mart.dataset not in dataset_slugs:
+            checks.append(
+                {
+                    "id": "mart_without_dataset",
+                    "status": "warn",
+                    "detail": (
+                        f"il mart «{mart.slug}» punta al dataset «{mart.dataset}», "
+                        "assente dal catalogo"
+                    ),
+                    "action": "aggiungi il dataset al registry o rimuovi il mart",
+                    "repo": repo,
+                }
+            )
+        if not mart.location.path:
+            checks.append(
+                {
+                    "id": "mart_without_location",
+                    "status": "warn",
+                    "detail": f"il mart «{mart.slug}» non ha una location GCS",
+                    "action": "dichiara il contratto gcs del repo o ripubblica il mart",
+                    "repo": repo,
+                }
+            )
+
+    for ds in datasets:
+        for ref in ds.mart_refs or []:
+            if ref in seen:
+                continue
+            checks.append(
+                {
+                    "id": "mart_ref_orphan",
+                    "status": "warn",
+                    "detail": f"«{ds.slug}» dichiara il mart «{ref}», assente dal registry",
+                    "action": "allinea mart_refs al registry o pubblica il mart",
+                    "repo": slug_to_repo.get(ds.slug, ""),
+                }
+            )
+    return checks
 
 
 def build_usage(
