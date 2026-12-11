@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-10T15:53:50.720930
+**Generated**: 2026-12-11T08:57:09.817514
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -11,10 +11,10 @@ Radar: 45 fonti GREEN 42 · RED 1 · Registry: 44 repo · 566 dataset
 
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
-- [PR] data-explorer#361: feat(i18n): U-05 lotto 1, infrastruttura IT/EN e homepage inglese (D-G)
-- [PR] data-explorer#360: feat(temi): pagine tematiche con i componenti del catalogo (U-03, #333)
-- [PR] data-explorer#343: chore(deps): npm audit fix — critical e high del toolchain (U-02, dipendenze)
-- [PR] 7 dependabot bump (skipped)
+- [PR] dichiarazioni-italia#66: chore(post-catalog): aggiorna source catalog (schedule)
+- [PR] giustizia-amministrativa#39: chore(post-catalog): aggiorna source catalog (schedule)
+- [PR] gu-monitor#55: chore(post-merge): aggiorna registry (schedule)
+- [PR] 3 dependabot bump (skipped)
 - [Fonte] aci: missing_data → refresh inventory
 - [Fonte] adm_opendata: inventory change → review inventory changes
 - [Fonte] agcm: inventory change → review inventory changes
