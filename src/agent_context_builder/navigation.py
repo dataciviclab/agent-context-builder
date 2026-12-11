@@ -250,7 +250,7 @@ def marts_checks(
     il repo di provenienza.
     """
     dataset_slugs = {ds.slug for ds in datasets}
-    seen: set[str] = set()
+    seen: dict[str, str] = {}
     checks: list[dict[str, Any]] = []
 
     for mart in marts:
@@ -262,13 +262,17 @@ def marts_checks(
                 {
                     "id": "mart_slug_duplicate",
                     "status": "warn",
-                    "detail": f"il mart «{mart.slug}» è dichiarato in più repo",
+                    "detail": (
+                        f"il mart «{mart.slug}» è dichiarato in più repo "
+                        f"({seen[mart.slug]}, {repo}): vince il primo in ordine di catalogo"
+                    ),
                     "action": "consolida il mart in un repo o rinominalo",
-                    "repo": repo,
+                    "repo": seen[mart.slug],
+                    "also_in": repo,
                 }
             )
             continue
-        seen.add(mart.slug)
+        seen[mart.slug] = repo
         if mart.dataset and mart.dataset not in dataset_slugs:
             checks.append(
                 {

@@ -78,13 +78,18 @@ class TestMartsChecks:
         assert "mart_without_dataset" in [c["id"] for c in checks]
         assert checks[0]["repo"] == "repo-b"
 
-    def test_duplicate_mart_slug(self):
+    def test_duplicate_mart_slug_names_both_repos(self):
         checks = marts_checks(
-            [],
-            [_mart("ds__x", "ds"), _mart("ds__x", "ds")],
-            {"ds": "repo-a"},
+            [_ds("ds"), _ds("altro")],
+            [_mart("ds__x", "ds"), _mart("ds__x", "altro")],
+            {"ds": "repo-a", "altro": "repo-b"},
         )
-        assert "mart_slug_duplicate" in [c["id"] for c in checks]
+        dup = [c for c in checks if c["id"] == "mart_slug_duplicate"]
+        assert len(dup) == 1
+        assert dup[0]["repo"] == "repo-a"
+        assert dup[0]["also_in"] == "repo-b"
+        assert "repo-a" in dup[0]["detail"]
+        assert "repo-b" in dup[0]["detail"]
 
     def test_mart_without_location(self):
         checks = marts_checks([], [_mart("ds__x", "ds", path="")], {"ds": "repo-a"})
