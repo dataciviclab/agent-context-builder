@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-12T05:15:27.014746
+**Generated**: 2026-12-12T21:41:24.854172
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -13,7 +13,7 @@ Radar: 45 fonti GREEN 41 · RED 1 · Registry: 44 repo · 566 dataset
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
 - [PR] dichiarazioni-italia#66: chore(post-catalog): aggiorna source catalog (schedule)
 - [PR] giustizia-amministrativa#39: chore(post-catalog): aggiorna source catalog (schedule)
-- [PR] gu-monitor#56: chore(post-merge): aggiorna registry (schedule)
+- [PR] gu-monitor#57: chore(post-merge): aggiorna registry (schedule)
 - [PR] 3 dependabot bump (skipped)
 - [Fonte] aci: missing_data → refresh inventory
 - [Fonte] adm_opendata: inventory change → review inventory changes
