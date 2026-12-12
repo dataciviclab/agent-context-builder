@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-11T09:36:20.409547",
+  "generated_at": "2026-12-12T05:15:27.014746",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -85,10 +85,10 @@
       "category": "other"
     },
     {
-      "number": 55,
+      "number": 56,
       "title": "chore(post-merge): aggiorna registry (schedule)",
       "repo": "gu-monitor",
-      "url": "https://github.com/dataciviclab/gu-monitor/pull/55",
+      "url": "https://github.com/dataciviclab/gu-monitor/pull/56",
       "category": "other"
     },
     {
@@ -99,10 +99,10 @@
       "category": "other"
     },
     {
-      "number": 71,
+      "number": 72,
       "title": "chore(post-merge): aggiorna registry (schedule)",
       "repo": "inpa-reclutamento",
-      "url": "https://github.com/dataciviclab/inpa-reclutamento/pull/71",
+      "url": "https://github.com/dataciviclab/inpa-reclutamento/pull/72",
       "category": "other"
     },
     {
@@ -2543,11 +2543,11 @@
   ],
   "radar": {
     "available": true,
-    "generated_at": "2026-12-10T18:01:17.541830+00:00",
-    "probe_date": "2026-12-10",
+    "generated_at": "2026-12-11T19:23:53.478775+00:00",
+    "probe_date": "2026-12-11",
     "sources_total": 45,
-    "green": 42,
-    "yellow": 2,
+    "green": 41,
+    "yellow": 3,
     "red": 1,
     "persistent_red": 1,
     "sources": [
@@ -2605,13 +2605,13 @@
         "protocol": "sparql",
         "http_code": "503",
         "note": null,
-        "red_streak": 4
+        "red_streak": 5
       },
       {
         "id": "dati_senato",
-        "status": "GREEN",
+        "status": "YELLOW",
         "protocol": "sparql",
-        "http_code": "200",
+        "http_code": "403",
         "note": null,
         "red_streak": 0
       },
@@ -2927,7 +2927,15 @@
         "protocol": "sparql",
         "http_code": "503",
         "note": null,
-        "red_streak": 4
+        "red_streak": 5
+      },
+      {
+        "id": "dati_senato",
+        "status": "YELLOW",
+        "protocol": "sparql",
+        "http_code": "403",
+        "note": null,
+        "red_streak": 0
       },
       {
         "id": "gse",
@@ -3269,7 +3277,7 @@
       "repo": "gu-monitor",
       "available": true,
       "source_repo": "dataciviclab/gu-monitor",
-      "updated_at": "2026-12-08",
+      "updated_at": "2026-12-10",
       "datasets": 1,
       "marts": 3,
       "checks": 0,
@@ -3305,7 +3313,7 @@
       "repo": "inpa-reclutamento",
       "available": true,
       "source_repo": "dataciviclab/inpa-reclutamento",
-      "updated_at": "2026-12-08",
+      "updated_at": "2026-12-10",
       "datasets": 4,
       "marts": 12,
       "checks": 0,
