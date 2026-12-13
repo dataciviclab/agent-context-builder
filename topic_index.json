@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-12T21:41:24.854172",
+  "generated_at": "2026-12-13T11:57:31.732206",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -74,7 +74,7 @@
       "url": "https://github.com/dataciviclab/dataset-incubator",
       "role": "infra",
       "domain": "sanita",
-      "n_datasets": 66,
+      "n_datasets": 67,
       "n_published": 18,
       "sources": [
         "adm_opendata",
@@ -103,7 +103,7 @@
         "sedia",
         "ted"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-13"
     },
     "dcl-bologna": {
       "description": "Bologna in dati \u2014 analisi e dataset aperti sul Comune di Bologna.",
@@ -20822,6 +20822,115 @@
         ],
         "mart_refs": [
           "istat_asia_imprese_addetti__mart_asia_imprese_anno"
+        ]
+      },
+      {
+        "slug": "istat_bes_territorio",
+        "url_slug": "istat-bes-territorio",
+        "name": "Istat Bes Territorio",
+        "source_id": "istat_dbnomics",
+        "period": {
+          "start": 2004,
+          "end": 2024
+        },
+        "registry_source": "dataset-incubator",
+        "published": false,
+        "description": "Indicatori BES dei territori (BesT): 67 indicatori di benessere per Italia, ripartizioni, regioni e province, serie 2004-2024. Edizione 2025. Fonte: ISTAT via DBnomics.",
+        "tags": [
+          "welfare-lavoro",
+          "istat",
+          "bes",
+          "benessere",
+          "territorio",
+          "province"
+        ],
+        "category": "welfare-lavoro",
+        "partitions": {
+          "2024": 168204
+        },
+        "clean_rows": 168204,
+        "last_run": {
+          "at": "2026-12-13T11:30:27.855249+00:00",
+          "year": 2024,
+          "status": "SUCCESS"
+        },
+        "location": {
+          "type": "gcs",
+          "path": "gs://dataciviclab-clean/istat_bes_territorio/2024/istat_bes_territorio_2024_clean.parquet",
+          "multi_file": false
+        },
+        "columns": [
+          {
+            "name": "anno",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "year"
+          },
+          {
+            "name": "edizione",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "territorio_codice",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "territorio",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "livello",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "dominio_codice",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "dominio",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "indicatore_codice",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "indicatore",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "indicatore_code"
+          },
+          {
+            "name": "unita_misura",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "sesso_codice",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "sesso",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "valore",
+            "type": "DOUBLE",
+            "role": "metric"
+          }
+        ],
+        "mart_refs": [
+          "istat_bes_territorio__mart_bes_territorio",
+          "istat_bes_territorio__mart_bes_ultimo"
         ]
       },
       {
@@ -70411,6 +70520,24 @@
         "multi_file": false
       }
     },
+    "istat_bes_territorio__mart_bes_territorio": {
+      "dataset": "istat_bes_territorio",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/istat_bes_territorio/2024/mart_bes_territorio.parquet",
+        "multi_file": false
+      }
+    },
+    "istat_bes_territorio__mart_bes_ultimo": {
+      "dataset": "istat_bes_territorio",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/istat_bes_territorio/2024/mart_bes_ultimo.parquet",
+        "multi_file": false
+      }
+    },
     "istat_cittadinanze__mart_cittadinanze": {
       "dataset": "istat_cittadinanze",
       "layout": "year",
@@ -81204,7 +81331,7 @@
       "tracked": true
     },
     "istat_dbnomics": {
-      "n_datasets": 12,
+      "n_datasets": 13,
       "n_published": 2,
       "tracked": true
     },
@@ -81815,6 +81942,7 @@
         "indici_fragilita",
         "inps_pensioni_trimestrale",
         "istat_abitazioni_censimento",
+        "istat_bes_territorio",
         "istat_housing_crowding",
         "istat_ipab_aree",
         "istat_occupazione_provinciale",
@@ -81850,7 +81978,7 @@
         "popolazione_quartiere",
         "scuola_base"
       ],
-      "dataset_count": 63
+      "dataset_count": 64
     },
     {
       "slug": "giustizia",
@@ -82328,6 +82456,7 @@
         "indici_fragilita",
         "inps_pensioni_trimestrale",
         "istat_abitazioni_censimento",
+        "istat_bes_territorio",
         "istat_housing_crowding",
         "istat_ipab_aree",
         "istat_occupazione_provinciale",
@@ -83216,6 +83345,7 @@
       "istat_abitazioni_censimento",
       "istat_asia_imprese_addetti",
       "istat_asia_ul",
+      "istat_bes_territorio",
       "istat_cittadinanze",
       "istat_elenco_comuni",
       "istat_gini_regionale",
@@ -84213,6 +84343,7 @@
       "indici_fragilita",
       "inps_pensioni_trimestrale",
       "istat_abitazioni_censimento",
+      "istat_bes_territorio",
       "istat_housing_crowding",
       "istat_ipab_aree",
       "istat_occupazione_provinciale",
@@ -85308,6 +85439,23 @@
         "comuni"
       ],
       "description": "Unit\u00e0 Locali delle imprese attive (ASIA UL) per comune e sezione ATECO (2018-2024). Fonte: ISTAT via SDMX."
+    },
+    "istat_bes_territorio": {
+      "name": "Istat Bes Territorio",
+      "published": false,
+      "source_id": "istat_dbnomics",
+      "registry_source": "dataset-incubator",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
+      "tags": [
+        "welfare-lavoro",
+        "istat",
+        "bes",
+        "benessere",
+        "territorio",
+        "province"
+      ],
+      "description": "Indicatori BES dei territori (BesT): 67 indicatori di benessere per Italia, ripartizioni, regioni e province, serie 2004-2024. Edizione 2025. Fonte: ISTAT via DBnomics."
     },
     "istat_cittadinanze": {
       "name": "Istat Cittadinanze",
