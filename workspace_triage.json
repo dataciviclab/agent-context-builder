@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-13T11:57:31.732206",
+  "generated_at": "2026-12-14T03:31:36.219110",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -85,10 +85,10 @@
       "category": "other"
     },
     {
-      "number": 57,
+      "number": 58,
       "title": "chore(post-merge): aggiorna registry (schedule)",
       "repo": "gu-monitor",
-      "url": "https://github.com/dataciviclab/gu-monitor/pull/57",
+      "url": "https://github.com/dataciviclab/gu-monitor/pull/58",
       "category": "other"
     },
     {
@@ -99,10 +99,10 @@
       "category": "other"
     },
     {
-      "number": 73,
+      "number": 74,
       "title": "chore(post-merge): aggiorna registry (schedule)",
       "repo": "inpa-reclutamento",
-      "url": "https://github.com/dataciviclab/inpa-reclutamento/pull/73",
+      "url": "https://github.com/dataciviclab/inpa-reclutamento/pull/74",
       "category": "other"
     },
     {
@@ -2543,12 +2543,12 @@
   ],
   "radar": {
     "available": true,
-    "generated_at": "2026-12-12T18:01:28.291828+00:00",
-    "probe_date": "2026-12-12",
+    "generated_at": "2026-12-13T17:31:26.284018+00:00",
+    "probe_date": "2026-12-13",
     "sources_total": 45,
-    "green": 41,
-    "yellow": 3,
-    "red": 1,
+    "green": 33,
+    "yellow": 4,
+    "red": 8,
     "persistent_red": 1,
     "sources": [
       {
@@ -2561,10 +2561,10 @@
       },
       {
         "id": "anac",
-        "status": "GREEN",
+        "status": "RED",
         "protocol": "ckan",
-        "http_code": "200",
-        "note": null,
+        "http_code": "-",
+        "note": "Connection error (ProxyError)",
         "red_streak": 0
       },
       {
@@ -2605,14 +2605,14 @@
         "protocol": "sparql",
         "http_code": "503",
         "note": null,
-        "red_streak": 6
+        "red_streak": 7
       },
       {
         "id": "dati_senato",
-        "status": "YELLOW",
+        "status": "RED",
         "protocol": "sparql",
-        "http_code": "403",
-        "note": null,
+        "http_code": "-",
+        "note": "Connection error (ProxyError)",
         "red_streak": 0
       },
       {
@@ -2641,18 +2641,18 @@
       },
       {
         "id": "mur_ustat",
-        "status": "GREEN",
+        "status": "YELLOW",
         "protocol": "ckan",
-        "http_code": "200",
-        "note": null,
+        "http_code": "-",
+        "note": "Retry timeout/connection: Timeout (ConnectTimeout)",
         "red_streak": 0
       },
       {
         "id": "opencoesione",
-        "status": "GREEN",
+        "status": "RED",
         "protocol": "html",
-        "http_code": "200",
-        "note": null,
+        "http_code": "-",
+        "note": "Connection error (ProxyError)",
         "red_streak": 0
       },
       {
@@ -2673,10 +2673,10 @@
       },
       {
         "id": "mef_tesoro",
-        "status": "GREEN",
+        "status": "RED",
         "protocol": "html",
-        "http_code": "200",
-        "note": null,
+        "http_code": "-",
+        "note": "Connection error (ProxyError)",
         "red_streak": 0
       },
       {
@@ -2689,26 +2689,26 @@
       },
       {
         "id": "aifa",
-        "status": "GREEN",
+        "status": "YELLOW",
         "protocol": "html",
-        "http_code": "200",
-        "note": null,
+        "http_code": "-",
+        "note": "Retry timeout/connection: Timeout (ReadTimeout)",
         "red_streak": 0
       },
       {
         "id": "dait",
-        "status": "GREEN",
+        "status": "RED",
         "protocol": "html",
-        "http_code": "200",
-        "note": null,
+        "http_code": "-",
+        "note": "Connection error (ProxyError)",
         "red_streak": 0
       },
       {
         "id": "eligendo",
-        "status": "GREEN",
+        "status": "RED",
         "protocol": "html",
-        "http_code": "200",
-        "note": null,
+        "http_code": "-",
+        "note": "Connection error (ProxyError)",
         "red_streak": 0
       },
       {
@@ -2769,10 +2769,10 @@
       },
       {
         "id": "noipa_sparql",
-        "status": "GREEN",
+        "status": "RED",
         "protocol": "sparql",
-        "http_code": "200",
-        "note": null,
+        "http_code": "-",
+        "note": "Connection error (ProxyError)",
         "red_streak": 0
       },
       {
@@ -2914,6 +2914,14 @@
     ],
     "unhealthy": [
       {
+        "id": "anac",
+        "status": "RED",
+        "protocol": "ckan",
+        "http_code": "-",
+        "note": "Connection error (ProxyError)",
+        "red_streak": 0
+      },
+      {
         "id": "openbdap",
         "status": "YELLOW",
         "protocol": "ckan",
@@ -2927,14 +2935,70 @@
         "protocol": "sparql",
         "http_code": "503",
         "note": null,
-        "red_streak": 6
+        "red_streak": 7
       },
       {
         "id": "dati_senato",
-        "status": "YELLOW",
+        "status": "RED",
         "protocol": "sparql",
-        "http_code": "403",
-        "note": null,
+        "http_code": "-",
+        "note": "Connection error (ProxyError)",
+        "red_streak": 0
+      },
+      {
+        "id": "mur_ustat",
+        "status": "YELLOW",
+        "protocol": "ckan",
+        "http_code": "-",
+        "note": "Retry timeout/connection: Timeout (ConnectTimeout)",
+        "red_streak": 0
+      },
+      {
+        "id": "opencoesione",
+        "status": "RED",
+        "protocol": "html",
+        "http_code": "-",
+        "note": "Connection error (ProxyError)",
+        "red_streak": 0
+      },
+      {
+        "id": "mef_tesoro",
+        "status": "RED",
+        "protocol": "html",
+        "http_code": "-",
+        "note": "Connection error (ProxyError)",
+        "red_streak": 0
+      },
+      {
+        "id": "aifa",
+        "status": "YELLOW",
+        "protocol": "html",
+        "http_code": "-",
+        "note": "Retry timeout/connection: Timeout (ReadTimeout)",
+        "red_streak": 0
+      },
+      {
+        "id": "dait",
+        "status": "RED",
+        "protocol": "html",
+        "http_code": "-",
+        "note": "Connection error (ProxyError)",
+        "red_streak": 0
+      },
+      {
+        "id": "eligendo",
+        "status": "RED",
+        "protocol": "html",
+        "http_code": "-",
+        "note": "Connection error (ProxyError)",
+        "red_streak": 0
+      },
+      {
+        "id": "noipa_sparql",
+        "status": "RED",
+        "protocol": "sparql",
+        "http_code": "-",
+        "note": "Connection error (ProxyError)",
         "red_streak": 0
       },
       {
@@ -3277,7 +3341,7 @@
       "repo": "gu-monitor",
       "available": true,
       "source_repo": "dataciviclab/gu-monitor",
-      "updated_at": "2026-12-11",
+      "updated_at": "2026-12-12",
       "datasets": 1,
       "marts": 3,
       "checks": 0,
@@ -3313,7 +3377,7 @@
       "repo": "inpa-reclutamento",
       "available": true,
       "source_repo": "dataciviclab/inpa-reclutamento",
-      "updated_at": "2026-12-11",
+      "updated_at": "2026-12-12",
       "datasets": 4,
       "marts": 12,
       "checks": 0,
