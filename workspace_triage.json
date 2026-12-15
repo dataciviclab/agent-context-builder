@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-14T03:31:36.219110",
+  "generated_at": "2026-12-15T00:45:01.518378",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -54,7 +54,7 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 14,
+  "open_prs": 10,
   "prs": [
     {
       "number": 20,
@@ -71,13 +71,6 @@
       "category": "other"
     },
     {
-      "number": 66,
-      "title": "chore(post-catalog): aggiorna source catalog (schedule)",
-      "repo": "dichiarazioni-italia",
-      "url": "https://github.com/dataciviclab/dichiarazioni-italia/pull/66",
-      "category": "other"
-    },
-    {
       "number": 39,
       "title": "chore(post-catalog): aggiorna source catalog (schedule)",
       "repo": "giustizia-amministrativa",
@@ -85,31 +78,10 @@
       "category": "other"
     },
     {
-      "number": 58,
+      "number": 59,
       "title": "chore(post-merge): aggiorna registry (schedule)",
       "repo": "gu-monitor",
-      "url": "https://github.com/dataciviclab/gu-monitor/pull/58",
-      "category": "other"
-    },
-    {
-      "number": 27,
-      "title": "chore(post-catalog): aggiorna source catalog (schedule)",
-      "repo": "indice-pa",
-      "url": "https://github.com/dataciviclab/indice-pa/pull/27",
-      "category": "other"
-    },
-    {
-      "number": 74,
-      "title": "chore(post-merge): aggiorna registry (schedule)",
-      "repo": "inpa-reclutamento",
-      "url": "https://github.com/dataciviclab/inpa-reclutamento/pull/74",
-      "category": "other"
-    },
-    {
-      "number": 29,
-      "title": "chore(post-catalog): aggiorna source catalog (schedule)",
-      "repo": "oecd-benchmark",
-      "url": "https://github.com/dataciviclab/oecd-benchmark/pull/29",
+      "url": "https://github.com/dataciviclab/gu-monitor/pull/59",
       "category": "other"
     },
     {
@@ -155,7 +127,7 @@
       "category": "other"
     }
   ],
-  "open_issues": 68,
+  "open_issues": 67,
   "issues": [
     {
       "number": 113,
@@ -211,13 +183,6 @@
       "title": "Egress GCS: anni dal registry, niente listing per gli anni (4 loader + _parquet_exists)",
       "repo": "data-explorer",
       "url": "https://github.com/dataciviclab/data-explorer/issues/359",
-      "category": "other"
-    },
-    {
-      "number": 345,
-      "title": "Ombra U-02: compilazione automatica del registro della serie (docs/shadow-series.json)",
-      "repo": "data-explorer",
-      "url": "https://github.com/dataciviclab/data-explorer/issues/345",
       "category": "other"
     },
     {
@@ -2539,17 +2504,17 @@
     }
   },
   "warnings": [
-    "Many open PRs: 17"
+    "Many open PRs: 18"
   ],
   "radar": {
     "available": true,
-    "generated_at": "2026-12-13T17:31:26.284018+00:00",
-    "probe_date": "2026-12-13",
+    "generated_at": "2026-12-14T19:01:36.678799+00:00",
+    "probe_date": "2026-12-14",
     "sources_total": 45,
-    "green": 33,
+    "green": 37,
     "yellow": 4,
-    "red": 8,
-    "persistent_red": 1,
+    "red": 4,
+    "persistent_red": 4,
     "sources": [
       {
         "id": "istat_sdmx",
@@ -2565,7 +2530,7 @@
         "protocol": "ckan",
         "http_code": "-",
         "note": "Connection error (ProxyError)",
-        "red_streak": 0
+        "red_streak": 2
       },
       {
         "id": "inps",
@@ -2605,7 +2570,7 @@
         "protocol": "sparql",
         "http_code": "503",
         "note": null,
-        "red_streak": 7
+        "red_streak": 8
       },
       {
         "id": "dati_senato",
@@ -2613,7 +2578,7 @@
         "protocol": "sparql",
         "http_code": "-",
         "note": "Connection error (ProxyError)",
-        "red_streak": 0
+        "red_streak": 2
       },
       {
         "id": "ispra_linked_data",
@@ -2653,7 +2618,7 @@
         "protocol": "html",
         "http_code": "-",
         "note": "Connection error (ProxyError)",
-        "red_streak": 0
+        "red_streak": 2
       },
       {
         "id": "mef_dag",
@@ -2673,10 +2638,10 @@
       },
       {
         "id": "mef_tesoro",
-        "status": "RED",
+        "status": "GREEN",
         "protocol": "html",
-        "http_code": "-",
-        "note": "Connection error (ProxyError)",
+        "http_code": "200",
+        "note": null,
         "red_streak": 0
       },
       {
@@ -2697,18 +2662,18 @@
       },
       {
         "id": "dait",
-        "status": "RED",
+        "status": "GREEN",
         "protocol": "html",
-        "http_code": "-",
-        "note": "Connection error (ProxyError)",
+        "http_code": "200",
+        "note": null,
         "red_streak": 0
       },
       {
         "id": "eligendo",
-        "status": "RED",
+        "status": "GREEN",
         "protocol": "html",
-        "http_code": "-",
-        "note": "Connection error (ProxyError)",
+        "http_code": "200",
+        "note": null,
         "red_streak": 0
       },
       {
@@ -2769,10 +2734,10 @@
       },
       {
         "id": "noipa_sparql",
-        "status": "RED",
+        "status": "GREEN",
         "protocol": "sparql",
-        "http_code": "-",
-        "note": "Connection error (ProxyError)",
+        "http_code": "200",
+        "note": null,
         "red_streak": 0
       },
       {
@@ -2919,7 +2884,7 @@
         "protocol": "ckan",
         "http_code": "-",
         "note": "Connection error (ProxyError)",
-        "red_streak": 0
+        "red_streak": 2
       },
       {
         "id": "openbdap",
@@ -2935,7 +2900,7 @@
         "protocol": "sparql",
         "http_code": "503",
         "note": null,
-        "red_streak": 7
+        "red_streak": 8
       },
       {
         "id": "dati_senato",
@@ -2943,7 +2908,7 @@
         "protocol": "sparql",
         "http_code": "-",
         "note": "Connection error (ProxyError)",
-        "red_streak": 0
+        "red_streak": 2
       },
       {
         "id": "mur_ustat",
@@ -2959,15 +2924,7 @@
         "protocol": "html",
         "http_code": "-",
         "note": "Connection error (ProxyError)",
-        "red_streak": 0
-      },
-      {
-        "id": "mef_tesoro",
-        "status": "RED",
-        "protocol": "html",
-        "http_code": "-",
-        "note": "Connection error (ProxyError)",
-        "red_streak": 0
+        "red_streak": 2
       },
       {
         "id": "aifa",
@@ -2975,30 +2932,6 @@
         "protocol": "html",
         "http_code": "-",
         "note": "Retry timeout/connection: Timeout (ReadTimeout)",
-        "red_streak": 0
-      },
-      {
-        "id": "dait",
-        "status": "RED",
-        "protocol": "html",
-        "http_code": "-",
-        "note": "Connection error (ProxyError)",
-        "red_streak": 0
-      },
-      {
-        "id": "eligendo",
-        "status": "RED",
-        "protocol": "html",
-        "http_code": "-",
-        "note": "Connection error (ProxyError)",
-        "red_streak": 0
-      },
-      {
-        "id": "noipa_sparql",
-        "status": "RED",
-        "protocol": "sparql",
-        "http_code": "-",
-        "note": "Connection error (ProxyError)",
         "red_streak": 0
       },
       {
@@ -3013,20 +2946,38 @@
   },
   "source_health": {
     "available": true,
-    "captured_at": "2026-12-07T13:51:20+00:00",
+    "captured_at": "2026-12-14T19:40:39+00:00",
     "sources_checked": 45,
     "unknown_signal_types": [],
     "regressions": [
       {
         "source": "aci",
         "protocol": "ckan",
-        "detail": "verdict=STALE; items=39",
-        "suggested_action": "refresh inventory"
+        "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
+        "suggested_action": "verify used items"
+      },
+      {
+        "source": "aifa",
+        "protocol": "html",
+        "detail": "verdict=UNREACHABLE; items=36; probed=28; reachable=3.6%",
+        "suggested_action": "verify used items"
+      },
+      {
+        "source": "anac",
+        "protocol": "ckan",
+        "detail": "verdict=DOWN; items=70; probed=48; reachable=97.9%; readiness=8.4",
+        "suggested_action": "investigate downtime"
       },
       {
         "source": "dati_camera",
         "protocol": "sparql",
         "detail": "verdict=DOWN; items=104; probed=99; reachable=0.0%",
+        "suggested_action": "investigate downtime"
+      },
+      {
+        "source": "dati_senato",
+        "protocol": "sparql",
+        "detail": "verdict=DOWN; items=100; probed=100; reachable=0.0%",
         "suggested_action": "investigate downtime"
       },
       {
@@ -3046,6 +2997,12 @@
         "protocol": "ckan",
         "detail": "verdict=STALE; items=3688",
         "suggested_action": "refresh inventory"
+      },
+      {
+        "source": "opencoesione",
+        "protocol": "html",
+        "detail": "verdict=DOWN; items=402; probed=145; reachable=1.4%; readiness=9.0",
+        "suggested_action": "investigate downtime"
       }
     ],
     "alerts": [
@@ -3054,15 +3011,15 @@
         "protocol": "ckan",
         "signal_type": "missing_data",
         "result": "regressione",
-        "detail": "verdict=STALE; items=39",
-        "suggested_action": "refresh inventory"
+        "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
+        "suggested_action": "verify used items"
       },
       {
         "source": "adm_opendata",
         "protocol": "ckan",
         "signal_type": "inventory change",
         "result": "inventory change",
-        "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.8",
+        "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.9",
         "suggested_action": "review inventory changes"
       },
       {
@@ -3072,6 +3029,22 @@
         "result": "inventory change",
         "detail": "verdict=INVENTORY_CHANGED; items=1141; probed=1086; reachable=0.5%; readiness=9.8",
         "suggested_action": "review inventory changes"
+      },
+      {
+        "source": "aifa",
+        "protocol": "html",
+        "signal_type": "missing_data",
+        "result": "regressione",
+        "detail": "verdict=UNREACHABLE; items=36; probed=28; reachable=3.6%",
+        "suggested_action": "verify used items"
+      },
+      {
+        "source": "anac",
+        "protocol": "ckan",
+        "signal_type": "missing_data",
+        "result": "regressione",
+        "detail": "verdict=DOWN; items=70; probed=48; reachable=97.9%; readiness=8.4",
+        "suggested_action": "investigate downtime"
       },
       {
         "source": "covip",
@@ -3090,11 +3063,19 @@
         "suggested_action": "investigate downtime"
       },
       {
+        "source": "dati_senato",
+        "protocol": "sparql",
+        "signal_type": "missing_data",
+        "result": "regressione",
+        "detail": "verdict=DOWN; items=100; probed=100; reachable=0.0%",
+        "suggested_action": "investigate downtime"
+      },
+      {
         "source": "istat_sdmx",
         "protocol": "sdmx",
         "signal_type": "inventory change",
         "result": "inventory change",
-        "detail": "verdict=INVENTORY_CHANGED; items=5066; probed=3674; reachable=0.0%",
+        "detail": "verdict=INVENTORY_CHANGED; items=5097; probed=3701; reachable=0.0%",
         "suggested_action": "review inventory changes"
       },
       {
@@ -3104,6 +3085,14 @@
         "result": "regressione",
         "detail": "verdict=UNREACHABLE; items=83; probed=83; reachable=0.0%",
         "suggested_action": "verify used items"
+      },
+      {
+        "source": "mef_tesoro",
+        "protocol": "html",
+        "signal_type": "inventory change",
+        "result": "inventory change",
+        "detail": "verdict=INVENTORY_CHANGED; items=78; probed=26; reachable=88.5%; readiness=9.0",
+        "suggested_action": "review inventory changes"
       },
       {
         "source": "mim_opendata",
@@ -3130,6 +3119,14 @@
         "suggested_action": "verify used items"
       },
       {
+        "source": "mur_ustat",
+        "protocol": "ckan",
+        "signal_type": "inventory change",
+        "result": "inventory change",
+        "detail": "verdict=INVENTORY_CHANGED; items=71; probed=17; reachable=100.0%; readiness=9.6",
+        "suggested_action": "review inventory changes"
+      },
+      {
         "source": "openbdap",
         "protocol": "ckan",
         "signal_type": "missing_data",
@@ -3138,12 +3135,20 @@
         "suggested_action": "refresh inventory"
       },
       {
-        "source": "opencoesione",
+        "source": "opencivitas",
         "protocol": "html",
         "signal_type": "inventory change",
         "result": "inventory change",
-        "detail": "verdict=INVENTORY_CHANGED; items=402; probed=145; reachable=1.4%; readiness=9.0",
+        "detail": "verdict=INVENTORY_CHANGED; items=335; probed=85; reachable=70.6%; readiness=10.0",
         "suggested_action": "review inventory changes"
+      },
+      {
+        "source": "opencoesione",
+        "protocol": "html",
+        "signal_type": "missing_data",
+        "result": "regressione",
+        "detail": "verdict=DOWN; items=402; probed=145; reachable=1.4%; readiness=9.0",
+        "suggested_action": "investigate downtime"
       }
     ]
   },
@@ -3341,7 +3346,7 @@
       "repo": "gu-monitor",
       "available": true,
       "source_repo": "dataciviclab/gu-monitor",
-      "updated_at": "2026-12-12",
+      "updated_at": "2026-12-13",
       "datasets": 1,
       "marts": 3,
       "checks": 0,
@@ -3377,7 +3382,7 @@
       "repo": "inpa-reclutamento",
       "available": true,
       "source_repo": "dataciviclab/inpa-reclutamento",
-      "updated_at": "2026-12-12",
+      "updated_at": "2026-12-13",
       "datasets": 4,
       "marts": 12,
       "checks": 0,
