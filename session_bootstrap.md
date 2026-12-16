@@ -1,18 +1,18 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-16T16:46:29.197060
+**Generated**: 2026-12-16T23:48:20.319000
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
 
-Radar: 45 fonti GREEN 38 · RED 3 · Registry: 44 repo · 566 dataset
+Radar: 45 fonti GREEN 38 · RED 3 · Registry: 44 repo · 568 dataset
 
 ## Richiede attenzione
 
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
 - [PR] giustizia-amministrativa#39: chore(post-catalog): aggiorna source catalog (schedule)
-- [PR] gu-monitor#60: chore(post-merge): aggiorna registry (schedule)
+- [PR] legal-graph#116: feat(compose): cutover ai mart consumer dei produttori
 - [PR] open-inps#40: refactor(inps): 3 dataset sul source nativo inps (pilota)
 - [PR] 7 dependabot bump (skipped)
 - [Fonte] aci: missing_data → verify used items
@@ -239,6 +239,71 @@ Radar: 45 fonti GREEN 38 · RED 3 · Registry: 44 repo · 566 dataset
 - [Pipeline] eurostat/eurostat_tran_r_net: warn — clean.validate.primary_key assente: nessun controllo duplicati
 - [Pipeline] eurostat/eurostat_tran_r_vehst: warn — clean.validate.primary_key assente: nessun controllo duplicati
 - [Pipeline] eurostat/eurostat_tran_sf_roadnu: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] inpa-reclutamento/inpa_insight: warn — clean.required_columns o clean.validate.not_null assenti
+- [Pipeline] inpa-reclutamento/inpa_insight: warn — dataset.description assente
+- [Pipeline] inpa-reclutamento/inpa_bandi_closed: warn — notes.md assente
+- [Pipeline] inpa-reclutamento/inpa_bandi_open: warn — notes.md assente
+- [Pipeline] inpa-reclutamento/inpa_comunicazioni: warn — notes.md assente
+- [Pipeline] inpa-reclutamento/inpa_insight: warn — notes.md assente
+- [Pipeline] inpa-reclutamento/inpa_insight: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] open-politica/camera_atti_dibattito: warn — clean.required_columns o clean.validate.not_null assenti
+- [Pipeline] open-politica/camera_firmatari: warn — clean.required_columns o clean.validate.not_null assenti
+- [Pipeline] open-politica/osservatorio_parlamento: warn — clean.required_columns o clean.validate.not_null assenti
+- [Pipeline] open-politica/senato_relatori: warn — clean.required_columns o clean.validate.not_null assenti
+- [Pipeline] open-politica/senato_votazioni_oggetto: warn — clean.required_columns o clean.validate.not_null assenti
+- [Pipeline] open-politica/camera_atti_dibattito: warn — dataset.description assente
+- [Pipeline] open-politica/camera_commissioni: warn — dataset.description assente
+- [Pipeline] open-politica/camera_ddl: warn — dataset.description assente
+- [Pipeline] open-politica/camera_deputati_legislature: warn — dataset.description assente
+- [Pipeline] open-politica/camera_firmatari: warn — dataset.description assente
+- [Pipeline] open-politica/camera_gruppi: warn — dataset.description assente
+- [Pipeline] open-politica/camera_incarichi: warn — dataset.description assente
+- [Pipeline] open-politica/camera_interventi: warn — dataset.description assente
+- [Pipeline] open-politica/camera_iter: warn — dataset.description assente
+- [Pipeline] open-politica/camera_leggi: warn — dataset.description assente
+- [Pipeline] open-politica/camera_relatori: warn — dataset.description assente
+- [Pipeline] open-politica/camera_sindisp: warn — dataset.description assente
+- [Pipeline] open-politica/camera_sindisp_destinatari: warn — dataset.description assente
+- [Pipeline] open-politica/camera_sindisp_firmatari: warn — dataset.description assente
+- [Pipeline] open-politica/camera_votazioni_sparql: warn — dataset.description assente
+- [Pipeline] open-politica/camera_voti: warn — dataset.description assente
+- [Pipeline] open-politica/membri_governo: warn — dataset.description assente
+- [Pipeline] open-politica/osservatorio_parlamento: warn — dataset.description assente
+- [Pipeline] open-politica/ponte_persona: warn — dataset.description assente
+- [Pipeline] open-politica/ponti_parlamento: warn — dataset.description assente
+- [Pipeline] open-politica/senato_anagrafica: warn — dataset.description assente
+- [Pipeline] open-politica/senato_commissioni: warn — dataset.description assente
+- [Pipeline] open-politica/senato_corpus_parlamento: warn — dataset.description assente
+- [Pipeline] open-politica/senato_ddl: warn — dataset.description assente
+- [Pipeline] open-politica/senato_emendamenti_lod: warn — dataset.description assente
+- [Pipeline] open-politica/senato_firmatari: warn — dataset.description assente
+- [Pipeline] open-politica/senato_gruppi: warn — dataset.description assente
+- [Pipeline] open-politica/senato_interventi: warn — dataset.description assente
+- [Pipeline] open-politica/senato_relatori: warn — dataset.description assente
+- [Pipeline] open-politica/senato_sindisp: warn — dataset.description assente
+- [Pipeline] open-politica/senato_votazioni: warn — dataset.description assente
+- [Pipeline] open-politica/senato_votazioni_oggetto: warn — dataset.description assente
+- [Pipeline] open-politica/voti_ddl_dettaglio: warn — dataset.description assente
+- [Pipeline] open-politica/camera_commissioni: warn — mart senza required_columns/primary_key: mart_sintesi
+- [Pipeline] open-politica/camera_ddl: warn — mart senza required_columns/primary_key: mart_stato, mart_firmatari
+- [Pipeline] open-politica/camera_firmatari: warn — mart senza required_columns/primary_key: mart_firmatari_per_deputato
+- [Pipeline] open-politica/camera_leggi: warn — mart senza required_columns/primary_key: mart_normattiva, mart_costituzionali
+- [Pipeline] open-politica/camera_sindisp: warn — mart senza required_columns/primary_key: mart_anni
+- [Pipeline] open-politica/camera_sindisp_destinatari: warn — mart senza required_columns/primary_key: mart_per_ministro
+- [Pipeline] open-politica/camera_sindisp_firmatari: warn — mart senza required_columns/primary_key: mart_per_deputato
+- [Pipeline] open-politica/osservatorio_parlamento: warn — mart senza required_columns/primary_key: mart_kpi
+- [Pipeline] open-politica/ponti_parlamento: warn — mart senza required_columns/primary_key: mart_ponti_sintesi
+- [Pipeline] open-politica/senato_commissioni: warn — mart senza required_columns/primary_key: mart_sintesi
+- [Pipeline] open-politica/senato_corpus_parlamento: warn — mart senza required_columns/primary_key: mart_decreti_peso, mart_intensita_emendativa
+- [Pipeline] open-politica/senato_emendamenti_lod: warn — mart senza required_columns/primary_key: mart_per_atto
+- [Pipeline] open-politica/senato_gruppi: warn — mart senza required_columns/primary_key: mart_gruppi_attuali, mart_carica_gruppo
+- [Pipeline] open-politica/senato_relatori: warn — mart senza required_columns/primary_key: mart_relatori_per_senatore
+- [Pipeline] open-politica/senato_sindisp: warn — notes.md assente
+- [Pipeline] open-politica/camera_deputati_legislature: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] open-politica/membri_governo: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] open-politica/osservatorio_parlamento: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] open-politica/ponti_parlamento: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] open-politica/senato_corpus_parlamento: warn — clean.validate.primary_key assente: nessun controllo duplicati
 
 ## Analisi pubbliche (45)
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-16T16:46:29.197060",
+  "generated_at": "2026-12-16T23:48:20.319000",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -41,7 +41,7 @@
       "url": "https://github.com/dataciviclab/costituzione-italiana",
       "role": "dati",
       "domain": "giustizia",
-      "n_datasets": 9,
+      "n_datasets": 8,
       "n_published": 0,
       "sources": [
         "corte_costituzionale",
@@ -49,7 +49,7 @@
         "normattiva",
         "wikisource"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-16"
     },
     "data-explorer": {
       "description": "Esplora i dati del DataCivicLab \u2014 catalogo pubblico, query e visualizzazioni.",
@@ -271,13 +271,13 @@
       "url": "https://github.com/dataciviclab/italia-corpus",
       "role": "dati",
       "domain": null,
-      "n_datasets": 8,
+      "n_datasets": 10,
       "n_published": 0,
       "sources": [
         "cellar",
         "normattiva"
       ],
-      "updated_at": "2026-12-07"
+      "updated_at": "2026-12-16"
     },
     "italia-dipendenze": {
       "description": "Quanto dipende l'Italia dall'estero per le risorse che tiene in funzione?",
@@ -453,7 +453,7 @@
       "sources": [
         "mur_ustat"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-16"
     },
     "open-noipa": {
       "description": "Personale PA italiana \u2014 dati NoiPA/MEF 2019-2026 (stipendi, contributi, pendolarismo, assenze)",
@@ -485,14 +485,14 @@
       "url": "https://github.com/dataciviclab/open-politica",
       "role": "dati",
       "domain": "politica",
-      "n_datasets": 35,
+      "n_datasets": 36,
       "n_published": 4,
       "sources": [
         "dataciviclab_composite",
         "dati_camera",
         "dati_senato"
       ],
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-16"
     },
     "open-siope": {
       "description": "La spesa pubblica italiana \u2014 comuni, ASL, regioni, universit\u00e0. Dati SIOPE aperti e interrogabili.",
@@ -604,7 +604,7 @@
       "sources": [
         "senato_akn"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-16"
     },
     "sistema-bancario": {
       "description": "I bilanci delle banche europee, interrogabili \u2014 dati EBA, BCE e World Bank in un'unica dashboard.",
@@ -2528,11 +2528,11 @@
         ],
         "category": "normativa",
         "partitions": {
-          "2026": 2765
+          "2026": 2764
         },
-        "clean_rows": 2765,
+        "clean_rows": 2764,
         "last_run": {
-          "at": "2026-12-02T01:53:50.898824+00:00",
+          "at": "2026-12-16T23:02:19.236408+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -2570,7 +2570,7 @@
           },
           {
             "name": "legislatura",
-            "type": "BIGINT",
+            "type": "INTEGER",
             "role": "metric"
           },
           {
@@ -2683,7 +2683,8 @@
         "mart_refs": [
           "iter_costituzionale__mart_ddl_per_stato",
           "iter_costituzionale__mart_funnel_conversione",
-          "iter_costituzionale__mart_revisioni_con_iter"
+          "iter_costituzionale__mart_revisioni_con_iter",
+          "iter_costituzionale__mart_iter_ddl"
         ]
       },
       {
@@ -5249,11 +5250,11 @@
         ],
         "category": "politica",
         "partitions": {
-          "2026": 68876
+          "2026": 68891
         },
-        "clean_rows": 68876,
+        "clean_rows": 68891,
         "last_run": {
-          "at": "2026-12-03T13:07:31.046812+00:00",
+          "at": "2026-12-16T22:57:07.739577+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -5381,12 +5382,24 @@
             "name": "source",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "proponente",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "gu_pubblicazione",
+            "type": "VARCHAR",
+            "role": "dimension"
           }
         ],
         "mart_refs": [
           "atti__mart_atti",
           "atti__mart_dl",
-          "atti__mart_dl_anno"
+          "atti__mart_dl_anno",
+          "atti__mart_fasi_ddl",
+          "atti__mart_leggi_costituzionali"
         ]
       },
       {
@@ -5475,11 +5488,11 @@
         ],
         "category": "politica",
         "partitions": {
-          "2026": 6762
+          "2026": 6763
         },
-        "clean_rows": 6762,
+        "clean_rows": 6763,
         "last_run": {
-          "at": "2026-12-03T13:08:29.215951+00:00",
+          "at": "2026-12-16T22:57:19.066359+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -5692,6 +5705,80 @@
         ]
       },
       {
+        "slug": "relazioni_parlamentari",
+        "url_slug": "relazioni-parlamentari",
+        "name": "Relazioni Parlamentari",
+        "source_id": "dataciviclab_composite",
+        "period": {
+          "start": 1996,
+          "end": 2026
+        },
+        "registry_source": "open-politica",
+        "published": false,
+        "description": "Relazioni parlamentari canoniche per il grafo: firmatario/relatore Camera e Senato, vota Senato; pi\u00f9 i nodi votazione (mart_votazioni_senato). Chiavi gi\u00e0 namespaced (`senatore:*`, `deputato:*`, `senato:*`, `camera:{leg}:{id}`, `votazione:*`) e una riga per terna.\n",
+        "tags": [
+          "politica",
+          "parlamento",
+          "relazioni",
+          "firmatari",
+          "relatori",
+          "voti",
+          "compose"
+        ],
+        "category": "politica",
+        "last_run": {
+          "at": "2026-12-16T22:57:47.377211+00:00",
+          "year": 2026,
+          "status": "SUCCESS"
+        },
+        "columns": [
+          {
+            "name": "relation",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "source_id",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "target_id",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "weight",
+            "type": "INTEGER",
+            "role": "metric"
+          },
+          {
+            "name": "evidence",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "source_year",
+            "type": "INTEGER",
+            "role": "metric"
+          },
+          {
+            "name": "target_year",
+            "type": "INTEGER",
+            "role": "metric"
+          },
+          {
+            "name": "legislatura",
+            "type": "INTEGER",
+            "role": "metric"
+          }
+        ],
+        "mart_refs": [
+          "relazioni_parlamentari__mart_relazioni_parlamentari",
+          "relazioni_parlamentari__mart_votazioni_senato"
+        ]
+      },
+      {
         "slug": "senato_corpus_parlamento",
         "url_slug": "senato-corpus-parlamento",
         "name": "Senato Corpus Parlamento",
@@ -5711,11 +5798,11 @@
         ],
         "category": "politica",
         "partitions": {
-          "2026": 7783
+          "2026": 7797
         },
-        "clean_rows": 7783,
+        "clean_rows": 7797,
         "last_run": {
-          "at": "2026-12-03T13:09:53.681752+00:00",
+          "at": "2026-12-16T22:57:55.062041+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12182,7 +12269,7 @@
         },
         "clean_rows": 157,
         "last_run": {
-          "at": "2026-12-02T01:52:29.180559+00:00",
+          "at": "2026-12-16T23:01:11.263337+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12260,11 +12347,11 @@
         ],
         "category": "giustizia",
         "partitions": {
-          "2026": 884
+          "2026": 930
         },
-        "clean_rows": 884,
+        "clean_rows": 930,
         "last_run": {
-          "at": "2026-12-02T01:52:30.324507+00:00",
+          "at": "2026-12-16T23:01:12.151613+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12361,7 +12448,7 @@
         },
         "clean_rows": 137,
         "last_run": {
-          "at": "2026-12-02T01:52:37.194081+00:00",
+          "at": "2026-12-16T23:01:15.991031+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12442,11 +12529,11 @@
         ],
         "category": "giustizia",
         "partitions": {
-          "2026": 46688
+          "2026": 46728
         },
-        "clean_rows": 46688,
+        "clean_rows": 46728,
         "last_run": {
-          "at": "2026-12-02T01:52:38.780120+00:00",
+          "at": "2026-12-16T23:01:17.483256+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12532,7 +12619,8 @@
           "massime_corte_costituzionale__mart_parametri_per_annuale",
           "massime_corte_costituzionale__mart_esiti_per_giudizio",
           "massime_corte_costituzionale__mart_massime_parametri",
-          "massime_corte_costituzionale__mart_massime_norme"
+          "massime_corte_costituzionale__mart_massime_norme",
+          "massime_corte_costituzionale__mart_massime_preview"
         ]
       },
       {
@@ -12556,11 +12644,11 @@
         ],
         "category": "giustizia",
         "partitions": {
-          "2026": 22443
+          "2026": 22453
         },
-        "clean_rows": 22443,
+        "clean_rows": 22453,
         "last_run": {
-          "at": "2026-12-02T01:52:57.944866+00:00",
+          "at": "2026-12-16T23:01:35.709525+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12638,7 +12726,9 @@
         ],
         "mart_refs": [
           "pronunce_corte_costituzionale__mart_relatore_per_annuale",
-          "pronunce_corte_costituzionale__mart_collegio_composizione"
+          "pronunce_corte_costituzionale__mart_collegio_composizione",
+          "pronunce_corte_costituzionale__mart_pronunce",
+          "pronunce_corte_costituzionale__mart_pronunce_testi"
         ]
       },
       {
@@ -12663,11 +12753,11 @@
         ],
         "category": "giustizia",
         "partitions": {
-          "2026": 46748
+          "2026": 46786
         },
-        "clean_rows": 46748,
+        "clean_rows": 46786,
         "last_run": {
-          "at": "2026-12-02T01:54:13.564227+00:00",
+          "at": "2026-12-16T23:02:33.585686+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12815,11 +12905,11 @@
         ],
         "category": "normativa",
         "partitions": {
-          "2026": 10072
+          "2026": 10076
         },
-        "clean_rows": 10072,
+        "clean_rows": 10076,
         "last_run": {
-          "at": "2026-12-02T01:52:34.791296+00:00",
+          "at": "2026-12-16T23:02:16.463317+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12875,10 +12965,10 @@
         "name": "Revisioni Costituzionali",
         "source_id": "normattiva",
         "period": {
-          "start": 1948,
-          "end": 2023
+          "start": 1947,
+          "end": 2026
         },
-        "registry_source": "costituzione-italiana",
+        "registry_source": "italia-corpus",
         "published": false,
         "description": "Leggi costituzionali dal 1947 (collezione italia-corpus): revisioni, statuti speciali e altre leggi costituzionali, con URN, data, titolo e articoli modificati. Include 3 leggi pre-costituzionali del 1947 che la fonte classifica come leggi costituzionali.\n",
         "tags": [
@@ -12893,7 +12983,7 @@
         },
         "clean_rows": 50,
         "last_run": {
-          "at": "2026-12-02T01:53:39.343115+00:00",
+          "at": "2026-12-16T23:02:14.118335+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12967,7 +13057,7 @@
         },
         "clean_rows": 20816,
         "last_run": {
-          "at": "2026-12-07T14:37:46.024870+00:00",
+          "at": "2026-12-16T22:10:53.688194+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -13087,7 +13177,7 @@
         },
         "clean_rows": 385178,
         "last_run": {
-          "at": "2026-12-07T14:37:46.878020+00:00",
+          "at": "2026-12-16T22:10:54.541745+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -13178,7 +13268,7 @@
         },
         "clean_rows": 171,
         "last_run": {
-          "at": "2026-12-07T14:37:49.365329+00:00",
+          "at": "2026-12-16T22:10:57.077322+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -13300,7 +13390,7 @@
         },
         "clean_rows": 205143,
         "last_run": {
-          "at": "2026-12-07T14:37:50.098448+00:00",
+          "at": "2026-12-16T22:10:57.786230+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -13414,7 +13504,8 @@
           }
         ],
         "mart_refs": [
-          "atti_index__mart_catalogo_copertura"
+          "atti_index__mart_catalogo_copertura",
+          "atti_index__mart_lg_catalogo"
         ]
       },
       {
@@ -13437,11 +13528,11 @@
         ],
         "category": "normativa",
         "partitions": {
-          "2026": 22409
+          "2026": 22408
         },
-        "clean_rows": 22409,
+        "clean_rows": 22408,
         "last_run": {
-          "at": "2026-12-07T14:37:52.716174+00:00",
+          "at": "2026-12-16T22:11:00.942244+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -13666,7 +13757,82 @@
         "mart_refs": [
           "normativa__mart_atti_per_tipo",
           "normativa__mart_materia_stato",
-          "normativa__mart_candidati_sunsetting"
+          "normativa__mart_candidati_sunsetting",
+          "normativa__mart_lg_atti"
+        ]
+      },
+      {
+        "slug": "revisioni_costituzionali",
+        "url_slug": "revisioni-costituzionali",
+        "name": "Revisioni Costituzionali",
+        "source_id": "normattiva",
+        "period": {
+          "start": 1948,
+          "end": 2023
+        },
+        "registry_source": "italia-corpus",
+        "published": false,
+        "description": "Leggi costituzionali dal 1947 (collezione italia-corpus): revisioni, statuti speciali e altre leggi costituzionali, con URN, data, titolo e articoli modificati. Include 3 leggi pre-costituzionali del 1947 che la fonte classifica come leggi costituzionali.\n",
+        "tags": [
+          "normativa",
+          "costituzione",
+          "revisioni",
+          "leggi-costituzionali"
+        ],
+        "category": "normativa",
+        "partitions": {
+          "2026": 50
+        },
+        "clean_rows": 50,
+        "last_run": {
+          "at": "2026-12-16T22:11:02.148014+00:00",
+          "year": 2026,
+          "status": "SUCCESS"
+        },
+        "location": {
+          "type": "gcs",
+          "path": "gs://dataciviclab-clean/italia-corpus/revisioni_costituzionali/2026/revisioni_costituzionali_2026_clean.parquet",
+          "multi_file": false
+        },
+        "columns": [
+          {
+            "name": "urn",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "codice_redazionale",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "data",
+            "type": "DATE",
+            "role": "dimension"
+          },
+          {
+            "name": "titolo",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "articoli_modificati",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "n_articoli",
+            "type": "INTEGER",
+            "role": "metric"
+          },
+          {
+            "name": "tipo",
+            "type": "VARCHAR",
+            "role": "dimension"
+          }
+        ],
+        "mart_refs": [
+          "revisioni_costituzionali__mart_revisioni_costituzionali"
         ]
       },
       {
@@ -13689,11 +13855,11 @@
         ],
         "category": "normativa",
         "partitions": {
-          "2026": 401118
+          "2026": 401132
         },
-        "clean_rows": 401118,
+        "clean_rows": 401132,
         "last_run": {
-          "at": "2026-12-07T14:37:53.749023+00:00",
+          "at": "2026-12-16T22:11:02.886821+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -13846,7 +14012,8 @@
           "riferimenti__mart_top_bersagli",
           "riferimenti__mart_citazioni_costituzionali",
           "riferimenti__mart_frontiera",
-          "riferimenti__mart_frontiera_epoca"
+          "riferimenti__mart_frontiera_epoca",
+          "riferimenti__mart_lg_relazioni"
         ]
       },
       {
@@ -13869,11 +14036,11 @@
         ],
         "category": "normativa",
         "partitions": {
-          "2026": 22409
+          "2026": 22408
         },
-        "clean_rows": 22409,
+        "clean_rows": 22408,
         "last_run": {
-          "at": "2026-12-07T14:37:57.077931+00:00",
+          "at": "2026-12-16T22:13:53.497752+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42056,11 +42223,11 @@
         "partitions": {
           "2024": 38166,
           "2025": 32687,
-          "2026": 29852
+          "2026": 29867
         },
-        "clean_rows": 100705,
+        "clean_rows": 100720,
         "last_run": {
-          "at": "2026-12-16T01:52:53.120928+00:00",
+          "at": "2026-12-16T19:03:08.241063+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -42140,7 +42307,8 @@
         "mart_refs": [
           "gu_atti__mart_atti_per_serie_giorno",
           "gu_atti__mart_atti_per_tipo",
-          "gu_atti__mart_normativi_urn"
+          "gu_atti__mart_normativi_urn",
+          "gu_atti__mart_conversioni_dl"
         ]
       }
     ],
@@ -43972,11 +44140,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 1587
+          "2026": 1621
         },
-        "clean_rows": 1587,
+        "clean_rows": 1621,
         "last_run": {
-          "at": "2026-12-16T02:00:21.012928+00:00",
+          "at": "2026-12-16T16:50:29.217504+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44148,11 +44316,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 7903
+          "2026": 7966
         },
-        "clean_rows": 7903,
+        "clean_rows": 7966,
         "last_run": {
-          "at": "2026-12-16T02:00:37.041569+00:00",
+          "at": "2026-12-16T16:50:43.913415+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44439,7 +44607,7 @@
         },
         "clean_rows": 2672,
         "last_run": {
-          "at": "2026-12-07T14:37:51.919194+00:00",
+          "at": "2026-12-16T22:11:00.126821+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44562,7 +44730,8 @@
           }
         ],
         "mart_refs": [
-          "direttive_ue__mart_direttive_per_anno"
+          "direttive_ue__mart_direttive_per_anno",
+          "direttive_ue__mart_lg_direttive"
         ]
       }
     ],
@@ -57883,6 +58052,7 @@
         },
         "registry_source": "open-mur",
         "published": false,
+        "description": "Diplomati AFAM per istituto, area e corso, tipo di corso e genere (anno solare, 2010-2025).",
         "tags": [
           "istruzione",
           "afam",
@@ -57896,7 +58066,7 @@
         },
         "clean_rows": 65703,
         "last_run": {
-          "at": "2026-12-02T01:14:22.462589+00:00",
+          "at": "2026-12-16T18:06:52.837796+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -58005,6 +58175,7 @@
         },
         "registry_source": "open-mur",
         "published": false,
+        "description": "Iscritti AFAM per istituto, area e corso, tipo di corso e genere (anno accademico di inizio, 2010/11-2025/26).",
         "tags": [
           "istruzione",
           "afam",
@@ -58014,11 +58185,11 @@
         ],
         "category": "istruzione",
         "partitions": {
-          "2025": 122583
+          "2025": 122581
         },
-        "clean_rows": 122583,
+        "clean_rows": 122581,
         "last_run": {
-          "at": "2026-12-02T01:16:21.357275+00:00",
+          "at": "2026-12-16T18:07:02.992251+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -58142,7 +58313,7 @@
         },
         "clean_rows": 204,
         "last_run": {
-          "at": "2026-12-02T01:10:00.244641+00:00",
+          "at": "2026-12-16T18:09:58.372122+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -58275,6 +58446,7 @@
         },
         "registry_source": "open-mur",
         "published": false,
+        "description": "Personale docente e ATA degli istituti AFAM per istituto, qualifica, tipo di contratto e genere (a.a. 2017/18-2025/26).",
         "tags": [
           "istruzione",
           "afam",
@@ -58286,11 +58458,11 @@
         ],
         "category": "istruzione",
         "partitions": {
-          "2025": 18755
+          "2025": 17781
         },
-        "clean_rows": 18755,
+        "clean_rows": 17781,
         "last_run": {
-          "at": "2026-12-02T01:19:30.720633+00:00",
+          "at": "2026-12-16T18:07:29.722197+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -58358,6 +58530,11 @@
             "role": "dimension"
           },
           {
+            "name": "tipologia_personale",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
             "name": "genere",
             "type": "VARCHAR",
             "role": "dimension"
@@ -58398,7 +58575,7 @@
         },
         "clean_rows": 112,
         "last_run": {
-          "at": "2026-12-02T01:11:06.523798+00:00",
+          "at": "2026-12-16T18:10:01.299111+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -58482,11 +58659,12 @@
         "name": "Mur Contribuzione Universitaria",
         "source_id": "mur_ustat",
         "period": {
-          "start": 2017,
-          "end": 2024
+          "start": 2016,
+          "end": 2023
         },
         "registry_source": "open-mur",
         "published": false,
+        "description": "Gettito della contribuzione studentesca per ateneo, tipologia di gettito e anno (partizioni 2017-2024, anni solari 2016-2023).",
         "tags": [
           "istruzione",
           "mur",
@@ -58506,7 +58684,7 @@
         },
         "clean_rows": 8624,
         "last_run": {
-          "at": "2026-12-02T01:25:03.406741+00:00",
+          "at": "2026-12-16T18:07:54.061793+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -58578,7 +58756,7 @@
         },
         "clean_rows": 334,
         "last_run": {
-          "at": "2026-12-02T01:26:08.922110+00:00",
+          "at": "2026-12-16T18:07:57.498466+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -58654,6 +58832,7 @@
         },
         "registry_source": "open-mur",
         "published": false,
+        "description": "Studenti esonerati totali e parziali per ateneo, causa e anno accademico (a.a. 2015/16-2024/25).",
         "tags": [
           "istruzione",
           "mur",
@@ -58677,7 +58856,7 @@
         },
         "clean_rows": 12108,
         "last_run": {
-          "at": "2026-12-02T01:37:15.379027+00:00",
+          "at": "2026-12-16T18:08:46.715026+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -58765,11 +58944,12 @@
         "name": "Mur Formazione Post Laurea",
         "source_id": "mur_ustat",
         "period": {
-          "start": 2001,
+          "start": 2015,
           "end": 2024
         },
         "registry_source": "open-mur",
         "published": false,
+        "description": "Iscritti ai corsi post-laurea (dottorati e master di I livello) per ateneo, livello, tipo di corso e sesso (a.a. 2015/16-2024/25).",
         "tags": [
           "istruzione",
           "mur",
@@ -58785,7 +58965,7 @@
         },
         "clean_rows": 3381,
         "last_run": {
-          "at": "2026-12-02T01:38:54.982983+00:00",
+          "at": "2026-12-16T18:08:53.544481+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -58857,6 +59037,7 @@
         },
         "registry_source": "open-mur",
         "published": false,
+        "description": "Immatricolati per classe di laurea, classe e sesso (1998-2025).",
         "tags": [
           "istruzione",
           "mur",
@@ -58868,7 +59049,7 @@
         },
         "clean_rows": 3233,
         "last_run": {
-          "at": "2026-12-02T01:40:31.906978+00:00",
+          "at": "2026-12-16T18:08:58.422554+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -58920,6 +59101,7 @@
         },
         "registry_source": "open-mur",
         "published": false,
+        "description": "Numero di interventi in favore degli studenti (borse e sostegni) per ateneo e tipo di intervento (a.a. 2015/16-2024/25).",
         "tags": [
           "istruzione",
           "mur",
@@ -58943,7 +59125,7 @@
         },
         "clean_rows": 25672,
         "last_run": {
-          "at": "2026-12-02T01:46:51.719398+00:00",
+          "at": "2026-12-16T18:09:35.266124+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -59036,6 +59218,7 @@
         },
         "registry_source": "open-mur",
         "published": false,
+        "description": "Iscritti per ateneo e sesso (2000-2025; il 2009 e' un gap della fonte MUR).",
         "tags": [
           "istruzione",
           "mur",
@@ -59047,7 +59230,7 @@
         },
         "clean_rows": 4362,
         "last_run": {
-          "at": "2026-12-02T01:47:59.606649+00:00",
+          "at": "2026-12-16T18:09:40.810738+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -59116,6 +59299,7 @@
         },
         "registry_source": "open-mur",
         "published": false,
+        "description": "Laureati per ateneo e sesso (2001-2025).",
         "tags": [
           "istruzione",
           "mur",
@@ -59128,7 +59312,7 @@
         },
         "clean_rows": 4283,
         "last_run": {
-          "at": "2026-12-02T01:50:10.245932+00:00",
+          "at": "2026-12-16T18:09:44.296483+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -59192,11 +59376,12 @@
         "name": "Mur Laureati Voto",
         "source_id": "mur_ustat",
         "period": {
-          "start": 2014,
-          "end": 2024
+          "start": 2023,
+          "end": 2025
         },
         "registry_source": "open-mur",
         "published": false,
+        "description": "Laureati per ateneo, classe di voto e genere (2023-2025).",
         "tags": [
           "istruzione",
           "mur",
@@ -59210,7 +59395,7 @@
         },
         "clean_rows": 2840,
         "last_run": {
-          "at": "2026-12-02T01:49:04.487158+00:00",
+          "at": "2026-12-16T18:09:47.633889+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -59296,11 +59481,11 @@
         ],
         "category": "support",
         "partitions": {
-          "2025": 5228
+          "2025": 5204
         },
-        "clean_rows": 5228,
+        "clean_rows": 5204,
         "last_run": {
-          "at": "2026-12-02T01:12:11.543441+00:00",
+          "at": "2026-12-16T18:10:04.011150+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -59369,10 +59554,11 @@
         "source_id": "mur_ustat",
         "period": {
           "start": 1997,
-          "end": 2024
+          "end": 2025
         },
         "registry_source": "open-mur",
         "published": false,
+        "description": "Personale accademico per qualifica e genere (1997-2025).",
         "tags": [
           "istruzione",
           "mur",
@@ -59387,7 +59573,7 @@
         },
         "clean_rows": 314,
         "last_run": {
-          "at": "2026-12-02T01:52:22.441343+00:00",
+          "at": "2026-12-16T18:09:51.005553+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -59434,11 +59620,12 @@
         "name": "Mur Personale Ateneo",
         "source_id": "mur_ustat",
         "period": {
-          "start": 2012,
-          "end": 2024
+          "start": 2014,
+          "end": 2025
         },
         "registry_source": "open-mur",
         "published": false,
+        "description": "Personale accademico per ateneo, livello di carriera (grade), genere e classe di eta' (2014-2025).",
         "tags": [
           "istruzione",
           "mur",
@@ -59454,7 +59641,7 @@
         },
         "clean_rows": 27030,
         "last_run": {
-          "at": "2026-12-02T01:51:15.916545+00:00",
+          "at": "2026-12-16T18:09:53.766222+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -59529,11 +59716,11 @@
         "source_id": "mur_ustat",
         "period": {
           "start": 2011,
-          "end": 2025
+          "end": 2024
         },
         "registry_source": "open-mur",
         "published": false,
-        "description": "Tasso di abbandono entro il 1\u00b0 anno di universit\u00e0, serie storica 2011-2025.",
+        "description": "Tasso di abbandono entro il 1\u00b0 anno di universit\u00e0, serie storica a.a. 2011/12-2024/25 (anno accademico di inizio 2011-2024).",
         "tags": [
           "istruzione",
           "mur",
@@ -59547,7 +59734,7 @@
         },
         "clean_rows": 14,
         "last_run": {
-          "at": "2026-12-02T01:13:17.545802+00:00",
+          "at": "2026-12-16T18:10:07.554251+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -67378,11 +67565,11 @@
         ],
         "category": "politica",
         "partitions": {
-          "2026": 10060
+          "2026": 10074
         },
-        "clean_rows": 10060,
+        "clean_rows": 10074,
         "last_run": {
-          "at": "2026-12-02T00:55:54.450063+00:00",
+          "at": "2026-12-16T22:40:46.681320+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -67538,7 +67725,8 @@
         "mart_refs": [
           "senato_corpus__mart_per_atto",
           "senato_corpus__mart_per_legislatura",
-          "senato_corpus__mart_famiglie"
+          "senato_corpus__mart_famiglie",
+          "senato_corpus__mart_documenti"
         ]
       },
       {
@@ -67563,11 +67751,11 @@
         ],
         "category": "politica",
         "partitions": {
-          "2026": 376568
+          "2026": 128448
         },
-        "clean_rows": 376568,
+        "clean_rows": 128448,
         "last_run": {
-          "at": "2026-12-02T00:55:57.046419+00:00",
+          "at": "2026-12-16T22:40:49.357005+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -67649,12 +67837,23 @@
             "name": "text_intervento",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "n_copie",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "n_atti_dir",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
           "senato_dibattito__mart_interventi_per_persona",
           "senato_dibattito__mart_dibattito_per_seduta",
-          "senato_dibattito__mart_dib_per_atto"
+          "senato_dibattito__mart_dib_per_atto",
+          "senato_dibattito__mart_interventi"
         ]
       },
       {
@@ -67678,11 +67877,11 @@
         ],
         "category": "politica",
         "partitions": {
-          "2026": 767310
+          "2026": 767586
         },
-        "clean_rows": 767310,
+        "clean_rows": 767586,
         "last_run": {
-          "at": "2026-12-02T00:56:04.391856+00:00",
+          "at": "2026-12-16T22:40:56.112069+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -69915,6 +70114,15 @@
         "multi_file": false
       }
     },
+    "iter_costituzionale__mart_iter_ddl": {
+      "dataset": "iter_costituzionale",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/costituzione-italiana/iter_costituzionale/2026/mart_iter_ddl.parquet",
+        "multi_file": false
+      }
+    },
     "iter_costituzionale__mart_revisioni_con_iter": {
       "dataset": "iter_costituzionale",
       "layout": "year",
@@ -69951,6 +70159,15 @@
         "multi_file": false
       }
     },
+    "massime_corte_costituzionale__mart_massime_preview": {
+      "dataset": "massime_corte_costituzionale",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/costituzione-italiana/massime_corte_costituzionale/2026/mart_massime_preview.parquet",
+        "multi_file": false
+      }
+    },
     "massime_corte_costituzionale__mart_parametri_per_annuale": {
       "dataset": "massime_corte_costituzionale",
       "layout": "year",
@@ -69975,6 +70192,24 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/costituzione-italiana/pronunce_corte_costituzionale/2026/mart_collegio_composizione.parquet",
+        "multi_file": false
+      }
+    },
+    "pronunce_corte_costituzionale__mart_pronunce": {
+      "dataset": "pronunce_corte_costituzionale",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/costituzione-italiana/pronunce_corte_costituzionale/2026/mart_pronunce.parquet",
+        "multi_file": false
+      }
+    },
+    "pronunce_corte_costituzionale__mart_pronunce_testi": {
+      "dataset": "pronunce_corte_costituzionale",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/costituzione-italiana/pronunce_corte_costituzionale/2026/mart_pronunce_testi.parquet",
         "multi_file": false
       }
     },
@@ -74262,6 +74497,15 @@
         "multi_file": true
       }
     },
+    "gu_atti__mart_conversioni_dl": {
+      "dataset": "gu_atti",
+      "layout": "flat",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/gu-monitor/gu_atti/mart_conversioni_dl.parquet",
+        "multi_file": false
+      }
+    },
     "gu_atti__mart_normativi_urn": {
       "dataset": "gu_atti",
       "layout": "glob",
@@ -74784,12 +75028,30 @@
         "multi_file": false
       }
     },
+    "atti_index__mart_lg_catalogo": {
+      "dataset": "atti_index",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/italia-corpus/atti_index/2026/mart_lg_catalogo.parquet",
+        "multi_file": false
+      }
+    },
     "direttive_ue__mart_direttive_per_anno": {
       "dataset": "direttive_ue",
       "layout": "year",
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/italia-corpus/direttive_ue/2026/mart_direttive_per_anno.parquet",
+        "multi_file": false
+      }
+    },
+    "direttive_ue__mart_lg_direttive": {
+      "dataset": "direttive_ue",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/italia-corpus/direttive_ue/2026/mart_lg_direttive.parquet",
         "multi_file": false
       }
     },
@@ -74811,12 +75073,30 @@
         "multi_file": false
       }
     },
+    "normativa__mart_lg_atti": {
+      "dataset": "normativa",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/italia-corpus/normativa/2026/mart_lg_atti.parquet",
+        "multi_file": false
+      }
+    },
     "normativa__mart_materia_stato": {
       "dataset": "normativa",
       "layout": "year",
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/italia-corpus/normativa/2026/mart_materia_stato.parquet",
+        "multi_file": false
+      }
+    },
+    "revisioni_costituzionali__mart_revisioni_costituzionali": {
+      "dataset": "revisioni_costituzionali",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/italia-corpus/revisioni_costituzionali/2026/mart_revisioni_costituzionali.parquet",
         "multi_file": false
       }
     },
@@ -74862,6 +75142,15 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/italia-corpus/riferimenti/2026/mart_frontiera_epoca.parquet",
+        "multi_file": false
+      }
+    },
+    "riferimenti__mart_lg_relazioni": {
+      "dataset": "riferimenti",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/italia-corpus/riferimenti/2026/mart_lg_relazioni.parquet",
         "multi_file": false
       }
     },
@@ -78204,6 +78493,24 @@
         "multi_file": false
       }
     },
+    "atti__mart_fasi_ddl": {
+      "dataset": "atti",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-politica/atti/2026/mart_fasi_ddl.parquet",
+        "multi_file": false
+      }
+    },
+    "atti__mart_leggi_costituzionali": {
+      "dataset": "atti",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-politica/atti/2026/mart_leggi_costituzionali.parquet",
+        "multi_file": false
+      }
+    },
     "camera_atti_dibattito__mart_dibattiti_per_atto": {
       "dataset": "camera_atti_dibattito",
       "layout": "glob",
@@ -78570,6 +78877,24 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-politica/ponti_parlamento/2026/mart_ponti_sintesi.parquet",
+        "multi_file": false
+      }
+    },
+    "relazioni_parlamentari__mart_relazioni_parlamentari": {
+      "dataset": "relazioni_parlamentari",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-politica/relazioni_parlamentari/2026/mart_relazioni_parlamentari.parquet",
+        "multi_file": false
+      }
+    },
+    "relazioni_parlamentari__mart_votazioni_senato": {
+      "dataset": "relazioni_parlamentari",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-politica/relazioni_parlamentari/2026/mart_votazioni_senato.parquet",
         "multi_file": false
       }
     },
@@ -79662,6 +79987,15 @@
         "multi_file": false
       }
     },
+    "senato_corpus__mart_documenti": {
+      "dataset": "senato_corpus",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/senato-akn/senato_corpus/2026/mart_documenti.parquet",
+        "multi_file": false
+      }
+    },
     "senato_corpus__mart_famiglie": {
       "dataset": "senato_corpus",
       "layout": "year",
@@ -79704,6 +80038,15 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/senato-akn/senato_dibattito/2026/mart_dibattito_per_seduta.parquet",
+        "multi_file": false
+      }
+    },
+    "senato_dibattito__mart_interventi": {
+      "dataset": "senato_dibattito",
+      "layout": "year",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/senato-akn/senato_dibattito/2026/mart_interventi.parquet",
         "multi_file": false
       }
     },
@@ -81129,7 +81472,7 @@
       "tracked": false
     },
     "dataciviclab_composite": {
-      "n_datasets": 46,
+      "n_datasets": 47,
       "n_published": 0,
       "tracked": false
     },
@@ -81349,7 +81692,7 @@
       "tracked": true
     },
     "normattiva": {
-      "n_datasets": 9,
+      "n_datasets": 10,
       "n_published": 0,
       "tracked": true
     },
@@ -82016,6 +82359,7 @@
         "persone",
         "ponte_persona",
         "ponti_parlamento",
+        "relazioni_parlamentari",
         "senato_anagrafica",
         "senato_commissioni",
         "senato_corpus",
@@ -82033,7 +82377,7 @@
         "senato_votazioni_oggetto",
         "voti_ddl_dettaglio"
       ],
-      "dataset_count": 46
+      "dataset_count": 47
     }
   ],
   "explorer_themes": [
@@ -82497,6 +82841,7 @@
         "persone",
         "ponte_persona",
         "ponti_parlamento",
+        "relazioni_parlamentari",
         "senato_anagrafica",
         "senato_commissioni",
         "senato_corpus",
@@ -84935,6 +85280,533 @@
       "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
       "rule": "missing_primary_key",
       "repo": "eurostat"
+    },
+    {
+      "id": "inpa_insight",
+      "status": "warn",
+      "detail": "clean.required_columns o clean.validate.not_null assenti",
+      "action": "dichiarare le colonne attese e i vincoli not_null",
+      "rule": "missing_clean_validation",
+      "repo": "inpa-reclutamento"
+    },
+    {
+      "id": "inpa_insight",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "inpa-reclutamento"
+    },
+    {
+      "id": "inpa_bandi_closed",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
+      "rule": "missing_notes",
+      "repo": "inpa-reclutamento"
+    },
+    {
+      "id": "inpa_bandi_open",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
+      "rule": "missing_notes",
+      "repo": "inpa-reclutamento"
+    },
+    {
+      "id": "inpa_comunicazioni",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
+      "rule": "missing_notes",
+      "repo": "inpa-reclutamento"
+    },
+    {
+      "id": "inpa_insight",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
+      "rule": "missing_notes",
+      "repo": "inpa-reclutamento"
+    },
+    {
+      "id": "inpa_insight",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key",
+      "repo": "inpa-reclutamento"
+    },
+    {
+      "id": "camera_atti_dibattito",
+      "status": "warn",
+      "detail": "clean.required_columns o clean.validate.not_null assenti",
+      "action": "dichiarare le colonne attese e i vincoli not_null",
+      "rule": "missing_clean_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_firmatari",
+      "status": "warn",
+      "detail": "clean.required_columns o clean.validate.not_null assenti",
+      "action": "dichiarare le colonne attese e i vincoli not_null",
+      "rule": "missing_clean_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "osservatorio_parlamento",
+      "status": "warn",
+      "detail": "clean.required_columns o clean.validate.not_null assenti",
+      "action": "dichiarare le colonne attese e i vincoli not_null",
+      "rule": "missing_clean_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_relatori",
+      "status": "warn",
+      "detail": "clean.required_columns o clean.validate.not_null assenti",
+      "action": "dichiarare le colonne attese e i vincoli not_null",
+      "rule": "missing_clean_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_votazioni_oggetto",
+      "status": "warn",
+      "detail": "clean.required_columns o clean.validate.not_null assenti",
+      "action": "dichiarare le colonne attese e i vincoli not_null",
+      "rule": "missing_clean_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_atti_dibattito",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_commissioni",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_ddl",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_deputati_legislature",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_firmatari",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_gruppi",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_incarichi",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_interventi",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_iter",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_leggi",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_relatori",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_sindisp",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_sindisp_destinatari",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_sindisp_firmatari",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_votazioni_sparql",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_voti",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "membri_governo",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "osservatorio_parlamento",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "ponte_persona",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "ponti_parlamento",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_anagrafica",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_commissioni",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_corpus_parlamento",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_ddl",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_emendamenti_lod",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_firmatari",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_gruppi",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_interventi",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_relatori",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_sindisp",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_votazioni",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_votazioni_oggetto",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "voti_ddl_dettaglio",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_commissioni",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_sintesi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_ddl",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_stato, mart_firmatari",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_firmatari",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_firmatari_per_deputato",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_leggi",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_normattiva, mart_costituzionali",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_sindisp",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_anni",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_sindisp_destinatari",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_per_ministro",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_sindisp_firmatari",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_per_deputato",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "osservatorio_parlamento",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_kpi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "ponti_parlamento",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_ponti_sintesi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_commissioni",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_sintesi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_corpus_parlamento",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_decreti_peso, mart_intensita_emendativa",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_emendamenti_lod",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_per_atto",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_gruppi",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_gruppi_attuali, mart_carica_gruppo",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_relatori",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_relatori_per_senatore",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_sindisp",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
+      "rule": "missing_notes",
+      "repo": "open-politica"
+    },
+    {
+      "id": "camera_deputati_legislature",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key",
+      "repo": "open-politica"
+    },
+    {
+      "id": "membri_governo",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key",
+      "repo": "open-politica"
+    },
+    {
+      "id": "osservatorio_parlamento",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key",
+      "repo": "open-politica"
+    },
+    {
+      "id": "ponti_parlamento",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key",
+      "repo": "open-politica"
+    },
+    {
+      "id": "senato_corpus_parlamento",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key",
+      "repo": "open-politica"
+    },
+    {
+      "id": "duplicate_slug",
+      "status": "warn",
+      "detail": "\u00abrevisioni_costituzionali\u00bb \u00e8 definito in pi\u00f9 repo (costituzione-italiana, italia-corpus); by_slug tiene la voce di italia-corpus, le altre non sono raggiungibili per slug.",
+      "action": "consolida lo slug in un repo o rinominalo nell'altro",
+      "repo": "italia-corpus"
     }
   ],
   "by_repo": {
@@ -84984,7 +85856,6 @@
       "iter_costituzionale",
       "massime_corte_costituzionale",
       "pronunce_corte_costituzionale",
-      "revisioni_costituzionali",
       "sentenze_complete"
     ],
     "dataset-incubator": [
@@ -85263,6 +86134,7 @@
       "atti_index",
       "direttive_ue",
       "normativa",
+      "revisioni_costituzionali",
       "riferimenti",
       "testi"
     ],
@@ -85482,6 +86354,7 @@
       "persone",
       "ponte_persona",
       "ponti_parlamento",
+      "relazioni_parlamentari",
       "senato_anagrafica",
       "senato_commissioni",
       "senato_corpus_parlamento",
@@ -85840,6 +86713,7 @@
       "persone",
       "ponte_persona",
       "ponti_parlamento",
+      "relazioni_parlamentari",
       "senato_anagrafica",
       "senato_commissioni",
       "senato_corpus",
@@ -86701,7 +87575,7 @@
       "name": "Revisioni Costituzionali",
       "published": false,
       "source_id": "normattiva",
-      "registry_source": "costituzione-italiana",
+      "registry_source": "italia-corpus",
       "domain": null,
       "category": "normativa",
       "tags": [
@@ -92851,7 +93725,7 @@
         "accademie",
         "conservatori"
       ],
-      "description": null
+      "description": "Diplomati AFAM per istituto, area e corso, tipo di corso e genere (anno solare, 2010-2025)."
     },
     "mur_afam_iscritti": {
       "name": "Mur Afam Iscritti",
@@ -92867,7 +93741,7 @@
         "accademie",
         "conservatori"
       ],
-      "description": null
+      "description": "Iscritti AFAM per istituto, area e corso, tipo di corso e genere (anno accademico di inizio, 2010/11-2025/26)."
     },
     "mur_afam_istituti": {
       "name": "Mur Afam Istituti",
@@ -92903,7 +93777,7 @@
         "accademie",
         "conservatori"
       ],
-      "description": null
+      "description": "Personale docente e ATA degli istituti AFAM per istituto, qualifica, tipo di contratto e genere (a.a. 2017/18-2025/26)."
     },
     "mur_anagrafica_atenei": {
       "name": "Mur Anagrafica Atenei",
@@ -92935,7 +93809,7 @@
         "contribuzione",
         "universitaria"
       ],
-      "description": null
+      "description": "Gettito della contribuzione studentesca per ateneo, tipologia di gettito e anno (partizioni 2017-2024, anni solari 2016-2023)."
     },
     "mur_crosswalk_stem": {
       "name": "Mur Crosswalk Stem",
@@ -92969,7 +93843,7 @@
         "contribuzione",
         "universita"
       ],
-      "description": null
+      "description": "Studenti esonerati totali e parziali per ateneo, causa e anno accademico (a.a. 2015/16-2024/25)."
     },
     "mur_formazione_post_laurea": {
       "name": "Mur Formazione Post Laurea",
@@ -92987,7 +93861,7 @@
         "post-laurea",
         "universita"
       ],
-      "description": null
+      "description": "Iscritti ai corsi post-laurea (dottorati e master di I livello) per ateneo, livello, tipo di corso e sesso (a.a. 2015/16-2024/25)."
     },
     "mur_immatricolati": {
       "name": "Mur Immatricolati",
@@ -93001,7 +93875,7 @@
         "mur",
         "immatricolati"
       ],
-      "description": null
+      "description": "Immatricolati per classe di laurea, classe e sesso (1998-2025)."
     },
     "mur_interventi": {
       "name": "Mur Interventi",
@@ -93018,7 +93892,7 @@
         "diritto-allo-studio",
         "universita"
       ],
-      "description": null
+      "description": "Numero di interventi in favore degli studenti (borse e sostegni) per ateneo e tipo di intervento (a.a. 2015/16-2024/25)."
     },
     "mur_iscritti": {
       "name": "Mur Iscritti",
@@ -93032,7 +93906,7 @@
         "mur",
         "iscritti"
       ],
-      "description": null
+      "description": "Iscritti per ateneo e sesso (2000-2025; il 2009 e' un gap della fonte MUR)."
     },
     "mur_laureati": {
       "name": "Mur Laureati",
@@ -93047,7 +93921,7 @@
         "laureati",
         "universita"
       ],
-      "description": null
+      "description": "Laureati per ateneo e sesso (2001-2025)."
     },
     "mur_laureati_voto": {
       "name": "Mur Laureati Voto",
@@ -93063,7 +93937,7 @@
         "voto",
         "qualita"
       ],
-      "description": null
+      "description": "Laureati per ateneo, classe di voto e genere (2023-2025)."
     },
     "mur_offerta_formativa": {
       "name": "Mur Offerta Formativa",
@@ -93098,7 +93972,7 @@
         "ricercatori",
         "universita"
       ],
-      "description": null
+      "description": "Personale accademico per qualifica e genere (1997-2025)."
     },
     "mur_personale_ateneo": {
       "name": "Mur Personale Ateneo",
@@ -93116,7 +93990,7 @@
         "ateneo",
         "bilancio-genere"
       ],
-      "description": null
+      "description": "Personale accademico per ateneo, livello di carriera (grade), genere e classe di eta' (2014-2025)."
     },
     "mur_tasso_abbandono": {
       "name": "Mur Tasso Abbandono",
@@ -93132,7 +94006,7 @@
         "efficienza",
         "support"
       ],
-      "description": "Tasso di abbandono entro il 1\u00b0 anno di universit\u00e0, serie storica 2011-2025."
+      "description": "Tasso di abbandono entro il 1\u00b0 anno di universit\u00e0, serie storica a.a. 2011/12-2024/25 (anno accademico di inizio 2011-2024)."
     },
     "noipa_amministrati": {
       "name": "Noipa Amministrati",
@@ -93711,6 +94585,24 @@
         "catena-legislativa"
       ],
       "description": null
+    },
+    "relazioni_parlamentari": {
+      "name": "Relazioni Parlamentari",
+      "published": false,
+      "source_id": "dataciviclab_composite",
+      "registry_source": "open-politica",
+      "domain": "politica",
+      "category": "politica",
+      "tags": [
+        "politica",
+        "parlamento",
+        "relazioni",
+        "firmatari",
+        "relatori",
+        "voti",
+        "compose"
+      ],
+      "description": "Relazioni parlamentari canoniche per il grafo: firmatario/relatore Camera e Senato, vota Senato; pi\u00f9 i nodi votazione (mart_votazioni_senato). Chiavi gi\u00e0 namespaced (`senatore:*`, `deputato:*`, `senato:*`, `camera:{leg}:{id}`, `votazione:*`) e una riga per terna.\n"
     },
     "senato_anagrafica": {
       "name": "Senato Anagrafica",
