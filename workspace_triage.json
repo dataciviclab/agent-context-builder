@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-15T00:45:01.518378",
+  "generated_at": "2026-12-16T01:58:14.123847",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -54,7 +54,7 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 10,
+  "open_prs": 13,
   "prs": [
     {
       "number": 20,
@@ -82,6 +82,20 @@
       "title": "chore(post-merge): aggiorna registry (schedule)",
       "repo": "gu-monitor",
       "url": "https://github.com/dataciviclab/gu-monitor/pull/59",
+      "category": "other"
+    },
+    {
+      "number": 22,
+      "title": "feat(model): bring camcom datasets to the model standard",
+      "repo": "imprese-italia",
+      "url": "https://github.com/dataciviclab/imprese-italia/pull/22",
+      "category": "other"
+    },
+    {
+      "number": 75,
+      "title": "chore(post-merge): aggiorna registry (schedule)",
+      "repo": "inpa-reclutamento",
+      "url": "https://github.com/dataciviclab/inpa-reclutamento/pull/75",
       "category": "other"
     },
     {
@@ -113,6 +127,13 @@
       "category": "other"
     },
     {
+      "number": 601,
+      "title": "feat(model): registry checks, readiness compose e freshness codelist",
+      "repo": "toolkit",
+      "url": "https://github.com/dataciviclab/toolkit/pull/601",
+      "category": "other"
+    },
+    {
       "number": 599,
       "title": "feat(source): plugin inps per gli Osservatori Statistici",
       "repo": "toolkit",
@@ -127,13 +148,13 @@
       "category": "other"
     }
   ],
-  "open_issues": 67,
+  "open_issues": 71,
   "issues": [
     {
-      "number": 113,
-      "title": "[ACB\u2192DE] Proposta: marts, source_name e provenienza editoriale nel topic_index",
+      "number": 117,
+      "title": "[ACB] Fase 3: rimuovere il fallback legacy del manifest editoriale",
       "repo": "agent-context-builder",
-      "url": "https://github.com/dataciviclab/agent-context-builder/issues/113",
+      "url": "https://github.com/dataciviclab/agent-context-builder/issues/117",
       "category": "other"
     },
     {
@@ -176,6 +197,27 @@
       "title": "[data] Mart massime: date tipizzate (norma_data/parametro_data)",
       "repo": "costituzione-italiana",
       "url": "https://github.com/dataciviclab/costituzione-italiana/issues/44",
+      "category": "other"
+    },
+    {
+      "number": 372,
+      "title": "feat(editorial): richieste di copertura editoriale automatiche da catalog.json (v1 solo dry-run)",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/issues/372",
+      "category": "other"
+    },
+    {
+      "number": 368,
+      "title": "Catalog State Persistence: stato del catalogo dopo la navigazione",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/issues/368",
+      "category": "other"
+    },
+    {
+      "number": 367,
+      "title": "a11y: follow-up post U-03",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/issues/367",
       "category": "other"
     },
     {
@@ -571,6 +613,13 @@
       "category": "other"
     },
     {
+      "number": 600,
+      "title": "[Task] Registry: le entry non pi\u00f9 derivate restano per sempre (serve un segnale di prune)",
+      "repo": "toolkit",
+      "url": "https://github.com/dataciviclab/toolkit/issues/600",
+      "category": "other"
+    },
+    {
       "number": 584,
       "title": "[Task] Fase 2 \u2014 rimuovere il server MCP toolkit (dopo 2026-12-19)",
       "repo": "toolkit",
@@ -679,6 +728,13 @@
       "category": "Domande"
     },
     {
+      "number": 457,
+      "title": "[Dataset] ANAC Piattaforma Pubblicit\u00e0 Legale (PVL): avvisi e bandi del giorno, con CIG",
+      "repo": "dataciviclab",
+      "url": "https://github.com/orgs/dataciviclab/discussions/457",
+      "category": "Datasets"
+    },
+    {
       "number": 465,
       "title": "Partecipate: \u20ac6,04 miliardi di servizi dichiarati con il campo oneri vuoto - MEF 2023",
       "repo": "dataciviclab",
@@ -712,13 +768,6 @@
       "repo": "dataciviclab",
       "url": "https://github.com/orgs/dataciviclab/discussions/461",
       "category": "Metodo"
-    },
-    {
-      "number": 457,
-      "title": "[Dataset] ANAC Piattaforma Pubblicit\u00e0 Legale (PVL): avvisi e bandi del giorno, con CIG",
-      "repo": "dataciviclab",
-      "url": "https://github.com/orgs/dataciviclab/discussions/457",
-      "category": "Datasets"
     },
     {
       "number": 442,
@@ -2504,33 +2553,33 @@
     }
   },
   "warnings": [
-    "Many open PRs: 18"
+    "Many open PRs: 20"
   ],
   "radar": {
     "available": true,
-    "generated_at": "2026-12-14T19:01:36.678799+00:00",
-    "probe_date": "2026-12-14",
+    "generated_at": "2026-12-15T23:05:14.205858+00:00",
+    "probe_date": "2026-12-15",
     "sources_total": 45,
-    "green": 37,
+    "green": 40,
     "yellow": 4,
-    "red": 4,
-    "persistent_red": 4,
+    "red": 1,
+    "persistent_red": 1,
     "sources": [
       {
         "id": "istat_sdmx",
-        "status": "GREEN",
+        "status": "YELLOW",
         "protocol": "sdmx",
-        "http_code": "200",
-        "note": null,
+        "http_code": "-",
+        "note": "Timeout (ReadTimeout)",
         "red_streak": 0
       },
       {
         "id": "anac",
-        "status": "RED",
+        "status": "GREEN",
         "protocol": "ckan",
-        "http_code": "-",
-        "note": "Connection error (ProxyError)",
-        "red_streak": 2
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
       },
       {
         "id": "inps",
@@ -2570,15 +2619,15 @@
         "protocol": "sparql",
         "http_code": "503",
         "note": null,
-        "red_streak": 8
+        "red_streak": 9
       },
       {
         "id": "dati_senato",
-        "status": "RED",
+        "status": "YELLOW",
         "protocol": "sparql",
-        "http_code": "-",
-        "note": "Connection error (ProxyError)",
-        "red_streak": 2
+        "http_code": "403",
+        "note": null,
+        "red_streak": 0
       },
       {
         "id": "ispra_linked_data",
@@ -2606,19 +2655,19 @@
       },
       {
         "id": "mur_ustat",
-        "status": "YELLOW",
+        "status": "GREEN",
         "protocol": "ckan",
-        "http_code": "-",
-        "note": "Retry timeout/connection: Timeout (ConnectTimeout)",
+        "http_code": "200",
+        "note": null,
         "red_streak": 0
       },
       {
         "id": "opencoesione",
-        "status": "RED",
+        "status": "GREEN",
         "protocol": "html",
-        "http_code": "-",
-        "note": "Connection error (ProxyError)",
-        "red_streak": 2
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
       },
       {
         "id": "mef_dag",
@@ -2654,10 +2703,10 @@
       },
       {
         "id": "aifa",
-        "status": "YELLOW",
+        "status": "GREEN",
         "protocol": "html",
-        "http_code": "-",
-        "note": "Retry timeout/connection: Timeout (ReadTimeout)",
+        "http_code": "200",
+        "note": null,
         "red_streak": 0
       },
       {
@@ -2879,12 +2928,12 @@
     ],
     "unhealthy": [
       {
-        "id": "anac",
-        "status": "RED",
-        "protocol": "ckan",
+        "id": "istat_sdmx",
+        "status": "YELLOW",
+        "protocol": "sdmx",
         "http_code": "-",
-        "note": "Connection error (ProxyError)",
-        "red_streak": 2
+        "note": "Timeout (ReadTimeout)",
+        "red_streak": 0
       },
       {
         "id": "openbdap",
@@ -2900,38 +2949,14 @@
         "protocol": "sparql",
         "http_code": "503",
         "note": null,
-        "red_streak": 8
+        "red_streak": 9
       },
       {
         "id": "dati_senato",
-        "status": "RED",
+        "status": "YELLOW",
         "protocol": "sparql",
-        "http_code": "-",
-        "note": "Connection error (ProxyError)",
-        "red_streak": 2
-      },
-      {
-        "id": "mur_ustat",
-        "status": "YELLOW",
-        "protocol": "ckan",
-        "http_code": "-",
-        "note": "Retry timeout/connection: Timeout (ConnectTimeout)",
-        "red_streak": 0
-      },
-      {
-        "id": "opencoesione",
-        "status": "RED",
-        "protocol": "html",
-        "http_code": "-",
-        "note": "Connection error (ProxyError)",
-        "red_streak": 2
-      },
-      {
-        "id": "aifa",
-        "status": "YELLOW",
-        "protocol": "html",
-        "http_code": "-",
-        "note": "Retry timeout/connection: Timeout (ReadTimeout)",
+        "http_code": "403",
+        "note": null,
         "red_streak": 0
       },
       {
@@ -3430,7 +3455,7 @@
       "repo": "legal-graph",
       "available": true,
       "source_repo": "dataciviclab/legal-graph",
-      "updated_at": "2026-12-07",
+      "updated_at": "2026-12-15",
       "datasets": 3,
       "marts": 13,
       "checks": 0,
@@ -3599,11 +3624,11 @@
       "available": true,
       "source_repo": "dataciviclab/open-politica",
       "updated_at": "2026-12-06",
-      "datasets": 36,
+      "datasets": 35,
       "marts": 71,
       "checks": 0,
       "codelists": 0,
-      "gcs": 36,
+      "gcs": 35,
       "reason": ""
     },
     {

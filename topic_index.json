@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-15T00:45:01.518378",
+  "generated_at": "2026-12-16T01:58:14.123847",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -313,7 +313,7 @@
       "sources": [
         "dataciviclab_composite"
       ],
-      "updated_at": "2026-12-07"
+      "updated_at": "2026-12-15"
     },
     "oecd-benchmark": {
       "description": "Dataset OECD per benchmark internazionale: emissioni, PIL, salute, istruzione, lavoro, fisco",
@@ -485,7 +485,7 @@
       "url": "https://github.com/dataciviclab/open-politica",
       "role": "dati",
       "domain": "politica",
-      "n_datasets": 36,
+      "n_datasets": 35,
       "n_published": 4,
       "sources": [
         "dataciviclab_composite",
@@ -4301,7 +4301,7 @@
         ],
         "category": "normativa",
         "last_run": {
-          "at": "2026-12-07T18:56:10.725066+00:00",
+          "at": "2026-12-15T01:11:10.212203+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -4489,7 +4489,7 @@
         ],
         "category": "normativa",
         "last_run": {
-          "at": "2026-12-07T18:57:11.732029+00:00",
+          "at": "2026-12-15T01:11:57.605301+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -4536,7 +4536,7 @@
         ],
         "category": "normativa",
         "last_run": {
-          "at": "2026-12-07T18:56:57.869948+00:00",
+          "at": "2026-12-15T01:11:47.579134+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -5689,132 +5689,6 @@
         ],
         "mart_refs": [
           "ponti_parlamento__mart_ponti_sintesi"
-        ]
-      },
-      {
-        "slug": "profilo_politico",
-        "url_slug": "profilo-politico",
-        "name": "Profilo Politico",
-        "source_id": "dataciviclab_composite",
-        "period": {
-          "start": 2022,
-          "end": 2026
-        },
-        "registry_source": "open-politica",
-        "published": false,
-        "tags": [
-          "politica",
-          "profilo",
-          "senato",
-          "voti",
-          "accountability"
-        ],
-        "category": "politica",
-        "location": {
-          "type": "gcs",
-          "path": "gs://dataciviclab-clean/open-politica/profilo_politico/2026/profilo_politico_2026_clean.parquet",
-          "multi_file": true
-        },
-        "columns": [
-          {
-            "name": "ramo",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "id_parlamentare",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "persona_id",
-            "type": "BIGINT",
-            "role": "dimension",
-            "semantic_type": "person_id"
-          },
-          {
-            "name": "nome",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "cognome",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "n_voti",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "n_favorevoli",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "n_contrari",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "n_astenuti",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "pct_coerente",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "pct_col_gruppo",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "n_cariche_governo",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "in_governo",
-            "type": "BOOLEAN",
-            "role": "dimension"
-          },
-          {
-            "name": "n_commissioni_attuali",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "presidente_commissione",
-            "type": "BOOLEAN",
-            "role": "dimension"
-          },
-          {
-            "name": "commissioni_attuali",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "n_relatori",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "anni_relatore",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "n_interventi",
-            "type": "BIGINT",
-            "role": "metric"
-          }
-        ],
-        "mart_refs": [
-          "profilo_politico__mart_profilo"
         ]
       },
       {
@@ -81221,7 +81095,7 @@
       "tracked": false
     },
     "dataciviclab_composite": {
-      "n_datasets": 47,
+      "n_datasets": 46,
       "n_published": 0,
       "tracked": false
     },
@@ -82108,7 +81982,6 @@
         "persone",
         "ponte_persona",
         "ponti_parlamento",
-        "profilo_politico",
         "senato_anagrafica",
         "senato_commissioni",
         "senato_corpus",
@@ -82126,7 +81999,7 @@
         "senato_votazioni_oggetto",
         "voti_ddl_dettaglio"
       ],
-      "dataset_count": 47
+      "dataset_count": 46
     }
   ],
   "explorer_themes": [
@@ -82590,7 +82463,6 @@
         "persone",
         "ponte_persona",
         "ponti_parlamento",
-        "profilo_politico",
         "senato_anagrafica",
         "senato_commissioni",
         "senato_corpus",
@@ -83261,15 +83133,7 @@
       "voti-deputati"
     ]
   },
-  "checks": [
-    {
-      "id": "mart_ref_orphan",
-      "status": "warn",
-      "detail": "\u00abprofilo_politico\u00bb dichiara il mart \u00abprofilo_politico__mart_profilo\u00bb, assente dal registry",
-      "action": "allinea mart_refs al registry o pubblica il mart",
-      "repo": "open-politica"
-    }
-  ],
+  "checks": [],
   "by_repo": {
     "appalti-pubblici": [
       "anac_aggiudicatari",
@@ -83815,7 +83679,6 @@
       "persone",
       "ponte_persona",
       "ponti_parlamento",
-      "profilo_politico",
       "senato_anagrafica",
       "senato_commissioni",
       "senato_corpus_parlamento",
@@ -84174,7 +84037,6 @@
       "persone",
       "ponte_persona",
       "ponti_parlamento",
-      "profilo_politico",
       "senato_anagrafica",
       "senato_commissioni",
       "senato_corpus",
@@ -92044,22 +91906,6 @@
         "accountability",
         "iter",
         "catena-legislativa"
-      ],
-      "description": null
-    },
-    "profilo_politico": {
-      "name": "Profilo Politico",
-      "published": false,
-      "source_id": "dataciviclab_composite",
-      "registry_source": "open-politica",
-      "domain": "politica",
-      "category": "politica",
-      "tags": [
-        "politica",
-        "profilo",
-        "senato",
-        "voti",
-        "accountability"
       ],
       "description": null
     },
