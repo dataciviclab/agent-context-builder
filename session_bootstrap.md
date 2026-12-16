@@ -1,23 +1,244 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-16T01:58:14.123847
+**Generated**: 2026-12-16T16:46:29.197060
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
 
-Radar: 45 fonti GREEN 40 · RED 1 · Registry: 44 repo · 566 dataset
+Radar: 45 fonti GREEN 38 · RED 3 · Registry: 44 repo · 566 dataset
 
 ## Richiede attenzione
 
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
 - [PR] giustizia-amministrativa#39: chore(post-catalog): aggiorna source catalog (schedule)
-- [PR] gu-monitor#59: chore(post-merge): aggiorna registry (schedule)
-- [PR] imprese-italia#22: feat(model): bring camcom datasets to the model standard
+- [PR] gu-monitor#60: chore(post-merge): aggiorna registry (schedule)
+- [PR] open-inps#40: refactor(inps): 3 dataset sul source nativo inps (pilota)
 - [PR] 7 dependabot bump (skipped)
 - [Fonte] aci: missing_data → verify used items
 - [Fonte] adm_opendata: inventory change → review inventory changes
 - [Fonte] agcm: inventory change → review inventory changes
+- [Pipeline] dataset-incubator/bdap_anagrafe_enti: warn — clean.required_columns o clean.validate.not_null assenti
+- [Pipeline] dataset-incubator/istat_elenco_comuni: warn — clean.required_columns o clean.validate.not_null assenti
+- [Pipeline] dataset-incubator/istat_pil_territoriale: warn — clean.required_columns o clean.validate.not_null assenti
+- [Pipeline] dataset-incubator/adm_accertato_accise: warn — dataset.description assente
+- [Pipeline] dataset-incubator/aifa_spesa_consumo: warn — dataset.description assente
+- [Pipeline] dataset-incubator/ameco: warn — dataset.description assente
+- [Pipeline] dataset-incubator/anpr_mobilita_residenziale: warn — dataset.description assente
+- [Pipeline] dataset-incubator/art_taxi_ncc: warn — dataset.description assente
+- [Pipeline] dataset-incubator/bdap_anagrafe_enti: warn — dataset.description assente
+- [Pipeline] dataset-incubator/bdap_ssn_conto_economico: warn — dataset.description assente
+- [Pipeline] dataset-incubator/centri_accoglienza_italia: warn — dataset.description assente
+- [Pipeline] dataset-incubator/comuni_master: warn — dataset.description assente
+- [Pipeline] dataset-incubator/dipendenti_pubblici: warn — dataset.description assente
+- [Pipeline] dataset-incubator/farmacie: warn — dataset.description assente
+- [Pipeline] dataset-incubator/fts_eu_grants: warn — dataset.description assente
+- [Pipeline] dataset-incubator/gse_cer_elenco: warn — dataset.description assente
+- [Pipeline] dataset-incubator/inps_pensioni_trimestrale: warn — dataset.description assente
+- [Pipeline] dataset-incubator/istat_abitazioni_censimento: warn — dataset.description assente
+- [Pipeline] dataset-incubator/istat_asia_imprese_addetti: warn — dataset.description assente
+- [Pipeline] dataset-incubator/istat_elenco_comuni: warn — dataset.description assente
+- [Pipeline] dataset-incubator/istat_gini_regionale: warn — dataset.description assente
+- [Pipeline] dataset-incubator/istat_housing_crowding: warn — dataset.description assente
+- [Pipeline] dataset-incubator/istat_ipab_aree: warn — dataset.description assente
+- [Pipeline] dataset-incubator/istat_migrazioni: warn — dataset.description assente
+- [Pipeline] dataset-incubator/istat_occupazione_provinciale: warn — dataset.description assente
+- [Pipeline] dataset-incubator/istat_ospiti_presidi: warn — dataset.description assente
+- [Pipeline] dataset-incubator/istat_permessi: warn — dataset.description assente
+- [Pipeline] dataset-incubator/istat_pil_territoriale: warn — dataset.description assente
+- [Pipeline] dataset-incubator/istat_presidi_residenziali: warn — dataset.description assente
+- [Pipeline] dataset-incubator/istat_proiezioni_demografiche: warn — dataset.description assente
+- [Pipeline] dataset-incubator/istat_sbs_imprese: warn — dataset.description assente
+- [Pipeline] dataset-incubator/istat_stranieri_residenti: warn — dataset.description assente
+- [Pipeline] dataset-incubator/istat_va_branca: warn — dataset.description assente
+- [Pipeline] dataset-incubator/malasanita_compose: warn — dataset.description assente
+- [Pipeline] dataset-incubator/mase_consumi_petroliferi: warn — dataset.description assente
+- [Pipeline] dataset-incubator/mase_gas_consumi: warn — dataset.description assente
+- [Pipeline] dataset-incubator/mase_gas_import: warn — dataset.description assente
+- [Pipeline] dataset-incubator/mase_prezzi_carburanti_mensili: warn — dataset.description assente
+- [Pipeline] dataset-incubator/mase_prezzi_carburanti_settimanali: warn — dataset.description assente
+- [Pipeline] dataset-incubator/mit_incidentalita_mensile: warn — dataset.description assente
+- [Pipeline] dataset-incubator/mit_opere_incompiute_2020: warn — dataset.description assente
+- [Pipeline] dataset-incubator/mortalita_istat_evitabile: warn — dataset.description assente
+- [Pipeline] dataset-incubator/pensioni_pa_dag: warn — dataset.description assente
+- [Pipeline] dataset-incubator/personale_ssn: warn — dataset.description assente
+- [Pipeline] dataset-incubator/popolazione_istat_comunale_2019_2025: warn — dataset.description assente
+- [Pipeline] dataset-incubator/posti_letto_stabilimento: warn — dataset.description assente
+- [Pipeline] dataset-incubator/reparti_ricovero: warn — dataset.description assente
+- [Pipeline] dataset-incubator/sai_progetti_italia: warn — dataset.description assente
+- [Pipeline] dataset-incubator/sai_strutture_italia: warn — dataset.description assente
+- [Pipeline] dataset-incubator/sbarchi_migranti_italia: warn — dataset.description assente
+- [Pipeline] dataset-incubator/strutture_asl: warn — dataset.description assente
+- [Pipeline] dataset-incubator/strutture_ricovero_asl: warn — dataset.description assente
+- [Pipeline] dataset-incubator/ted_contract_notices: warn — dataset.description assente
+- [Pipeline] dataset-incubator/bdap_anagrafe_enti: warn — mart senza required_columns/primary_key: mart_anagrafe_enti
+- [Pipeline] dataset-incubator/centri_accoglienza_italia: warn — mart senza required_columns/primary_key: centri_regione
+- [Pipeline] dataset-incubator/comuni_master: warn — mart senza required_columns/primary_key: mart_comuni_master
+- [Pipeline] dataset-incubator/dipendenti_pubblici: warn — mart senza required_columns/primary_key: mart_comparti_anno, mart_genere_categoria, mart_turnover_enti, mart_part_time, mart_tipo_istituzione
+- [Pipeline] dataset-incubator/farmacie: warn — mart senza required_columns/primary_key: farmacie
+- [Pipeline] dataset-incubator/inps_pensioni_trimestrale: warn — mart senza required_columns/primary_key: mart_pensioni_regione_importo
+- [Pipeline] dataset-incubator/istat_abitazioni_censimento: warn — mart senza required_columns/primary_key: mart_comuni_sfitto, mart_italia_serie, mart_affitto_2019
+- [Pipeline] dataset-incubator/istat_asia_ul: warn — mart senza required_columns/primary_key: mart_asia_ul_comuni
+- [Pipeline] dataset-incubator/istat_elenco_comuni: warn — mart senza required_columns/primary_key: mart_superficie, mart_codici_catastali
+- [Pipeline] dataset-incubator/istat_gini_regionale: warn — mart senza required_columns/primary_key: mart_gini_regionale
+- [Pipeline] dataset-incubator/istat_housing_crowding: warn — mart senza required_columns/primary_key: mart_crowding_tenure_italy
+- [Pipeline] dataset-incubator/istat_ipab_aree: warn — mart senza required_columns/primary_key: ipab_aree
+- [Pipeline] dataset-incubator/istat_occupazione_provinciale: warn — mart senza required_columns/primary_key: mart_occupazione_provinciale
+- [Pipeline] dataset-incubator/istat_pendolarismo_od: warn — mart senza required_columns/primary_key: mart_comuni_pendolarismo, mart_flussi_top
+- [Pipeline] dataset-incubator/istat_pil_territoriale: warn — mart senza required_columns/primary_key: pil_territoriale
+- [Pipeline] dataset-incubator/istat_va_branca: warn — mart senza required_columns/primary_key: mart_va_branca_share
+- [Pipeline] dataset-incubator/malasanita_compose: warn — mart senza required_columns/primary_key: mart_compose_regioni_v1, mart_compose_regioni_v2, mart_compose_regioni_v3
+- [Pipeline] dataset-incubator/minlavoro_agevolazioni: warn — mart senza required_columns/primary_key: mart_agevolazioni_anno
+- [Pipeline] dataset-incubator/minlavoro_flussi: warn — mart senza required_columns/primary_key: mart_trasformazioni, mart_gap_genere
+- [Pipeline] dataset-incubator/mit_erp_interventi: warn — mart senza required_columns/primary_key: mart_comuni_erp, mart_regioni_erp, mart_stati_intervento
+- [Pipeline] dataset-incubator/mit_incidentalita_mensile: warn — mart senza required_columns/primary_key: mart_mensile
+- [Pipeline] dataset-incubator/mit_opere_incompiute_2020: warn — mart senza required_columns/primary_key: mart_opere_snapshot
+- [Pipeline] dataset-incubator/mortalita_istat_evitabile: warn — mart senza required_columns/primary_key: mart_regioni_v1, mart_regioni_v2, mart_regioni_v3
+- [Pipeline] dataset-incubator/personale_ssn: warn — mart senza required_columns/primary_key: mart_personale_ssn_serie
+- [Pipeline] dataset-incubator/popolazione_istat_comunale_2019_2025: warn — mart senza required_columns/primary_key: popolazione_by_comune, popolazione_by_eta, popolazione_by_regione, popolazione_by_provincia, popolazione_indicatori
+- [Pipeline] dataset-incubator/posti_letto_stabilimento: warn — mart senza required_columns/primary_key: mart_regioni_disciplina
+- [Pipeline] dataset-incubator/reparti_ricovero: warn — mart senza required_columns/primary_key: mart_regioni, mart_regioni_disciplina
+- [Pipeline] dataset-incubator/sai_progetti_italia: warn — mart senza required_columns/primary_key: progetti_regione
+- [Pipeline] dataset-incubator/sai_strutture_italia: warn — mart senza required_columns/primary_key: strutture_regione
+- [Pipeline] dataset-incubator/sbarchi_migranti_italia: warn — mart senza required_columns/primary_key: mart_sbarchi_mensili
+- [Pipeline] dataset-incubator/strutture_asl: warn — mart senza required_columns/primary_key: mart_regioni
+- [Pipeline] dataset-incubator/strutture_ricovero_asl: warn — mart senza required_columns/primary_key: mart_regioni
+- [Pipeline] dataset-incubator/ted_contract_notices: warn — mart senza required_columns/primary_key: mart_bandi_ue_italia
+- [Pipeline] dataset-incubator/aifa_spesa_consumo: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/bdap_anagrafe_enti: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/centri_accoglienza_italia: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/dipendenti_pubblici: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/farmacie: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/fts_eu_grants: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/gse_cer_elenco: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/inail_malattie_professionali: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/inps_pensioni_trimestrale: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/istat_elenco_comuni: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/istat_gini_regionale: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/istat_housing_crowding: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/istat_ipab_aree: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/istat_migrazioni: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/istat_occupazione_provinciale: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/istat_permessi: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/istat_pil_territoriale: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/istat_stranieri_residenti: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/istat_trasporto_ferroviario: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/istat_trasporto_merci_strada: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/minlavoro_agevolazioni: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/minlavoro_flussi: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/mit_incidentalita_mensile: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/mit_opere_incompiute_2020: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/personale_ssn: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/popolazione_istat_comunale_2019_2025: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/posti_letto_stabilimento: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/reparti_ricovero: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/sai_progetti_italia: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/sai_strutture_italia: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/strutture_asl: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/strutture_ricovero_asl: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] dataset-incubator/ted_contract_notices: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_confronto: warn — category 'benchmark' fuori dal vocabolario
+- [Pipeline] eurostat/eurostat_cultural_employment_nuts2: warn — category 'cultura' fuori dal vocabolario
+- [Pipeline] eurostat/eurostat_internet_access_nace_nuts2: warn — category 'digitale' fuori dal vocabolario
+- [Pipeline] eurostat/eurostat_bd_hgnace2_r3_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_business_demography_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_confronto: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_cultural_employment_nuts2: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_demo_balance_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_demo_r_fagec3_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_demo_r_magec3_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_demo_r_pjangrp3_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_early_school_leavers_nuts2: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_emp_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_employment_sex_age_nuts2: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_energy_poverty_nuts2: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_fertility_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_gfcf_nuts2: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_gva_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_income_inequality_nuts2: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_internet_access_nace_nuts2: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_jvs_nace2: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_labour_productivity_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_ltc_beds: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_migr_acq: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_migr_asylum_app: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_migr_asylum_dec: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_migr_eirtn: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_migr_emi1ctz: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_migr_imm1ctz: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_migr_pop1ctz: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_migr_resfirst: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_migr_resvalid: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_nama10_gdp: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_namq10_gdp: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_nrg_chddr2_a_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_nrg_chddr2_m_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_physicians_nuts2: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_pop_density_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_pop_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_pop_structure_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_poverty_risk_nuts2: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_rd_expenditure_nuts2: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_road_freight_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_soil_erosion_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_tertiary_education_nuts2: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_tourism_nuts3: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_tran_hv_frmod: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_tran_hv_psmod: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_tran_r_net: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_tran_r_vehst: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_tran_sf_roadnu: warn — notes.md assente
+- [Pipeline] eurostat/eurostat_area_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_bd_hgnace2_r3_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_business_demography_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_crime_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_cultural_employment_nuts2: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_demo_balance_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_demo_r_fagec3_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_demo_r_magec3_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_demo_r_pjangrp3_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_early_school_leavers_nuts2: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_emp_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_employment_sex_age_nuts2: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_energy_poverty_nuts2: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_fertility_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_gdp_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_gfcf_nuts2: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_gva_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_hospital_beds_nuts2: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_income_inequality_nuts2: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_internet_access_nace_nuts2: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_jvs_nace2: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_labour_productivity_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_ltc_beds: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_migr_acq: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_migr_asylum_app: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_migr_asylum_dec: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_migr_eirtn: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_migr_emi1ctz: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_migr_imm1ctz: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_migr_pop1ctz: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_migr_resfirst: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_migr_resvalid: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_nama10_gdp: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_namq10_gdp: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_nrg_chddr2_a_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_nrg_chddr2_m_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_physicians_nuts2: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_pop_density_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_pop_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_pop_structure_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_poverty_risk_nuts2: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_rd_expenditure_nuts2: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_road_freight_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_soil_erosion_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_tertiary_education_nuts2: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_tourism_nuts3: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_tran_hv_frmod: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_tran_hv_psmod: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_tran_r_net: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_tran_r_vehst: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] eurostat/eurostat_tran_sf_roadnu: warn — clean.validate.primary_key assente: nessun controllo duplicati
 
 ## Analisi pubbliche (45)
 
