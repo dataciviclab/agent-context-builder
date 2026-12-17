@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-17T16:46:52.447985",
+  "generated_at": "2026-12-17T21:50:58.063663",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -408,14 +408,14 @@
       "description": "20 dataset INPS aperti: pensioni, mercato del lavoro, welfare (NASpI, RdC/PdC, DIS-COLL) in parquet, con compose e dashboard.",
       "url": "https://github.com/dataciviclab/open-inps",
       "role": "dati",
-      "domain": null,
+      "domain": "welfare-lavoro",
       "n_datasets": 21,
       "n_published": 0,
       "sources": [
         "dataciviclab_composite",
         "inps"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-17"
     },
     "open-ispra": {
       "description": "Dati ambientali ISPRA: acque, suolo, mari, pesticidi, frane. Open data italiani in formato standardizzato.",
@@ -4897,13 +4897,13 @@
           "pensioni",
           "analisi"
         ],
-        "category": "welfare",
+        "category": "welfare-lavoro",
         "partitions": {
-          "2026": 4433
+          "2026": 4499
         },
-        "clean_rows": 4433,
+        "clean_rows": 4499,
         "last_run": {
-          "at": "2026-12-02T01:09:32.075124+00:00",
+          "at": "2026-12-17T19:52:05.791536+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -17513,7 +17513,7 @@
         "source_id": "inps",
         "period": {
           "start": 2022,
-          "end": 2024
+          "end": 2026
         },
         "registry_source": "open-inps",
         "published": false,
@@ -17524,13 +17524,13 @@
           "assegno-unico",
           "famiglia"
         ],
-        "category": "welfare",
+        "category": "welfare-lavoro",
         "partitions": {
           "2026": 220
         },
         "clean_rows": 220,
         "last_run": {
-          "at": "2026-12-02T00:31:29.390885+00:00",
+          "at": "2026-12-17T19:51:24.685552+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -17603,13 +17603,13 @@
           "spese",
           "gias"
         ],
-        "category": "bilancio",
+        "category": "finanza-pubblica",
         "partitions": {
-          "2026": 615
+          "2026": 605
         },
-        "clean_rows": 615,
+        "clean_rows": 605,
         "last_run": {
-          "at": "2026-12-02T00:33:54.676369+00:00",
+          "at": "2026-12-17T19:01:48.066083+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -17638,6 +17638,16 @@
           {
             "name": "importo_eur",
             "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "edizione",
+            "type": "INTEGER",
+            "role": "metric"
+          },
+          {
+            "name": "progressivo",
+            "type": "INTEGER",
             "role": "metric"
           }
         ],
@@ -17668,13 +17678,13 @@
           "entrate",
           "spese"
         ],
-        "category": "bilancio",
+        "category": "finanza-pubblica",
         "partitions": {
           "2026": 1897
         },
         "clean_rows": 1897,
         "last_run": {
-          "at": "2026-12-02T00:36:39.994141+00:00",
+          "at": "2026-12-17T19:02:03.213236+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -17773,13 +17783,13 @@
           "missioni",
           "welfare"
         ],
-        "category": "bilancio",
+        "category": "finanza-pubblica",
         "partitions": {
           "2026": 132
         },
         "clean_rows": 132,
         "last_run": {
-          "at": "2026-12-02T00:39:22.882091+00:00",
+          "at": "2026-12-17T19:02:13.828510+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -17853,13 +17863,13 @@
           "cassa-integrazione",
           "ammortizzatori"
         ],
-        "category": "lavoro",
+        "category": "welfare-lavoro",
         "partitions": {
-          "2026": 389
+          "2026": 385
         },
-        "clean_rows": 389,
+        "clean_rows": 385,
         "last_run": {
-          "at": "2026-12-02T00:40:04.851135+00:00",
+          "at": "2026-12-17T19:51:11.851064+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -17920,8 +17930,8 @@
         "name": "Inps Dipendenti Pubblici",
         "source_id": "inps",
         "period": {
-          "start": 2022,
-          "end": 2026
+          "start": 2021,
+          "end": 2025
         },
         "registry_source": "open-inps",
         "published": false,
@@ -17932,13 +17942,13 @@
           "pubblico",
           "dipendenti-pubblici"
         ],
-        "category": "lavoro",
+        "category": "welfare-lavoro",
         "partitions": {
-          "2026": 450
+          "2026": 340
         },
-        "clean_rows": 450,
+        "clean_rows": 340,
         "last_run": {
-          "at": "2026-12-02T00:41:20.550804+00:00",
+          "at": "2026-12-17T19:51:56.373046+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -18002,8 +18012,8 @@
         "name": "Inps Dis Coll",
         "source_id": "inps",
         "period": {
-          "start": 2020,
-          "end": 2024
+          "start": 2021,
+          "end": 2025
         },
         "registry_source": "open-inps",
         "published": false,
@@ -18015,13 +18025,13 @@
           "disoccupazione",
           "parasubordinati"
         ],
-        "category": "welfare",
+        "category": "welfare-lavoro",
         "partitions": {
           "2026": 22
         },
         "clean_rows": 22,
         "last_run": {
-          "at": "2026-12-02T00:42:11.017082+00:00",
+          "at": "2026-12-17T19:51:04.422112+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -18096,13 +18106,13 @@
           "nace",
           "mercato-lavoro"
         ],
-        "category": "lavoro",
+        "category": "welfare-lavoro",
         "partitions": {
           "2026": 9241
         },
         "clean_rows": 9241,
         "last_run": {
-          "at": "2026-12-02T00:43:03.645875+00:00",
+          "at": "2026-12-17T19:31:07.335265+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -18194,13 +18204,13 @@
           "assistenza",
           "disabilita"
         ],
-        "category": "welfare",
+        "category": "welfare-lavoro",
         "partitions": {
           "2026": 460
         },
         "clean_rows": 460,
         "last_run": {
-          "at": "2026-12-02T00:45:46.717939+00:00",
+          "at": "2026-12-17T19:02:33.692041+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -18289,13 +18299,13 @@
           "retribuzioni",
           "pa"
         ],
-        "category": "lavoro",
+        "category": "welfare-lavoro",
         "partitions": {
-          "2026": 2810
+          "2026": 3069
         },
-        "clean_rows": 2810,
+        "clean_rows": 3069,
         "last_run": {
-          "at": "2026-12-02T00:46:38.605924+00:00",
+          "at": "2026-12-17T19:49:44.312755+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -18394,13 +18404,13 @@
           "settimane",
           "mercato-lavoro"
         ],
-        "category": "lavoro",
+        "category": "welfare-lavoro",
         "partitions": {
-          "2026": 1105
+          "2026": 1205
         },
-        "clean_rows": 1105,
+        "clean_rows": 1205,
         "last_run": {
-          "at": "2026-12-02T00:47:49.189462+00:00",
+          "at": "2026-12-17T19:50:17.904651+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -18494,13 +18504,13 @@
           "disoccupazione",
           "politiche-passive"
         ],
-        "category": "lavoro",
+        "category": "welfare-lavoro",
         "partitions": {
           "2026": 550
         },
         "clean_rows": 550,
         "last_run": {
-          "at": "2026-12-02T00:48:55.176989+00:00",
+          "at": "2026-12-17T19:50:50.920190+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -18578,13 +18588,13 @@
           "flussi",
           "trimestrale"
         ],
-        "category": "pensioni",
+        "category": "welfare-lavoro",
         "partitions": {
           "2026": 2088
         },
         "clean_rows": 2088,
         "last_run": {
-          "at": "2026-12-02T00:49:09.286629+00:00",
+          "at": "2026-12-17T19:32:24.357486+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -18677,13 +18687,13 @@
           "previdenza",
           "welfare"
         ],
-        "category": "pensioni",
+        "category": "welfare-lavoro",
         "partitions": {
           "2026": 470
         },
         "clean_rows": 470,
         "last_run": {
-          "at": "2026-12-02T00:51:29.813716+00:00",
+          "at": "2026-12-17T19:47:57.318750+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -18754,13 +18764,13 @@
           "previdenza",
           "serie-storica"
         ],
-        "category": "pensioni",
+        "category": "welfare-lavoro",
         "partitions": {
           "2026": 3602
         },
         "clean_rows": 3602,
         "last_run": {
-          "at": "2026-12-02T00:51:55.466119+00:00",
+          "at": "2026-12-17T19:48:38.361552+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -18847,13 +18857,13 @@
           "previdenza",
           "welfare"
         ],
-        "category": "pensioni",
+        "category": "welfare-lavoro",
         "partitions": {
           "2026": 620
         },
         "clean_rows": 620,
         "last_run": {
-          "at": "2026-12-02T00:53:16.288125+00:00",
+          "at": "2026-12-17T19:47:34.880375+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -18909,6 +18919,11 @@
             "name": "importo_medio_mensile_eur",
             "type": "DOUBLE",
             "role": "metric"
+          },
+          {
+            "name": "eta_media",
+            "type": "DOUBLE",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -18935,13 +18950,13 @@
           "cessazioni",
           "mercato-lavoro"
         ],
-        "category": "lavoro",
+        "category": "welfare-lavoro",
         "partitions": {
           "2026": 27300
         },
         "clean_rows": 27300,
         "last_run": {
-          "at": "2026-12-02T00:53:53.554373+00:00",
+          "at": "2026-12-17T19:34:00.429411+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -19019,13 +19034,13 @@
           "assunzioni",
           "mercato-lavoro"
         ],
-        "category": "lavoro",
+        "category": "welfare-lavoro",
         "partitions": {
           "2026": 6734
         },
         "clean_rows": 6734,
         "last_run": {
-          "at": "2026-12-02T00:57:53.260073+00:00",
+          "at": "2026-12-17T19:49:12.168098+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -19104,13 +19119,13 @@
           "pdc",
           "reddito-cittadinanza"
         ],
-        "category": "welfare",
+        "category": "welfare-lavoro",
         "partitions": {
           "2026": 311
         },
         "clean_rows": 311,
         "last_run": {
-          "at": "2026-12-02T00:58:31.910413+00:00",
+          "at": "2026-12-17T19:51:36.802783+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -19199,13 +19214,13 @@
           "redditi",
           "privato"
         ],
-        "category": "lavoro",
+        "category": "welfare-lavoro",
         "partitions": {
           "2026": 890
         },
         "clean_rows": 890,
         "last_run": {
-          "at": "2026-12-02T00:58:53.691599+00:00",
+          "at": "2026-12-17T19:37:38.188638+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -81925,6 +81940,7 @@
         "oecd-benchmark",
         "open-coesione",
         "open-consip",
+        "open-inps",
         "open-pnrr",
         "open-siope",
         "opencivitas",
@@ -82025,6 +82041,9 @@
         "filiere_valore_aggiunto",
         "fpi_debito_pa",
         "fts_eu_grants",
+        "inps_bilancio_ce",
+        "inps_bilancio_gestionale",
+        "inps_bilancio_missioni",
         "irap_imposta_pa_regione",
         "irap_imposta_regione",
         "irap_imposta_settore",
@@ -82109,7 +82128,7 @@
         "ted_contract_notices",
         "wb_financial"
       ],
-      "dataset_count": 172
+      "dataset_count": 175
     },
     {
       "slug": "sanita",
@@ -82160,6 +82179,7 @@
         "dcl-bologna",
         "eurostat",
         "open-ccnl",
+        "open-inps",
         "open-mim",
         "open-mur"
       ],
@@ -82191,7 +82211,25 @@
         "famiglie_tipologia",
         "inail_malattie_professionali",
         "indici_fragilita",
+        "inps_analisi",
+        "inps_assegno_unico",
+        "inps_cig",
+        "inps_dipendenti_pubblici",
+        "inps_dis_coll",
+        "inps_flussi_settore",
+        "inps_invalidi_civili",
+        "inps_lavoratori_pubblici",
+        "inps_lavoratori_redditi",
+        "inps_naspi",
+        "inps_pensionamento_flussi",
+        "inps_pensioni_liquidate",
+        "inps_pensioni_serie",
         "inps_pensioni_trimestrale",
+        "inps_pensioni_vigenti",
+        "inps_rapporti_cessazioni",
+        "inps_rapporti_lavoro",
+        "inps_rdc_pdc",
+        "inps_retribuzioni",
         "istat_abitazioni_censimento",
         "istat_bes_territorio",
         "istat_housing_crowding",
@@ -82229,7 +82267,7 @@
         "popolazione_quartiere",
         "scuola_base"
       ],
-      "dataset_count": 64
+      "dataset_count": 82
     },
     {
       "slug": "giustizia",
@@ -82564,6 +82602,9 @@
         "filiere_valore_aggiunto",
         "fpi_debito_pa",
         "fts_eu_grants",
+        "inps_bilancio_ce",
+        "inps_bilancio_gestionale",
+        "inps_bilancio_missioni",
         "irap_imposta_pa_regione",
         "irap_imposta_regione",
         "irap_imposta_settore",
@@ -82705,7 +82746,25 @@
         "famiglie_tipologia",
         "inail_malattie_professionali",
         "indici_fragilita",
+        "inps_analisi",
+        "inps_assegno_unico",
+        "inps_cig",
+        "inps_dipendenti_pubblici",
+        "inps_dis_coll",
+        "inps_flussi_settore",
+        "inps_invalidi_civili",
+        "inps_lavoratori_pubblici",
+        "inps_lavoratori_redditi",
+        "inps_naspi",
+        "inps_pensionamento_flussi",
+        "inps_pensioni_liquidate",
+        "inps_pensioni_serie",
         "inps_pensioni_trimestrale",
+        "inps_pensioni_vigenti",
+        "inps_rapporti_cessazioni",
+        "inps_rapporti_lavoro",
+        "inps_rdc_pdc",
+        "inps_retribuzioni",
         "istat_abitazioni_censimento",
         "istat_bes_territorio",
         "istat_housing_crowding",
@@ -86551,6 +86610,9 @@
       "filiere_valore_aggiunto",
       "fpi_debito_pa",
       "fts_eu_grants",
+      "inps_bilancio_ce",
+      "inps_bilancio_gestionale",
+      "inps_bilancio_missioni",
       "irap_imposta_pa_regione",
       "irap_imposta_regione",
       "irap_imposta_settore",
@@ -86874,7 +86936,25 @@
       "famiglie_tipologia",
       "inail_malattie_professionali",
       "indici_fragilita",
+      "inps_analisi",
+      "inps_assegno_unico",
+      "inps_cig",
+      "inps_dipendenti_pubblici",
+      "inps_dis_coll",
+      "inps_flussi_settore",
+      "inps_invalidi_civili",
+      "inps_lavoratori_pubblici",
+      "inps_lavoratori_redditi",
+      "inps_naspi",
+      "inps_pensionamento_flussi",
+      "inps_pensioni_liquidate",
+      "inps_pensioni_serie",
       "inps_pensioni_trimestrale",
+      "inps_pensioni_vigenti",
+      "inps_rapporti_cessazioni",
+      "inps_rapporti_lavoro",
+      "inps_rdc_pdc",
+      "inps_retribuzioni",
       "istat_abitazioni_censimento",
       "istat_bes_territorio",
       "istat_housing_crowding",
@@ -93115,8 +93195,8 @@
       "published": false,
       "source_id": "dataciviclab_composite",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "welfare",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "inps",
         "compose",
@@ -93132,8 +93212,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "welfare",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "welfare",
         "inps",
@@ -93147,8 +93227,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "bilancio",
+      "domain": "finanza-pubblica",
+      "category": "finanza-pubblica",
       "tags": [
         "bilancio",
         "inps",
@@ -93164,8 +93244,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "bilancio",
+      "domain": "finanza-pubblica",
+      "category": "finanza-pubblica",
       "tags": [
         "bilancio",
         "inps",
@@ -93182,8 +93262,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "bilancio",
+      "domain": "finanza-pubblica",
+      "category": "finanza-pubblica",
       "tags": [
         "bilancio",
         "inps",
@@ -93199,8 +93279,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "lavoro",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "lavoro",
         "inps",
@@ -93215,8 +93295,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "lavoro",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "lavoro",
         "inps",
@@ -93230,8 +93310,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "welfare",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "welfare",
         "inps",
@@ -93246,8 +93326,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "lavoro",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "lavoro",
         "inps",
@@ -93262,8 +93342,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "welfare",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "welfare",
         "inps",
@@ -93278,8 +93358,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "lavoro",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "lavoro",
         "inps",
@@ -93294,8 +93374,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "lavoro",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "lavoro",
         "redditi",
@@ -93310,8 +93390,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "lavoro",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "lavoro",
         "inps",
@@ -93326,8 +93406,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "pensioni",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "pensioni",
         "inps",
@@ -93342,8 +93422,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "pensioni",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "pensioni",
         "inps",
@@ -93357,8 +93437,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "pensioni",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "pensioni",
         "inps",
@@ -93372,8 +93452,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "pensioni",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "pensioni",
         "inps",
@@ -93387,8 +93467,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "lavoro",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "lavoro",
         "inps",
@@ -93402,8 +93482,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "lavoro",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "lavoro",
         "inps",
@@ -93417,8 +93497,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "welfare",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "welfare",
         "inps",
@@ -93433,8 +93513,8 @@
       "published": false,
       "source_id": "inps",
       "registry_source": "open-inps",
-      "domain": null,
-      "category": "lavoro",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "lavoro",
         "inps",
