@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-17T16:28:42.202028",
+  "generated_at": "2026-12-17T16:46:52.447985",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -41,7 +41,7 @@
       "url": "https://github.com/dataciviclab/costituzione-italiana",
       "role": "dati",
       "domain": "giustizia",
-      "n_datasets": 8,
+      "n_datasets": 9,
       "n_published": 0,
       "sources": [
         "corte_costituzionale",
@@ -49,7 +49,7 @@
         "normattiva",
         "wikisource"
       ],
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-17"
     },
     "data-explorer": {
       "description": "Esplora i dati del DataCivicLab \u2014 catalogo pubblico, query e visualizzazioni.",
@@ -271,7 +271,7 @@
       "url": "https://github.com/dataciviclab/italia-corpus",
       "role": "dati",
       "domain": null,
-      "n_datasets": 10,
+      "n_datasets": 9,
       "n_published": 0,
       "sources": [
         "cellar",
@@ -2532,7 +2532,7 @@
         },
         "clean_rows": 2764,
         "last_run": {
-          "at": "2026-12-16T23:02:19.236408+00:00",
+          "at": "2026-12-17T16:25:25.295573+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -4302,7 +4302,7 @@
         ],
         "category": "normativa",
         "last_run": {
-          "at": "2026-12-17T14:14:12.501496+00:00",
+          "at": "2026-12-17T16:30:08.399082+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -4490,7 +4490,7 @@
         ],
         "category": "normativa",
         "last_run": {
-          "at": "2026-12-17T14:15:34.133909+00:00",
+          "at": "2026-12-17T16:31:10.958521+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -4537,7 +4537,7 @@
         ],
         "category": "normativa",
         "last_run": {
-          "at": "2026-12-17T14:15:04.858362+00:00",
+          "at": "2026-12-17T16:30:57.655279+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12269,7 +12269,7 @@
         },
         "clean_rows": 157,
         "last_run": {
-          "at": "2026-12-16T23:01:11.263337+00:00",
+          "at": "2026-12-17T16:24:03.437314+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12347,11 +12347,11 @@
         ],
         "category": "giustizia",
         "partitions": {
-          "2026": 930
+          "2026": 933
         },
-        "clean_rows": 930,
+        "clean_rows": 933,
         "last_run": {
-          "at": "2026-12-16T23:01:12.151613+00:00",
+          "at": "2026-12-17T16:24:04.565496+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12448,7 +12448,7 @@
         },
         "clean_rows": 137,
         "last_run": {
-          "at": "2026-12-16T23:01:15.991031+00:00",
+          "at": "2026-12-17T16:24:08.757241+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12529,11 +12529,11 @@
         ],
         "category": "giustizia",
         "partitions": {
-          "2026": 46728
+          "2026": 46731
         },
-        "clean_rows": 46728,
+        "clean_rows": 46731,
         "last_run": {
-          "at": "2026-12-16T23:01:17.483256+00:00",
+          "at": "2026-12-17T16:24:10.530597+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12648,7 +12648,7 @@
         },
         "clean_rows": 22453,
         "last_run": {
-          "at": "2026-12-16T23:01:35.709525+00:00",
+          "at": "2026-12-17T16:24:32.958586+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12753,11 +12753,11 @@
         ],
         "category": "giustizia",
         "partitions": {
-          "2026": 46786
+          "2026": 46788
         },
-        "clean_rows": 46786,
+        "clean_rows": 46788,
         "last_run": {
-          "at": "2026-12-16T23:02:33.585686+00:00",
+          "at": "2026-12-17T16:25:42.081931+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12909,7 +12909,7 @@
         },
         "clean_rows": 10076,
         "last_run": {
-          "at": "2026-12-16T23:02:16.463317+00:00",
+          "at": "2026-12-17T16:25:22.288949+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12960,17 +12960,17 @@
         ]
       },
       {
-        "slug": "revisioni_costituzionali",
-        "url_slug": "revisioni-costituzionali",
-        "name": "Revisioni Costituzionali",
+        "slug": "revisioni_costituzionali_per_articolo",
+        "url_slug": "revisioni-costituzionali-per-articolo",
+        "name": "Revisioni Costituzionali Per Articolo",
         "source_id": "normattiva",
         "period": {
           "start": 1947,
           "end": 2026
         },
-        "registry_source": "italia-corpus",
+        "registry_source": "costituzione-italiana",
         "published": false,
-        "description": "Leggi costituzionali dal 1947 (collezione italia-corpus): revisioni, statuti speciali e altre leggi costituzionali, con URN, data, titolo e articoli modificati. Include 3 leggi pre-costituzionali del 1947 che la fonte classifica come leggi costituzionali.\n",
+        "description": "Derivazione di italia-corpus.revisioni_costituzionali (mart mart_revisioni_costituzionali): le stesse 50 leggi costituzionali dal 1947 (revisioni, statuti speciali e altre leggi costituzionali, con URN, data, titolo e articoli modificati), pi\u00f9 il mart aggregato per articolo modificato. Includono 3 leggi pre-costituzionali del 1947 classificate dalla fonte come leggi costituzionali. Lo slug canonico revisioni_costituzionali resta a italia-corpus.\n",
         "tags": [
           "normativa",
           "costituzione",
@@ -12983,13 +12983,13 @@
         },
         "clean_rows": 50,
         "last_run": {
-          "at": "2026-12-16T23:02:14.118335+00:00",
+          "at": "2026-12-17T16:25:20.077763+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
         "location": {
           "type": "gcs",
-          "path": "gs://dataciviclab-clean/costituzione-italiana/revisioni_costituzionali/2026/revisioni_costituzionali_2026_clean.parquet",
+          "path": "gs://dataciviclab-clean/costituzione-italiana/revisioni_costituzionali_per_articolo/2026/revisioni_costituzionali_per_articolo_2026_clean.parquet",
           "multi_file": false
         },
         "columns": [
@@ -13030,7 +13030,7 @@
           }
         ],
         "mart_refs": [
-          "revisioni_costituzionali__mart_revisioni_per_articolo"
+          "revisioni_costituzionali_per_articolo__mart_revisioni_per_articolo"
         ]
       },
       {
@@ -70222,12 +70222,12 @@
         "multi_file": false
       }
     },
-    "revisioni_costituzionali__mart_revisioni_per_articolo": {
-      "dataset": "revisioni_costituzionali",
+    "revisioni_costituzionali_per_articolo__mart_revisioni_per_articolo": {
+      "dataset": "revisioni_costituzionali_per_articolo",
       "layout": "year",
       "location": {
         "type": "gcs",
-        "path": "gs://dataciviclab-mart/costituzione-italiana/revisioni_costituzionali/2026/mart_revisioni_per_articolo.parquet",
+        "path": "gs://dataciviclab-mart/costituzione-italiana/revisioni_costituzionali_per_articolo/2026/mart_revisioni_per_articolo.parquet",
         "multi_file": false
       }
     },
@@ -85800,13 +85800,6 @@
       "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
       "rule": "missing_primary_key",
       "repo": "open-politica"
-    },
-    {
-      "id": "duplicate_slug",
-      "status": "warn",
-      "detail": "\u00abrevisioni_costituzionali\u00bb \u00e8 definito in pi\u00f9 repo (costituzione-italiana, italia-corpus); by_slug tiene la voce di italia-corpus, le altre non sono raggiungibili per slug.",
-      "action": "consolida lo slug in un repo o rinominalo nell'altro",
-      "repo": "italia-corpus"
     }
   ],
   "by_repo": {
@@ -85856,6 +85849,7 @@
       "iter_costituzionale",
       "massime_corte_costituzionale",
       "pronunce_corte_costituzionale",
+      "revisioni_costituzionali_per_articolo",
       "sentenze_complete"
     ],
     "dataset-incubator": [
@@ -87571,11 +87565,11 @@
       ],
       "description": "Pronunce della Corte costituzionale dal 1956: presidente, relatore, collegio, epigrafe, testo integrale (quando disponibile) e dispositivo.\n"
     },
-    "revisioni_costituzionali": {
-      "name": "Revisioni Costituzionali",
+    "revisioni_costituzionali_per_articolo": {
+      "name": "Revisioni Costituzionali Per Articolo",
       "published": false,
       "source_id": "normattiva",
-      "registry_source": "italia-corpus",
+      "registry_source": "costituzione-italiana",
       "domain": null,
       "category": "normativa",
       "tags": [
@@ -87584,7 +87578,7 @@
         "revisioni",
         "leggi-costituzionali"
       ],
-      "description": "Leggi costituzionali dal 1947 (collezione italia-corpus): revisioni, statuti speciali e altre leggi costituzionali, con URN, data, titolo e articoli modificati. Include 3 leggi pre-costituzionali del 1947 che la fonte classifica come leggi costituzionali.\n"
+      "description": "Derivazione di italia-corpus.revisioni_costituzionali (mart mart_revisioni_costituzionali): le stesse 50 leggi costituzionali dal 1947 (revisioni, statuti speciali e altre leggi costituzionali, con URN, data, titolo e articoli modificati), pi\u00f9 il mart aggregato per articolo modificato. Includono 3 leggi pre-costituzionali del 1947 classificate dalla fonte come leggi costituzionali. Lo slug canonico revisioni_costituzionali resta a italia-corpus.\n"
     },
     "sentenze_complete": {
       "name": "Sentenze Complete",
@@ -91580,6 +91574,21 @@
         "italia"
       ],
       "description": "Corpus normativa Italia (Normattiva \u2192 AKN/MD): una riga per file atto del corpus. PK tecnico = filename (univoco). urn pu\u00f2 ripetersi (ORIGINALE + VIGENZA). Include qualit\u00e0 grafo, materia tematica, sunsetting e metadati AKN (EIV)."
+    },
+    "revisioni_costituzionali": {
+      "name": "Revisioni Costituzionali",
+      "published": false,
+      "source_id": "normattiva",
+      "registry_source": "italia-corpus",
+      "domain": null,
+      "category": "normativa",
+      "tags": [
+        "normativa",
+        "costituzione",
+        "revisioni",
+        "leggi-costituzionali"
+      ],
+      "description": "Leggi costituzionali dal 1947 (collezione italia-corpus): revisioni, statuti speciali e altre leggi costituzionali, con URN, data, titolo e articoli modificati. Include 3 leggi pre-costituzionali del 1947 che la fonte classifica come leggi costituzionali.\n"
     },
     "riferimenti": {
       "name": "Riferimenti",
