@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-16T23:48:20.319000
+**Generated**: 2026-12-17T04:52:31.557232
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -12,8 +12,8 @@ Radar: 45 fonti GREEN 38 · RED 3 · Registry: 44 repo · 568 dataset
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
 - [PR] giustizia-amministrativa#39: chore(post-catalog): aggiorna source catalog (schedule)
-- [PR] legal-graph#116: feat(compose): cutover ai mart consumer dei produttori
 - [PR] open-inps#40: refactor(inps): 3 dataset sul source nativo inps (pilota)
+- [PR] open-mur#21: feat(compose): finanziamento universitario (SIOPE + BDAP)
 - [PR] 7 dependabot bump (skipped)
 - [Fonte] aci: missing_data → verify used items
 - [Fonte] adm_opendata: inventory change → review inventory changes
