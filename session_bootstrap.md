@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-17T12:30:03.411614
+**Generated**: 2026-12-17T16:28:42.202028
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -11,7 +11,7 @@ Radar: 45 fonti GREEN 41 · RED 2 · Registry: 44 repo · 568 dataset
 
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
-- [PR] data-explorer#384: feat(i18n): U-05 lotto 4, blocco A — Documentazione tecnica in inglese (D-G)
+- [PR] costituzione-italiana#57: chore(post-merge): aggiorna registry (schedule)
 - [PR] giustizia-amministrativa#39: chore(post-catalog): aggiorna source catalog (schedule)
 - [PR] gu-monitor#63: chore(post-merge): aggiorna registry (schedule)
 - [PR] 7 dependabot bump (skipped)
