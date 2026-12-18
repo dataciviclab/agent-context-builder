@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-18T12:05:21.234647
+**Generated**: 2026-12-18T18:24:13.144200
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -11,9 +11,9 @@ Radar: 45 fonti GREEN 42 · RED 1 · Registry: 44 repo · 568 dataset
 
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
-- [PR] data-explorer#386: feat(seo): U-06 PR A — inventario SEO, canonical, hreflang, sitemap e robots
+- [PR] data-explorer#387: docs(agenti-ai): allinea a 12 tool (join_suggestions, mart)
+- [PR] dataciviclab#468: docs(agenti-ai): allinea a 12 tool (join_suggestions, mart)
 - [PR] giustizia-amministrativa#39: chore(post-catalog): aggiorna source catalog (schedule)
-- [PR] gu-monitor#63: chore(post-merge): aggiorna registry (schedule)
 - [PR] 7 dependabot bump (skipped)
 - [Fonte] aci: missing_data → verify used items
 - [Fonte] adm_opendata: inventory change → review inventory changes
