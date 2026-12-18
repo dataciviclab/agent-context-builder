@@ -22,8 +22,17 @@ def _mart(
     *,
     layout: str = "flat",
     path: str = "gs://mart/ds/table.parquet",
+    table: str | None = None,
+    primary_key: list[str] | None = None,
 ) -> Mart:
-    return Mart(slug=slug, dataset=dataset, layout=layout, location=Location(path=path))
+    return Mart(
+        slug=slug,
+        dataset=dataset,
+        table=table if table is not None else slug.split("__", 1)[-1],
+        layout=layout,
+        location=Location(path=path),
+        primary_key=primary_key or [],
+    )
 
 
 class TestBuildMartsIndex:
@@ -38,6 +47,7 @@ class TestBuildMartsIndex:
         assert set(index) == {"ds__annuale", "ds__flat"}
         assert index["ds__annuale"] == {
             "dataset": "ds",
+            "table": "annuale",
             "layout": "year",
             "location": {
                 "type": "gcs",
@@ -45,10 +55,24 @@ class TestBuildMartsIndex:
                 "multi_file": True,
             },
         }
+        # primary_key omessa quando il registry non la dichiara
+        assert "primary_key" not in index["ds__annuale"]
+
+    def test_primary_key_projected_when_present(self):
+        index = build_marts_index([_mart("ds__annuale", "ds", primary_key=["anno", "regione"])])
+        assert index["ds__annuale"]["primary_key"] == ["anno", "regione"]
+
+    def test_empty_primary_key_is_omitted(self):
+        index = build_marts_index([_mart("ds__flat", "ds", primary_key=[])])
+        assert "primary_key" not in index["ds__flat"]
+
+    def test_table_falls_back_to_slug_suffix(self):
+        index = build_marts_index([_mart("ds__x", "ds", table="")])
+        assert index["ds__x"]["table"] == "x"
 
     def test_missing_location_is_omitted(self):
         index = build_marts_index([_mart("ds__rotto", "ds", path="")])
-        assert index["ds__rotto"] == {"dataset": "ds", "layout": "flat"}
+        assert index["ds__rotto"] == {"dataset": "ds", "table": "rotto", "layout": "flat"}
 
     def test_duplicate_slug_keeps_the_first(self):
         index = build_marts_index(

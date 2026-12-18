@@ -60,7 +60,7 @@
       }
     },
     "marts": {
-      "description": "Vista di query dei mart: slug dataset__table → dataset, layout e location già risolta da lab-connectors. Additiva: assente = artefatto vecchio, {} = nessun mart noto.",
+      "description": "Vista di query dei mart: slug dataset__table → dataset, table, layout, primary_key (grano dichiarato, se presente) e location già risolta da lab-connectors. Additiva: assente = artefatto vecchio, {} = nessun mart noto. year non è esposto: il registry lo ha solo per layout year (mono-anno), non è l'anno di copertura.",
       "type": "object",
       "additionalProperties": {
         "type": "object",
@@ -69,8 +69,18 @@
           "dataset": {
             "type": "string"
           },
+          "table": {
+            "type": "string"
+          },
           "layout": {
             "type": "string"
+          },
+          "primary_key": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
           },
           "location": {
             "type": "object"

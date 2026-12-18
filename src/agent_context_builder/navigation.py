@@ -214,20 +214,28 @@ def build_reverse_indexes(
 
 
 def build_marts_index(marts: list[Mart]) -> dict[str, dict[str, Any]]:
-    """Vista di query dei mart: slug → dataset, layout e location.
+    """Vista di query dei mart: slug → dataset, table, layout, location e primary_key.
 
     La ``location`` è già risolta da ``lab_connectors`` alla parse del
     registry v2 (sintesi del contratto ``gcs``): qui non si ricostruisce
     nessun path. ``layout`` documenta come il mart è partizionato, ma i
-    consumer non devono interpretarlo (niente parsing dei path); ``year`` e
-    ``primary_key`` restano fuori dalla vista finché non serve una semantica
-    temporale esplicita.
+    consumer non devono interpretarlo (niente parsing dei path).
+
+    ``primary_key`` è il grano dichiarato nel registry: si proietta solo se
+    presente. ``year`` resta fuori: nel registry esiste solo per
+    ``layout="year"`` e vale per i mart mono-anno (non è un anno di
+    copertura); chi serve ``snapshot_year`` lo deriva dal path.
     """
     index: dict[str, dict[str, Any]] = {}
     for mart in marts:
         if not mart.slug or mart.slug in index:
             continue
+        table = mart.table or (mart.slug.split("__", 1)[1] if "__" in mart.slug else "")
         entry: dict[str, Any] = {"dataset": mart.dataset, "layout": mart.layout}
+        if table:
+            entry["table"] = table
+        if mart.primary_key:
+            entry["primary_key"] = [str(column) for column in mart.primary_key]
         if mart.location.path:
             entry["location"] = {
                 "type": mart.location.type,
