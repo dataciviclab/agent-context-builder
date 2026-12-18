@@ -113,6 +113,26 @@ al 2026-12-04).
 una fonte presente nel registry ma senza riga dashboard resta `tracked: false`
 finché SO non la pubblica. Al 2026-12-04 `eurostat` è in questo caso (58 dataset).
 
+## `marts` — vista di query dei mart (additivo)
+
+Mappa `slug (dataset__table) → {dataset, table, layout, primary_key?, location?}`.
+Blocco **opzionale nello schema** (additivo): un v8 senza `marts` è un artefatto
+vecchio; `{}` significa nessun mart noto.
+
+- `location`: già risolta da `lab-connectors` alla parse del registry v2 (sintesi
+  del contratto `gcs`); i consumer non ricostruiscono path.
+- `primary_key`: il **grano** dichiarato nel registry (lista di colonne), proiettato
+  così com'è e **omesso se vuoto** (dichiarato su 977/1.254 registry locali al
+  2026-12-15). Nessun rename in `grain`.
+- `table`: uguale al suffisso dello slug dopo `__` (0 mismatch su 1.254 mart),
+  esposto per evitare lo split a ogni consumer.
+- `year` **non è esposto**: nel registry esiste solo per `layout="year"` (mart
+  mono-anno) e non è l'anno di copertura; chi serve `snapshot_year` lo deriva dal
+  path (`location`), come già fa dcl-mcp.
+- `checks` include la reconciliation con `mart_refs` (`mart_ref_orphan`,
+  `mart_without_dataset`, `mart_without_location`, `mart_slug_duplicate`), sempre
+  come warning.
+
 ## Struttura
 
 ```json
@@ -276,6 +296,7 @@ domain (tema editoriale da data-explorer/catalog/themes.json)
 | `sources_generated_at` | string\|null | `generated_at` di `sources_dashboard.json`; `null` se il dashboard manca |
 | `usage` | object | `source_id → {n_datasets, n_published, tracked}`; aggregato ACB, non letto da SO |
 | `usage.*.tracked` | bool | la fonte ha una scheda in `sources` (metadati SO) |
+| `marts.*` | object | `dataset`, `table`, `layout`, `primary_key` (se dichiarato), `location` (risolta da LC); vista di query, non il registry |
 | `checks[]` | list | Anomalie di struttura dai registry (`repo`, `id`, `status`, `detail`, `action`) più i check cross-repo; vuoto = tutto a posto. `duplicate_slug` segnala uno slug definito in 2+ repo: `by_slug` ne tiene uno solo, gli altri non sono raggiungibili |
 | `datasets.*.published` | bool | Il dataset ha una pagina Explorer (`analyses_by_dataset`), non un campo editoriale del repo |
 | `datasets.*.partitions` | object | Partizione pubblicata → righe clean (assente per mart-only / non rieseguiti) |

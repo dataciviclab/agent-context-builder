@@ -867,6 +867,67 @@ def test_topic_index_matches_json_schema():
     validate_artifact("topic_index", topic)
 
 
+def test_topic_index_schema_covers_marts_complete_and_legacy():
+    """marts: una voce con table/primary_key e una senza i campi nuovi validano."""
+    registry = {
+        "schema_version": 2,
+        "repo": "repo1",
+        "gcs": {"clean": "year", "prefix": "demo/"},
+        "datasets": [
+            {
+                "slug": "demo",
+                "name": "Demo",
+                "source_id": "demo",
+                "period": {"start": 2020, "end": 2024},
+                "mart_refs": ["demo__mart_completo", "demo__mart_legacy"],
+            }
+        ],
+        "marts": [
+            {
+                "slug": "demo__mart_completo",
+                "dataset": "demo",
+                "table": "mart_completo",
+                "layout": "year",
+                "year": 2024,
+                "primary_key": ["anno", "regione"],
+            },
+            {
+                "slug": "demo__mart_legacy",
+                "dataset": "demo",
+                "table": "mart_legacy",
+                "layout": "flat",
+            },
+        ],
+    }
+    gh = make_github_mock(raw_files={"registry/registry.json": json.dumps(registry)})
+    topic = _r(_cfg(), gh=gh).render_topic_index()
+
+    completo = topic["marts"]["demo__mart_completo"]
+    assert completo["table"] == "mart_completo"
+    assert completo["primary_key"] == ["anno", "regione"]
+    assert topic["marts"]["demo__mart_legacy"]["table"] == "mart_legacy"
+    assert "primary_key" not in topic["marts"]["demo__mart_legacy"]
+    validate_artifact("topic_index", topic)
+
+    # Artefatto v8 scritto prima di table/primary_key: la voce senza i campi
+    # nuovi deve restare valida (additività dello schema).
+    legacy = json.loads(json.dumps(topic))
+    for slug in ("demo__mart_completo", "demo__mart_legacy"):
+        legacy["marts"][slug] = {
+            k: v for k, v in legacy["marts"][slug].items() if k not in ("table", "primary_key")
+        }
+    validate_artifact("topic_index", legacy)
+
+    # I campi nuovi sono dichiarati nello schema, non solo tollerati: un tipo
+    # sbagliato deve fallire (altrimenti togliere la proprietà dallo schema
+    # non romperebbe la suite).
+    for campo, valore in (("primary_key", "anno"), ("table", 123)):
+        errato = json.loads(json.dumps(topic))
+        errato["marts"]["demo__mart_completo"][campo] = valore
+        with pytest.raises(ValueError, match="does not match its schema"):
+            validate_artifact("topic_index", errato)
+
+
 def test_topic_index_schema_tolerates_old_v8_without_additive_blocks():
     """sources/usage sono additivi: un v8 precedente resta valido."""
     topic = _r(_cfg(), gh=make_github_mock(raw_file=None)).render_topic_index()
