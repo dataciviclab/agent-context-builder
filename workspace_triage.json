@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18T04:12:21.947198",
+  "generated_at": "2026-12-18T12:05:21.234647",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -54,7 +54,7 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 8,
+  "open_prs": 9,
   "prs": [
     {
       "number": 20,
@@ -68,6 +68,13 @@
       "title": "feat(anac-cross): codice IPA della stazione appaltante (#13)",
       "repo": "appalti-pubblici",
       "url": "https://github.com/dataciviclab/appalti-pubblici/pull/19",
+      "category": "other"
+    },
+    {
+      "number": 386,
+      "title": "feat(seo): U-06 PR A \u2014 inventario SEO, canonical, hreflang, sitemap e robots",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/pull/386",
       "category": "other"
     },
     {
@@ -2518,23 +2525,23 @@
     }
   },
   "warnings": [
-    "Many open PRs: 15"
+    "Many open PRs: 16"
   ],
   "radar": {
     "available": true,
-    "generated_at": "2026-12-17T09:44:01.226845+00:00",
-    "probe_date": "2026-12-17",
+    "generated_at": "2026-12-18T09:29:45.909887+00:00",
+    "probe_date": "2026-12-18",
     "sources_total": 45,
-    "green": 41,
+    "green": 42,
     "yellow": 2,
-    "red": 2,
+    "red": 1,
     "persistent_red": 1,
     "sources": [
       {
         "id": "istat_sdmx",
-        "status": "RED",
+        "status": "GREEN",
         "protocol": "sdmx",
-        "http_code": "500",
+        "http_code": "200",
         "note": null,
         "red_streak": 0
       },
@@ -2584,7 +2591,7 @@
         "protocol": "sparql",
         "http_code": "503",
         "note": null,
-        "red_streak": 11
+        "red_streak": 12
       },
       {
         "id": "dati_senato",
@@ -2893,14 +2900,6 @@
     ],
     "unhealthy": [
       {
-        "id": "istat_sdmx",
-        "status": "RED",
-        "protocol": "sdmx",
-        "http_code": "500",
-        "note": null,
-        "red_streak": 0
-      },
-      {
         "id": "openbdap",
         "status": "YELLOW",
         "protocol": "ckan",
@@ -2914,7 +2913,7 @@
         "protocol": "sparql",
         "http_code": "503",
         "note": null,
-        "red_streak": 11
+        "red_streak": 12
       },
       {
         "id": "gse",
