@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-19T16:37:08.417462
+**Generated**: 2026-12-19T20:56:44.894759
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -13,7 +13,7 @@ Radar: 45 fonti GREEN 42 · RED 1 · Registry: 44 repo · 568 dataset
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
 - [PR] data-explorer#387: docs(agenti-ai): allinea a 12 tool (join_suggestions, mart)
 - [PR] dataciviclab#468: docs(agenti-ai): allinea a 12 tool (join_suggestions, mart)
-- [PR] dichiarazioni-italia#68: chore(standard): allinea dataset al modello (descrizioni, note, chiavi, validazione)
+- [PR] energia-italia#38: chore(standard): allinea dataset al modello (descrizioni, note, chiavi, occorrenza)
 - [PR] 7 dependabot bump (skipped)
 - [Fonte] aci: missing_data → verify used items
 - [Fonte] adm_opendata: inventory change → review inventory changes
