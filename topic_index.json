@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-19T11:34:59.309589",
+  "generated_at": "2026-12-19T16:37:08.417462",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -326,7 +326,7 @@
         "dataciviclab_composite",
         "oecd"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-19"
     },
     "open-aci": {
       "description": "Parco auto italiano aperto: immatricolazioni, radiazioni, stock e usato ACI.",
@@ -388,7 +388,7 @@
         "conto_annuale",
         "dataciviclab_composite"
       ],
-      "updated_at": "2026-11-25"
+      "updated_at": "2026-12-19"
     },
     "open-elezioni": {
       "description": "Elezioni italiane e amministratori locali: risultati Eligendo e DAIT, con codici territoriali SUT. Parquet aperti e interrogabili.",
@@ -402,7 +402,7 @@
         "dait_sut",
         "eligendo"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-19"
     },
     "open-inps": {
       "description": "20 dataset INPS aperti: pensioni, mercato del lavoro, welfare (NASpI, RdC/PdC, DIS-COLL) in parquet, con compose e dashboard.",
@@ -580,7 +580,7 @@
         "dataciviclab_composite",
         "ispra_linked_data"
       ],
-      "updated_at": "2026-12-07"
+      "updated_at": "2026-12-19"
     },
     "rna-aiuti-stato": {
       "description": "17 milioni di aiuti pubblici alle imprese italiane \u2014 il Registro Nazionale Aiuti di Stato aperto e interrogabile.",
@@ -4598,9 +4598,9 @@
           "internazionale",
           "compose"
         ],
-        "category": "benchmark",
+        "category": "economia",
         "last_run": {
-          "at": "2026-12-02T01:32:42.008610+00:00",
+          "at": "2026-12-19T13:35:59.366878+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -4869,10 +4869,138 @@
         ],
         "category": "pa",
         "last_run": {
-          "at": "2026-11-25T09:26:57.362301+00:00",
+          "at": "2026-12-19T12:18:38.395116+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
+        "columns": [
+          {
+            "name": "anno",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "year"
+          },
+          {
+            "name": "codi_comparto",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "desc_comparto",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "tot_dipendenti",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "pct_donne",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "enti_personale",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "tot_spesa_milioni",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "spesa_per_dipendente_k",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "pct_part_time",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "tot_part_time",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "tot_assenze",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "assenze_per_dipendente",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "pct_assenze_donne",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "avg_stipendio",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "avg_tredicesima",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "avg_straordinario",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "avg_indennita",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "avg_accessorie",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "tot_comandati",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "contrattazione_importo",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "tot_flessibili",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "tot_passaggi",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "tot_modalita",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "dist_uomini",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "dist_donne",
+            "type": "DOUBLE",
+            "role": "metric"
+          }
+        ],
         "mart_refs": [
           "contorno_comparti__mart_contorno_comparti",
           "contorno_comparti__mart_contorno_italia"
@@ -6664,7 +6792,7 @@
         },
         "clean_rows": 140,
         "last_run": {
-          "at": "2026-12-07T17:05:59.313280+00:00",
+          "at": "2026-12-19T12:11:02.236022+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -6967,7 +7095,7 @@
         },
         "clean_rows": 54362,
         "last_run": {
-          "at": "2026-12-07T17:05:56.166527+00:00",
+          "at": "2026-12-19T12:10:59.131032+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -44969,6 +45097,7 @@
         },
         "registry_source": "oecd-benchmark",
         "published": false,
+        "description": "Emissioni di inquinanti atmosferici per paese e area OECD (1990-2024): tonnellate per inquinante, misura e unit\u00e0, con aggregazioni della fonte.",
         "tags": [
           "ambiente",
           "emissioni",
@@ -44982,7 +45111,7 @@
         },
         "clean_rows": 193058,
         "last_run": {
-          "at": "2026-12-02T00:48:45.988110+00:00",
+          "at": "2026-12-19T13:26:35.636515+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45060,18 +45189,19 @@
         },
         "registry_source": "oecd-benchmark",
         "published": false,
+        "description": "Livello di istruzione raggiunto dalla popolazione per regione TL2 e paese (OECD Education at a Glance, 2000-2025): distribuzioni per et\u00e0, sesso, livello territoriale e misura.",
         "tags": [
           "educazione",
           "istruzione",
           "oecd"
         ],
-        "category": "educazione",
+        "category": "istruzione",
         "partitions": {
           "2026": 328485
         },
         "clean_rows": 328485,
         "last_run": {
-          "at": "2026-12-02T00:47:31.810456+00:00",
+          "at": "2026-12-19T13:25:11.362898+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45200,6 +45330,7 @@
         },
         "registry_source": "oecd-benchmark",
         "published": false,
+        "description": "Risorse forestali per paese (1950-2024): superficie, volume di legname e indicatori correlati per paese e unit\u00e0.",
         "tags": [
           "ambiente",
           "foreste",
@@ -45212,7 +45343,7 @@
         },
         "clean_rows": 4285,
         "last_run": {
-          "at": "2026-12-02T00:48:55.750651+00:00",
+          "at": "2026-12-19T13:26:45.747319+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45286,6 +45417,7 @@
         },
         "registry_source": "oecd-benchmark",
         "published": false,
+        "description": "PIL e valore aggiunto per area funzionale urbana (FUA) in Europa (2000-2023): indicatori economici per citt\u00e0, misura e livello.",
         "tags": [
           "economia",
           "pil",
@@ -45300,7 +45432,7 @@
         },
         "clean_rows": 57331,
         "last_run": {
-          "at": "2026-12-02T00:49:03.454680+00:00",
+          "at": "2026-12-19T13:26:50.674225+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45383,6 +45515,7 @@
         },
         "registry_source": "oecd-benchmark",
         "published": false,
+        "description": "Emissioni di gas serra per area funzionale urbana (FUA) nel mondo (1990-2024): CO\u2082 equivalente per citt\u00e0, inquinante e livello.",
         "tags": [
           "ambiente",
           "emissioni",
@@ -45397,7 +45530,7 @@
         },
         "clean_rows": 1592640,
         "last_run": {
-          "at": "2026-12-02T00:49:21.646576+00:00",
+          "at": "2026-12-19T13:26:55.975832+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45480,6 +45613,7 @@
         },
         "registry_source": "oecd-benchmark",
         "published": false,
+        "description": "Indicatori della transizione verde per paese (1990-2024): emissioni, energia, innovazione e ambiente per area OECD e misura.",
         "tags": [
           "ambiente",
           "transizione-verde",
@@ -45492,7 +45626,7 @@
         },
         "clean_rows": 46264,
         "last_run": {
-          "at": "2026-12-02T00:48:59.360994+00:00",
+          "at": "2026-12-19T13:26:47.582416+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45566,18 +45700,19 @@
         },
         "registry_source": "oecd-benchmark",
         "published": false,
+        "description": "Spesa sanitaria per paese (1970-2025, 8 economie OCSE): quota di PIL e USD PPP per funzione, regime di finanziamento, erogatore e misura.",
         "tags": [
           "salute",
           "spesa-sanitaria",
           "oecd"
         ],
-        "category": "salute",
+        "category": "sanita",
         "partitions": {
           "2026": 2466028
         },
         "clean_rows": 2466028,
         "last_run": {
-          "at": "2026-12-02T00:58:28.644055+00:00",
+          "at": "2026-12-19T13:28:02.657795+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45736,6 +45871,7 @@
         },
         "registry_source": "oecd-benchmark",
         "published": false,
+        "description": "PIL e valore aggiunto regionale (TL2/TL3) per paese (1980-2025): valori correnti/reali in USD PPP per attivit\u00e0, prezzi e unit\u00e0.",
         "tags": [
           "economia",
           "pil",
@@ -45748,7 +45884,7 @@
         },
         "clean_rows": 966741,
         "last_run": {
-          "at": "2026-12-02T01:14:10.685595+00:00",
+          "at": "2026-12-19T13:31:54.686803+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45869,11 +46005,11 @@
         ],
         "category": "economia",
         "partitions": {
-          "2026": 4669
+          "2026": 4675
         },
-        "clean_rows": 4669,
+        "clean_rows": 4675,
         "last_run": {
-          "at": "2026-12-02T01:14:47.887769+00:00",
+          "at": "2026-12-19T13:32:39.494691+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45959,6 +46095,7 @@
         },
         "registry_source": "oecd-benchmark",
         "published": false,
+        "description": "Entrate fiscali in % del PIL per paese (1965-2022, settore S13): composizione per categoria di entrata, settore e misura.",
         "tags": [
           "fisco",
           "entrate",
@@ -45971,7 +46108,7 @@
         },
         "clean_rows": 1496211,
         "last_run": {
-          "at": "2026-12-02T01:14:52.741505+00:00",
+          "at": "2026-12-19T13:32:41.558455+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -46075,6 +46212,7 @@
         },
         "registry_source": "oecd-benchmark",
         "published": false,
+        "description": "Cuneo fiscale e salario netto per paese (2000-2025): imposte e contributi sul costo del lavoro per tipo di famiglia, reddito e stato civile.",
         "tags": [
           "fisco",
           "cuneo-fiscale",
@@ -46087,7 +46225,7 @@
         },
         "clean_rows": 123968,
         "last_run": {
-          "at": "2026-12-02T01:32:21.623065+00:00",
+          "at": "2026-12-19T13:35:23.552313+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -46206,6 +46344,7 @@
         },
         "registry_source": "oecd-benchmark",
         "published": false,
+        "description": "Tasso di disoccupazione per paese (1953-2026): serie mensili per sesso, et\u00e0, attivit\u00e0 e misura; media annuale nei mart.",
         "tags": [
           "lavoro",
           "disoccupazione",
@@ -46213,11 +46352,11 @@
         ],
         "category": "economia",
         "partitions": {
-          "2026": 323721
+          "2026": 324403
         },
-        "clean_rows": 323721,
+        "clean_rows": 324403,
         "last_run": {
-          "at": "2026-12-02T01:32:27.859785+00:00",
+          "at": "2026-12-19T13:35:30.101484+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -50856,7 +50995,7 @@
         },
         "registry_source": "open-conto-annuale",
         "published": false,
-        "description": "Distribuzione per fascia di anzianit\u00e0 di servizio del personale delle PA italiane (2020-2024), arricchita con anagrafica enti, comparti e qualifiche.",
+        "description": "Distribuzione per fascia di anzianit\u00e0 di servizio del personale delle PA italiane (2011-2024), arricchita con anagrafica enti, comparti e qualifiche.",
         "tags": [
           "pa",
           "conto-annuale",
@@ -50882,7 +51021,7 @@
         },
         "clean_rows": 3039288,
         "last_run": {
-          "at": "2026-11-25T09:25:17.845679+00:00",
+          "at": "2026-12-19T12:16:29.712019+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -51003,6 +51142,11 @@
             "name": "desc_qualifica",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -51022,7 +51166,7 @@
         },
         "registry_source": "open-conto-annuale",
         "published": false,
-        "description": "Giornate di assenza per causale del personale delle PA italiane (2020-2024), arricchite con anagrafica enti, comparti, qualifiche e tipologie di causale.",
+        "description": "Giornate di assenza per causale del personale delle PA italiane (2011-2024), arricchite con anagrafica enti, comparti, qualifiche e tipologie di causale.",
         "tags": [
           "pa",
           "conto-annuale",
@@ -51048,7 +51192,7 @@
         },
         "clean_rows": 4338580,
         "last_run": {
-          "at": "2026-11-25T09:23:50.079440+00:00",
+          "at": "2026-12-19T12:14:36.722312+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -51184,6 +51328,11 @@
             "name": "descrizione_causale",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -51217,7 +51366,7 @@
         },
         "clean_rows": 29,
         "last_run": {
-          "at": "2026-11-25T09:23:27.179782+00:00",
+          "at": "2026-12-19T12:14:08.805039+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -51283,7 +51432,7 @@
         },
         "clean_rows": 47,
         "last_run": {
-          "at": "2026-11-25T09:23:24.959544+00:00",
+          "at": "2026-12-19T12:14:05.946389+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -51359,7 +51508,7 @@
         },
         "clean_rows": 12843,
         "last_run": {
-          "at": "2026-11-25T09:23:24.007950+00:00",
+          "at": "2026-12-19T12:14:04.763826+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -51436,7 +51585,7 @@
         },
         "clean_rows": 304,
         "last_run": {
-          "at": "2026-11-25T09:23:30.225673+00:00",
+          "at": "2026-12-19T12:14:12.670098+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -51522,7 +51671,7 @@
         },
         "clean_rows": 1465,
         "last_run": {
-          "at": "2026-11-25T09:23:25.660374+00:00",
+          "at": "2026-12-19T12:14:06.894068+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -51599,11 +51748,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2024": 7901
+          "2024": 7892
         },
-        "clean_rows": 7901,
+        "clean_rows": 7892,
         "last_run": {
-          "at": "2026-11-25T09:23:27.863635+00:00",
+          "at": "2026-12-19T12:14:09.680678+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -51686,7 +51835,7 @@
         },
         "clean_rows": 6,
         "last_run": {
-          "at": "2026-11-25T09:23:28.748199+00:00",
+          "at": "2026-12-19T12:14:10.802263+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -51742,7 +51891,7 @@
         },
         "clean_rows": 1485,
         "last_run": {
-          "at": "2026-11-25T09:23:29.451876+00:00",
+          "at": "2026-12-19T12:14:11.671927+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -51818,7 +51967,7 @@
         },
         "clean_rows": 178,
         "last_run": {
-          "at": "2026-11-25T09:23:26.481707+00:00",
+          "at": "2026-12-19T12:14:07.925705+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -51875,7 +52024,7 @@
         },
         "registry_source": "open-conto-annuale",
         "published": false,
-        "description": "Personale comandato, distaccato o fuori ruolo nelle PA italiane (2020-2024), arricchito con anagrafica enti e comparti.",
+        "description": "Personale comandato, distaccato o fuori ruolo nelle PA italiane (2011-2024), arricchito con anagrafica enti e comparti.",
         "tags": [
           "pa",
           "conto-annuale",
@@ -51901,8 +52050,8 @@
         },
         "clean_rows": 265137,
         "last_run": {
-          "at": "2026-11-25T09:25:43.258612+00:00",
-          "year": 2023,
+          "at": "2026-12-19T12:17:03.086809+00:00",
+          "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
@@ -51981,6 +52130,11 @@
             "name": "desc_comparto",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -52000,7 +52154,7 @@
         },
         "registry_source": "open-conto-annuale",
         "published": false,
-        "description": "Importi retributivi per voce di spesa e qualifica del personale delle PA italiane (2020-2024), arricchiti con anagrafica enti, comparti, qualifiche e voci di spesa.",
+        "description": "Importi retributivi per voce di spesa e qualifica del personale delle PA italiane (2011-2024), arricchiti con anagrafica enti, comparti, qualifiche e voci di spesa.",
         "tags": [
           "pa",
           "conto-annuale",
@@ -52027,7 +52181,7 @@
         },
         "clean_rows": 12847967,
         "last_run": {
-          "at": "2026-11-25T09:24:27.118286+00:00",
+          "at": "2026-12-19T12:15:24.848747+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -52158,6 +52312,11 @@
             "name": "flag_segno",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -52178,7 +52337,7 @@
         },
         "registry_source": "open-conto-annuale",
         "published": false,
-        "description": "Spese di contrattazione integrativa delle PA italiane (2020-2024), arricchite con anagrafica enti e comparti.",
+        "description": "Spese di contrattazione integrativa delle PA italiane (2011-2024), arricchite con anagrafica enti e comparti.",
         "tags": [
           "pa",
           "conto-annuale",
@@ -52204,7 +52363,7 @@
         },
         "clean_rows": 2190729,
         "last_run": {
-          "at": "2026-11-25T09:25:57.436146+00:00",
+          "at": "2026-12-19T12:17:20.918171+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -52285,6 +52444,11 @@
             "name": "desc_comparto",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -52304,7 +52468,7 @@
         },
         "registry_source": "open-conto-annuale",
         "published": false,
-        "description": "Costo del lavoro del personale delle PA italiane per voce di spesa (2020-2024), arricchito con anagrafica enti, comparti e voci di spesa.",
+        "description": "Costo del lavoro del personale delle PA italiane per voce di spesa (2011-2024), arricchito con anagrafica enti, comparti e voci di spesa.",
         "tags": [
           "pa",
           "conto-annuale",
@@ -52331,7 +52495,7 @@
         },
         "clean_rows": 3418374,
         "last_run": {
-          "at": "2026-11-25T09:24:43.747451+00:00",
+          "at": "2026-12-19T12:15:45.533992+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -52451,7 +52615,7 @@
         },
         "registry_source": "open-conto-annuale",
         "published": false,
-        "description": "Distribuzione geografica per regione del personale delle PA italiane (2020-2024), arricchita con anagrafica enti e comparti.",
+        "description": "Distribuzione geografica per regione del personale delle PA italiane (2011-2024), arricchita con anagrafica enti e comparti.",
         "tags": [
           "pa",
           "conto-annuale",
@@ -52478,7 +52642,7 @@
         },
         "clean_rows": 1571269,
         "last_run": {
-          "at": "2026-11-25T09:26:25.663233+00:00",
+          "at": "2026-12-19T12:17:56.687821+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -52574,7 +52738,7 @@
         },
         "registry_source": "open-conto-annuale",
         "published": false,
-        "description": "Lavoratori flessibili delle PA italiane per tipologia di contratto (2020-2024), arricchiti con anagrafica enti e comparti.",
+        "description": "Lavoratori flessibili delle PA italiane per tipologia di contratto (2011-2024), arricchiti con anagrafica enti e comparti.",
         "tags": [
           "pa",
           "conto-annuale",
@@ -52600,7 +52764,7 @@
         },
         "clean_rows": 168816,
         "last_run": {
-          "at": "2026-11-25T09:26:06.151536+00:00",
+          "at": "2026-12-19T12:17:32.393697+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -52719,7 +52883,7 @@
         },
         "registry_source": "open-conto-annuale",
         "published": false,
-        "description": "Modalit\u00e0 di lavoro flessibile (telelavoro, lavoro agile, coworking, turnazione) nelle PA italiane (2021-2024), arricchite con anagrafica enti e comparti.",
+        "description": "Modalit\u00e0 di lavoro flessibile (telelavoro, lavoro agile, coworking, turnazione) nelle PA italiane (2011-2024), arricchite con anagrafica enti e comparti.",
         "tags": [
           "pa",
           "conto-annuale",
@@ -52746,7 +52910,7 @@
         },
         "clean_rows": 107379,
         "last_run": {
-          "at": "2026-11-25T09:26:42.398821+00:00",
+          "at": "2026-12-19T12:18:18.378534+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -52846,6 +53010,11 @@
             "name": "desc_comparto",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -52865,7 +53034,7 @@
         },
         "registry_source": "open-conto-annuale",
         "published": false,
-        "description": "Occupazione del personale delle PA italiane per regime orario (tempo pieno, part-time) e genere (2020-2024), arricchita con anagrafica enti e comparti.",
+        "description": "Occupazione del personale delle PA italiane per regime orario (tempo pieno, part-time) e genere (2011-2024), arricchita con anagrafica enti e comparti.",
         "tags": [
           "pa",
           "conto-annuale",
@@ -52893,7 +53062,7 @@
         },
         "clean_rows": 1377766,
         "last_run": {
-          "at": "2026-11-25T09:26:56.133304+00:00",
+          "at": "2026-12-19T12:18:35.573714+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -52983,6 +53152,11 @@
             "name": "desc_comparto",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -53002,7 +53176,7 @@
         },
         "registry_source": "open-conto-annuale",
         "published": false,
-        "description": "Passaggi di qualifica e categoria del personale delle PA italiane (2020-2024), arricchiti con anagrafica enti e comparti.",
+        "description": "Passaggi di qualifica e categoria del personale delle PA italiane (2011-2024), arricchiti con anagrafica enti e comparti.",
         "tags": [
           "pa",
           "conto-annuale",
@@ -53028,8 +53202,8 @@
         },
         "clean_rows": 216488,
         "last_run": {
-          "at": "2026-11-25T09:26:13.126299+00:00",
-          "year": 2023,
+          "at": "2026-12-19T12:17:42.349225+00:00",
+          "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
@@ -53134,6 +53308,11 @@
             "name": "desc_contratto",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -53153,7 +53332,7 @@
         },
         "registry_source": "open-conto-annuale",
         "published": false,
-        "description": "Distribuzione per fascia di et\u00e0 del personale delle PA italiane (2020-2024), arricchita con anagrafica enti, comparti e qualifiche.",
+        "description": "Distribuzione per fascia di et\u00e0 del personale delle PA italiane (2011-2024), arricchita con anagrafica enti, comparti e qualifiche.",
         "tags": [
           "pa",
           "conto-annuale",
@@ -53180,7 +53359,7 @@
         },
         "clean_rows": 3251711,
         "last_run": {
-          "at": "2026-11-25T09:25:01.723314+00:00",
+          "at": "2026-12-19T12:16:08.173590+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -53306,6 +53485,11 @@
             "name": "desc_qualifica",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -53326,7 +53510,7 @@
         },
         "registry_source": "open-conto-annuale",
         "published": false,
-        "description": "Retribuzione media per componente stipendiale del personale delle PA italiane (2020-2024), arricchita con anagrafica enti e comparti.",
+        "description": "Retribuzione media per componente stipendiale del personale delle PA italiane (2011-2024), arricchita con anagrafica enti e comparti.",
         "tags": [
           "pa",
           "conto-annuale",
@@ -53352,8 +53536,8 @@
         },
         "clean_rows": 478991,
         "last_run": {
-          "at": "2026-11-25T09:26:34.349329+00:00",
-          "year": 2023,
+          "at": "2026-12-19T12:18:08.402849+00:00",
+          "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
@@ -53456,7 +53640,7 @@
         },
         "registry_source": "open-conto-annuale",
         "published": false,
-        "description": "Titoli di studio del personale delle PA italiane (2020-2024), arricchiti con anagrafica enti, comparti e qualifiche.",
+        "description": "Titoli di studio del personale delle PA italiane (2011-2024), arricchiti con anagrafica enti, comparti e qualifiche.",
         "tags": [
           "pa",
           "conto-annuale",
@@ -53482,7 +53666,7 @@
         },
         "clean_rows": 2060521,
         "last_run": {
-          "at": "2026-11-25T09:25:32.556243+00:00",
+          "at": "2026-12-19T12:16:47.792133+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -53624,6 +53808,7 @@
         },
         "registry_source": "open-elezioni",
         "published": false,
+        "description": "Amministratori locali in carica (snapshot corrente 2026): sindaci, consiglieri, assessori comunali, provinciali e regionali con ente, carica, dati anagrafici, lista e dati elettorali (DAIT).",
         "tags": [
           "politica",
           "dait",
@@ -53782,6 +53967,11 @@
             "name": "match_sut",
             "type": "BOOLEAN",
             "role": "dimension"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -53802,6 +53992,7 @@
         },
         "registry_source": "open-elezioni",
         "published": false,
+        "description": "Serie storica degli amministratori locali dal 1986 al 2025 (snapshot 31/12): cariche comunali, provinciali e regionali con anagrafica, lista, date di carica e dati elettorali (DAIT).",
         "tags": [
           "politica",
           "dait",
@@ -54009,6 +54200,11 @@
             "name": "professione",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -54029,6 +54225,7 @@
         },
         "registry_source": "open-elezioni",
         "published": true,
+        "description": "Elezioni comunali italiane 1964-2026: voti e seggi per lista e preferenze per candidato nei comuni e turni di ballottaggio (Eligendo DAIT).",
         "tags": [
           "politica",
           "elezioni"
@@ -54189,6 +54386,11 @@
             "name": "match_sut",
             "type": "BOOLEAN",
             "role": "dimension"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -54206,6 +54408,7 @@
         },
         "registry_source": "open-elezioni",
         "published": true,
+        "description": "Elezioni europee 1979-2024: voti per lista, elettori, votanti e schede per circoscrizione e comune (Eligendo DAIT).",
         "tags": [
           "politica",
           "elezioni",
@@ -54328,6 +54531,7 @@
         },
         "registry_source": "open-elezioni",
         "published": true,
+        "description": "Elezioni politiche 1948-2022: voti Camera e Senato per lista, collegio e comune, preferenze candidati e affluenza (Eligendo DAIT).",
         "tags": [
           "politica",
           "elezioni",
@@ -54477,6 +54681,11 @@
             "name": "match_sut",
             "type": "BOOLEAN",
             "role": "dimension"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -54497,6 +54706,7 @@
         },
         "registry_source": "open-elezioni",
         "published": false,
+        "description": "Elezioni provinciali 2004-2011: voti per lista e candidato nei collegi provinciali, con elettori, votanti e schede (Eligendo DAIT).",
         "tags": [
           "politica",
           "elezioni",
@@ -54641,6 +54851,7 @@
         },
         "registry_source": "open-elezioni",
         "published": true,
+        "description": "Referendum abrogativi e costituzionali 1974-2026: elettori, votanti, voti s\u00ec/no, schede e affluenza per quesito e comune/regione (Eligendo DAIT).",
         "tags": [
           "politica",
           "elezioni",
@@ -54779,6 +54990,11 @@
             "name": "match_sut",
             "type": "BOOLEAN",
             "role": "dimension"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -54797,6 +55013,7 @@
         },
         "registry_source": "open-elezioni",
         "published": true,
+        "description": "Elezioni regionali 1970-2025: voti per lista e preferenze per candidato nelle regioni, province e comuni, con elettori e votanti (Eligendo DAIT).",
         "tags": [
           "politica",
           "elezioni"
@@ -55663,6 +55880,7 @@
         },
         "registry_source": "rifiuti-urbani",
         "published": false,
+        "description": "Rifiuti speciali esportati dall'Italia verso l'estero per regione di origine e paese di destinazione (ISPRA, 2018-2024), con totale nazionale e quota percentuale.",
         "tags": [
           "ambiente",
           "ispra",
@@ -55680,7 +55898,7 @@
         },
         "clean_rows": 608,
         "last_run": {
-          "at": "2026-12-07T17:05:20.852239+00:00",
+          "at": "2026-12-19T12:10:23.061138+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -55761,8 +55979,8 @@
         },
         "clean_rows": 1932,
         "last_run": {
-          "at": "2026-12-07T17:05:23.000681+00:00",
-          "year": 2024,
+          "at": "2026-12-19T12:10:25.076916+00:00",
+          "year": 2023,
           "status": "SUCCESS"
         },
         "location": {
@@ -55847,8 +56065,8 @@
         },
         "clean_rows": 15939,
         "last_run": {
-          "at": "2026-12-07T17:05:26.190950+00:00",
-          "year": 2024,
+          "at": "2026-12-19T12:10:28.107631+00:00",
+          "year": 2022,
           "status": "SUCCESS"
         },
         "location": {
@@ -55928,7 +56146,7 @@
         },
         "clean_rows": 304,
         "last_run": {
-          "at": "2026-12-07T17:05:28.331406+00:00",
+          "at": "2026-12-19T12:10:30.755341+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -56015,7 +56233,7 @@
         },
         "clean_rows": 1246,
         "last_run": {
-          "at": "2026-12-07T17:05:30.155726+00:00",
+          "at": "2026-12-19T12:10:32.590840+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -56082,6 +56300,7 @@
         },
         "registry_source": "rifiuti-urbani",
         "published": false,
+        "description": "Rifiuti speciali importati dall'estero verso l'Italia per regione di destinazione e paese di origine (ISPRA, 2018-2024), con totale nazionale e quota percentuale.",
         "tags": [
           "ambiente",
           "ispra",
@@ -56099,8 +56318,8 @@
         },
         "clean_rows": 963,
         "last_run": {
-          "at": "2026-12-07T17:05:32.281177+00:00",
-          "year": 2024,
+          "at": "2026-12-19T12:10:34.581071+00:00",
+          "year": 2023,
           "status": "SUCCESS"
         },
         "location": {
@@ -56184,8 +56403,8 @@
         },
         "clean_rows": 13776,
         "last_run": {
-          "at": "2026-12-07T17:05:35.008506+00:00",
-          "year": 2021,
+          "at": "2026-12-19T12:10:38.215369+00:00",
+          "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
@@ -56280,8 +56499,8 @@
         },
         "clean_rows": 231,
         "last_run": {
-          "at": "2026-12-07T17:05:38.424375+00:00",
-          "year": 2023,
+          "at": "2026-12-19T12:10:41.036026+00:00",
+          "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
@@ -56352,6 +56571,7 @@
         },
         "registry_source": "rifiuti-urbani",
         "published": true,
+        "description": "Rifiuti urbani e raccolta differenziata a livello comunale (ISPRA Catasto Rifiuti, 2010-2024): quantit\u00e0 per frazione, totale RU/RD, popolazione e % RD, con comuni e aggregazioni.",
         "tags": [
           "ambiente",
           "rifiuti"
@@ -56376,7 +56596,7 @@
         },
         "clean_rows": 115275,
         "last_run": {
-          "at": "2026-12-07T17:05:06.527626+00:00",
+          "at": "2026-12-19T12:10:09.090404+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -56549,6 +56769,7 @@
         },
         "registry_source": "rifiuti-urbani",
         "published": false,
+        "description": "Costi del servizio di gestione dei rifiuti urbani in centesimi di euro per kg (ISPRA/ARERA, 2018-2024): voci CRT, CRD, CSL, CC, CK e costo totale per comune.",
         "tags": [
           "ambiente",
           "ispra",
@@ -56568,8 +56789,8 @@
         },
         "clean_rows": 36781,
         "last_run": {
-          "at": "2026-12-07T17:05:14.364879+00:00",
-          "year": 2023,
+          "at": "2026-12-19T12:10:17.087467+00:00",
+          "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
@@ -56657,6 +56878,7 @@
         },
         "registry_source": "rifiuti-urbani",
         "published": false,
+        "description": "Costi del servizio di gestione dei rifiuti urbani in euro per abitante (ISPRA/ARERA, 2018-2024): voci CRT, CTS, CRD, CTR, CSL, CC, CK e costo totale pro capite per comune.",
         "tags": [
           "ambiente",
           "ispra",
@@ -56676,8 +56898,8 @@
         },
         "clean_rows": 36781,
         "last_run": {
-          "at": "2026-12-07T17:05:18.756739+00:00",
-          "year": 2024,
+          "at": "2026-12-19T12:10:20.040155+00:00",
+          "year": 2022,
           "status": "SUCCESS"
         },
         "location": {
@@ -56775,6 +56997,7 @@
         },
         "registry_source": "rifiuti-urbani",
         "published": false,
+        "description": "Rifiuti urbani esportati dall'Italia verso l'estero per regione di origine e paese di destinazione (ISPRA, 2018-2024), con totale nazionale e quota percentuale.",
         "tags": [
           "ambiente",
           "ispra",
@@ -56792,8 +57015,8 @@
         },
         "clean_rows": 394,
         "last_run": {
-          "at": "2026-12-07T17:05:40.670664+00:00",
-          "year": 2024,
+          "at": "2026-12-19T12:10:43.002905+00:00",
+          "year": 2023,
           "status": "SUCCESS"
         },
         "location": {
@@ -56854,6 +57077,7 @@
         },
         "registry_source": "rifiuti-urbani",
         "published": false,
+        "description": "Flussi di rifiuti urbani movimentati fuori regione per tipo di flusso e regione (ISPRA, 2018-2024): frazione organica, incenerimento e discarica.",
         "tags": [
           "ambiente",
           "ispra",
@@ -56872,8 +57096,8 @@
         },
         "clean_rows": 399,
         "last_run": {
-          "at": "2026-12-07T17:05:42.448410+00:00",
-          "year": 2023,
+          "at": "2026-12-19T12:10:45.258523+00:00",
+          "year": 2022,
           "status": "SUCCESS"
         },
         "location": {
@@ -56948,8 +57172,8 @@
         },
         "clean_rows": 273,
         "last_run": {
-          "at": "2026-12-07T17:05:44.941836+00:00",
-          "year": 2024,
+          "at": "2026-12-19T12:10:47.531774+00:00",
+          "year": 2021,
           "status": "SUCCESS"
         },
         "location": {
@@ -57049,7 +57273,7 @@
         },
         "clean_rows": 6010,
         "last_run": {
-          "at": "2026-12-07T17:05:48.190265+00:00",
+          "at": "2026-12-19T12:10:51.229543+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -57163,8 +57387,8 @@
         },
         "clean_rows": 1055,
         "last_run": {
-          "at": "2026-12-07T17:05:50.384635+00:00",
-          "year": 2021,
+          "at": "2026-12-19T12:10:53.108527+00:00",
+          "year": 2019,
           "status": "SUCCESS"
         },
         "location": {
@@ -57240,6 +57464,7 @@
         },
         "registry_source": "rifiuti-urbani",
         "published": false,
+        "description": "Rifiuti urbani importati dall'estero verso l'Italia per regione di destinazione e paese di origine (ISPRA, 2018-2024), con totale nazionale e quota percentuale.",
         "tags": [
           "ambiente",
           "ispra",
@@ -57257,7 +57482,7 @@
         },
         "clean_rows": 518,
         "last_run": {
-          "at": "2026-12-07T17:05:52.922022+00:00",
+          "at": "2026-12-19T12:10:55.993165+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -80341,6 +80566,11 @@
       "dataset": "ca_anag_causali_seed",
       "layout": "year",
       "table": "ca_anag_causali_seed",
+      "primary_key": [
+        "anno",
+        "codice_tipo_causale",
+        "codice_causale"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/conto-annuale/ca_anag_causali_seed/2024/ca_anag_causali_seed.parquet",
@@ -80351,6 +80581,10 @@
       "dataset": "ca_anag_comparti_seed",
       "layout": "year",
       "table": "ca_anag_comparti_seed",
+      "primary_key": [
+        "anno",
+        "codi_contratto"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/conto-annuale/ca_anag_comparti_seed/2024/ca_anag_comparti_seed.parquet",
@@ -80361,6 +80595,10 @@
       "dataset": "ca_anag_enti_seed",
       "layout": "year",
       "table": "ca_anag_enti_seed",
+      "primary_key": [
+        "anno",
+        "codi_istituzione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/conto-annuale/ca_anag_enti_seed/2024/ca_anag_enti_seed.parquet",
@@ -80371,6 +80609,14 @@
       "dataset": "ca_anag_fondi_seed",
       "layout": "year",
       "table": "ca_anag_fondi_seed",
+      "primary_key": [
+        "anno",
+        "codi_contratto",
+        "codi_macrocategoria",
+        "codi_fondo",
+        "codi_natura",
+        "codi_tipo_voce_spesa"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/conto-annuale/ca_anag_fondi_seed/2024/ca_anag_fondi_seed.parquet",
@@ -80381,6 +80627,12 @@
       "dataset": "ca_anag_qualifiche_seed",
       "layout": "year",
       "table": "ca_anag_qualifiche_seed",
+      "primary_key": [
+        "anno",
+        "codi_contratto",
+        "codi_categoria",
+        "codi_qualifica"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/conto-annuale/ca_anag_qualifiche_seed/2024/ca_anag_qualifiche_seed.parquet",
@@ -80391,6 +80643,10 @@
       "dataset": "ca_anag_territorio_seed",
       "layout": "year",
       "table": "ca_anag_territorio_seed",
+      "primary_key": [
+        "anno",
+        "codi_catastale"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/conto-annuale/ca_anag_territorio_seed/2024/ca_anag_territorio_seed.parquet",
@@ -80401,6 +80657,10 @@
       "dataset": "ca_anag_titoli_studio_seed",
       "layout": "year",
       "table": "ca_anag_titoli_studio_seed",
+      "primary_key": [
+        "anno",
+        "codi_titolo"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/conto-annuale/ca_anag_titoli_studio_seed/2024/ca_anag_titoli_studio_seed.parquet",
@@ -80411,6 +80671,12 @@
       "dataset": "ca_anag_voci_fua_seed",
       "layout": "year",
       "table": "ca_anag_voci_fua_seed",
+      "primary_key": [
+        "anno",
+        "codi_contratto",
+        "codi_tipo_voce_spesa",
+        "codi_voce_spesa"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/conto-annuale/ca_anag_voci_fua_seed/2024/ca_anag_voci_fua_seed.parquet",
@@ -80421,6 +80687,11 @@
       "dataset": "ca_anag_voci_spesa_seed",
       "layout": "year",
       "table": "ca_anag_voci_spesa_seed",
+      "primary_key": [
+        "anno",
+        "codi_tipo_voce_spesa",
+        "codi_voce_spesa"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/conto-annuale/ca_anag_voci_spesa_seed/2024/ca_anag_voci_spesa_seed.parquet",
@@ -81089,6 +81360,15 @@
       "dataset": "elezioni_comunali",
       "layout": "glob",
       "table": "mart_voti_lista_comune",
+      "primary_key": [
+        "data_elezione",
+        "regione",
+        "provincia",
+        "comune",
+        "turno",
+        "candidato",
+        "lista"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-elezioni/elezioni_comunali/*/mart_voti_lista_comune.parquet",
@@ -81113,6 +81393,10 @@
       "dataset": "elezioni_europee",
       "layout": "flat",
       "table": "mart_voti_per_lista",
+      "primary_key": [
+        "anno",
+        "lista"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-elezioni/elezioni_europee/mart_voti_per_lista.parquet",
@@ -81123,6 +81407,11 @@
       "dataset": "elezioni_politiche",
       "layout": "year",
       "table": "mart_candidati",
+      "primary_key": [
+        "data_elezione",
+        "camera_senato",
+        "circoscrizione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-elezioni/elezioni_politiche/2022/mart_candidati.parquet",
@@ -81133,6 +81422,11 @@
       "dataset": "elezioni_politiche",
       "layout": "year",
       "table": "mart_trend",
+      "primary_key": [
+        "anno",
+        "camera_senato",
+        "circoscrizione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-elezioni/elezioni_politiche/2022/mart_trend.parquet",
@@ -81143,6 +81437,15 @@
       "dataset": "elezioni_politiche",
       "layout": "year",
       "table": "mart_voti_elezioni_politiche",
+      "primary_key": [
+        "data_elezione",
+        "camera_senato",
+        "circoscrizione",
+        "provincia",
+        "comune",
+        "lista",
+        "descr_lista"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-elezioni/elezioni_politiche/2022/mart_voti_elezioni_politiche.parquet",
@@ -81153,6 +81456,12 @@
       "dataset": "elezioni_politiche",
       "layout": "year",
       "table": "mart_voti_per_lista",
+      "primary_key": [
+        "anno",
+        "camera_senato",
+        "lista",
+        "descr_lista"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-elezioni/elezioni_politiche/2022/mart_voti_per_lista.parquet",
@@ -81163,6 +81472,15 @@
       "dataset": "elezioni_provinciali",
       "layout": "glob",
       "table": "mart_voti_lista_collegio",
+      "primary_key": [
+        "data_elezione",
+        "regione",
+        "provincia",
+        "collegio",
+        "comune",
+        "lista",
+        "candidato"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-elezioni/elezioni_provinciali/*/mart_voti_lista_collegio.parquet",
@@ -81171,18 +81489,29 @@
     },
     "elezioni_referendum__mart_trend": {
       "dataset": "elezioni_referendum",
-      "layout": "glob",
+      "layout": "flat",
       "table": "mart_trend",
+      "primary_key": [
+        "regione",
+        "anno"
+      ],
       "location": {
         "type": "gcs",
-        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_referendum/*/mart_trend.parquet",
-        "multi_file": true
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_referendum/mart_trend.parquet",
+        "multi_file": false
       }
     },
     "elezioni_referendum__mart_voti_quesito_comune": {
       "dataset": "elezioni_referendum",
       "layout": "glob",
       "table": "mart_voti_quesito_comune",
+      "primary_key": [
+        "data_elezione",
+        "regione",
+        "provincia",
+        "comune",
+        "num_quesito"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-elezioni/elezioni_referendum/*/mart_voti_quesito_comune.parquet",
@@ -81207,6 +81536,10 @@
       "dataset": "elezioni_regionali",
       "layout": "flat",
       "table": "mart_voti_per_lista",
+      "primary_key": [
+        "anno",
+        "lista"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-elezioni/elezioni_regionali/mart_voti_per_lista.parquet",
@@ -81230,6 +81563,10 @@
       "dataset": "sut_collegi_camera_comuni",
       "layout": "year",
       "table": "mart_collegi_comuni",
+      "primary_key": [
+        "comune",
+        "collegio_uninominale"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-elezioni/sut_collegi_camera_comuni/2026/mart_collegi_comuni.parquet",
@@ -81240,6 +81577,10 @@
       "dataset": "sut_collegi_senato_comuni",
       "layout": "year",
       "table": "mart_collegi_comuni",
+      "primary_key": [
+        "comune",
+        "collegio_uninominale"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-elezioni/sut_collegi_senato_comuni/2026/mart_collegi_comuni.parquet",
@@ -85199,7 +85540,7 @@
     },
     "ispra_ru_base__mart_trend": {
       "dataset": "ispra_ru_base",
-      "layout": "glob",
+      "layout": "flat",
       "table": "mart_trend",
       "primary_key": [
         "livello",
@@ -85207,8 +85548,8 @@
       ],
       "location": {
         "type": "gcs",
-        "path": "gs://dataciviclab-mart/rifiuti-urbani/ispra_ru_base/*/mart_trend.parquet",
-        "multi_file": true
+        "path": "gs://dataciviclab-mart/rifiuti-urbani/ispra_ru_base/mart_trend.parquet",
+        "multi_file": false
       }
     },
     "ispra_ru_costi_kg__mart_comuni": {
@@ -87824,6 +88165,7 @@
         "mef_vita_media",
         "mit_opere_incompiute_2020",
         "ocpi_serie_storiche",
+        "oecd_confronto",
         "oecd_fua_economy",
         "oecd_regional_gdp",
         "oecd_share_prices",
@@ -87875,7 +88217,7 @@
         "ted_contract_notices",
         "wb_financial"
       ],
-      "dataset_count": 175
+      "dataset_count": 176
     },
     {
       "slug": "sanita",
@@ -87887,7 +88229,8 @@
       ],
       "repos": [
         "dataset-incubator",
-        "eurostat"
+        "eurostat",
+        "oecd-benchmark"
       ],
       "datasets": [
         "aifa_spesa_consumo",
@@ -87904,13 +88247,14 @@
         "istat_presidi_residenziali",
         "malasanita_compose",
         "mortalita_istat_evitabile",
+        "oecd_health_expenditure",
         "personale_ssn",
         "posti_letto_stabilimento",
         "reparti_ricovero",
         "strutture_asl",
         "strutture_ricovero_asl"
       ],
-      "dataset_count": 19
+      "dataset_count": 20
     },
     {
       "slug": "welfare-lavoro",
@@ -87925,6 +88269,7 @@
         "dataset-incubator",
         "dcl-bologna",
         "eurostat",
+        "oecd-benchmark",
         "open-ccnl",
         "open-inps",
         "open-mim",
@@ -88007,6 +88352,7 @@
         "mur_laureati_voto",
         "mur_personale",
         "mur_personale_ateneo",
+        "oecd_education_attainment",
         "oneri_pensioni_pa",
         "pensioni_pa_dag",
         "personale_scuola",
@@ -88014,7 +88360,7 @@
         "popolazione_quartiere",
         "scuola_base"
       ],
-      "dataset_count": 82
+      "dataset_count": 83
     },
     {
       "slug": "giustizia",
@@ -88385,6 +88731,7 @@
         "mef_vita_media",
         "mit_opere_incompiute_2020",
         "ocpi_serie_storiche",
+        "oecd_confronto",
         "oecd_fua_economy",
         "oecd_regional_gdp",
         "oecd_share_prices",
@@ -88455,6 +88802,7 @@
         "istat_presidi_residenziali",
         "malasanita_compose",
         "mortalita_istat_evitabile",
+        "oecd_health_expenditure",
         "personale_ssn",
         "posti_letto_stabilimento",
         "reparti_ricovero",
@@ -88542,6 +88890,7 @@
         "mur_laureati_voto",
         "mur_personale",
         "mur_personale_ateneo",
+        "oecd_education_attainment",
         "oneri_pensioni_pa",
         "pensioni_pa_dag",
         "personale_scuola",
@@ -92393,6 +92742,7 @@
       "mef_vita_media",
       "mit_opere_incompiute_2020",
       "ocpi_serie_storiche",
+      "oecd_confronto",
       "oecd_fua_economy",
       "oecd_regional_gdp",
       "oecd_share_prices",
@@ -92549,6 +92899,7 @@
       "istat_presidi_residenziali",
       "malasanita_compose",
       "mortalita_istat_evitabile",
+      "oecd_health_expenditure",
       "personale_ssn",
       "posti_letto_stabilimento",
       "reparti_ricovero",
@@ -92732,6 +93083,7 @@
       "mur_laureati_voto",
       "mur_personale",
       "mur_personale_ateneo",
+      "oecd_education_attainment",
       "oneri_pensioni_pa",
       "pensioni_pa_dag",
       "personale_scuola",
@@ -97599,15 +97951,15 @@
         "inquinamento",
         "oecd"
       ],
-      "description": null
+      "description": "Emissioni di inquinanti atmosferici per paese e area OECD (1990-2024): tonnellate per inquinante, misura e unit\u00e0, con aggregazioni della fonte."
     },
     "oecd_confronto": {
       "name": "Oecd Confronto",
       "published": false,
       "source_id": "dataciviclab_composite",
       "registry_source": "oecd-benchmark",
-      "domain": null,
-      "category": "benchmark",
+      "domain": "finanza-pubblica",
+      "category": "economia",
       "tags": [
         "oecd",
         "benchmark",
@@ -97622,14 +97974,14 @@
       "published": false,
       "source_id": "oecd",
       "registry_source": "oecd-benchmark",
-      "domain": null,
-      "category": "educazione",
+      "domain": "welfare-lavoro",
+      "category": "istruzione",
       "tags": [
         "educazione",
         "istruzione",
         "oecd"
       ],
-      "description": null
+      "description": "Livello di istruzione raggiunto dalla popolazione per regione TL2 e paese (OECD Education at a Glance, 2000-2025): distribuzioni per et\u00e0, sesso, livello territoriale e misura."
     },
     "oecd_forest": {
       "name": "Oecd Forest",
@@ -97644,7 +97996,7 @@
         "boschi",
         "oecd"
       ],
-      "description": null
+      "description": "Risorse forestali per paese (1950-2024): superficie, volume di legname e indicatori correlati per paese e unit\u00e0."
     },
     "oecd_fua_economy": {
       "name": "Oecd Fua Economy",
@@ -97661,7 +98013,7 @@
         "fua",
         "oecd"
       ],
-      "description": null
+      "description": "PIL e valore aggiunto per area funzionale urbana (FUA) in Europa (2000-2023): indicatori economici per citt\u00e0, misura e livello."
     },
     "oecd_fua_ghg": {
       "name": "Oecd Fua Ghg",
@@ -97678,7 +98030,7 @@
         "fua",
         "oecd"
       ],
-      "description": null
+      "description": "Emissioni di gas serra per area funzionale urbana (FUA) nel mondo (1990-2024): CO\u2082 equivalente per citt\u00e0, inquinante e livello."
     },
     "oecd_green_transition": {
       "name": "Oecd Green Transition",
@@ -97693,21 +98045,21 @@
         "energie-rinnovabili",
         "oecd"
       ],
-      "description": null
+      "description": "Indicatori della transizione verde per paese (1990-2024): emissioni, energia, innovazione e ambiente per area OECD e misura."
     },
     "oecd_health_expenditure": {
       "name": "Oecd Health Expenditure",
       "published": false,
       "source_id": "oecd",
       "registry_source": "oecd-benchmark",
-      "domain": null,
-      "category": "salute",
+      "domain": "sanita",
+      "category": "sanita",
       "tags": [
         "salute",
         "spesa-sanitaria",
         "oecd"
       ],
-      "description": null
+      "description": "Spesa sanitaria per paese (1970-2025, 8 economie OCSE): quota di PIL e USD PPP per funzione, regime di finanziamento, erogatore e misura."
     },
     "oecd_regional_gdp": {
       "name": "Oecd Regional Gdp",
@@ -97722,7 +98074,7 @@
         "regionale",
         "oecd"
       ],
-      "description": null
+      "description": "PIL e valore aggiunto regionale (TL2/TL3) per paese (1980-2025): valori correnti/reali in USD PPP per attivit\u00e0, prezzi e unit\u00e0."
     },
     "oecd_share_prices": {
       "name": "Oecd Share Prices",
@@ -97755,7 +98107,7 @@
         "tasse",
         "oecd"
       ],
-      "description": null
+      "description": "Entrate fiscali in % del PIL per paese (1965-2022, settore S13): composizione per categoria di entrata, settore e misura."
     },
     "oecd_taxing_wages": {
       "name": "Oecd Taxing Wages",
@@ -97770,7 +98122,7 @@
         "lavoro",
         "oecd"
       ],
-      "description": null
+      "description": "Cuneo fiscale e salario netto per paese (2000-2025): imposte e contributi sul costo del lavoro per tipo di famiglia, reddito e stato civile."
     },
     "oecd_unemployment": {
       "name": "Oecd Unemployment",
@@ -97784,7 +98136,7 @@
         "disoccupazione",
         "oecd"
       ],
-      "description": null
+      "description": "Tasso di disoccupazione per paese (1953-2026): serie mensili per sesso, et\u00e0, attivit\u00e0 e misura; media annuale nei mart."
     },
     "aci_autotrend_mensile": {
       "name": "Aci Autotrend Mensile",
@@ -98392,7 +98744,7 @@
         "anzianita",
         "dipendenti-pubblici"
       ],
-      "description": "Distribuzione per fascia di anzianit\u00e0 di servizio del personale delle PA italiane (2020-2024), arricchita con anagrafica enti, comparti e qualifiche."
+      "description": "Distribuzione per fascia di anzianit\u00e0 di servizio del personale delle PA italiane (2011-2024), arricchita con anagrafica enti, comparti e qualifiche."
     },
     "assenze": {
       "name": "Assenze",
@@ -98407,7 +98759,7 @@
         "assenze",
         "dipendenti-pubblici"
       ],
-      "description": "Giornate di assenza per causale del personale delle PA italiane (2020-2024), arricchite con anagrafica enti, comparti, qualifiche e tipologie di causale."
+      "description": "Giornate di assenza per causale del personale delle PA italiane (2011-2024), arricchite con anagrafica enti, comparti, qualifiche e tipologie di causale."
     },
     "ca_anag_causali_seed": {
       "name": "Ca Anag Causali Seed",
@@ -98566,7 +98918,7 @@
         "comandati",
         "dipendenti-pubblici"
       ],
-      "description": "Personale comandato, distaccato o fuori ruolo nelle PA italiane (2020-2024), arricchito con anagrafica enti e comparti."
+      "description": "Personale comandato, distaccato o fuori ruolo nelle PA italiane (2011-2024), arricchito con anagrafica enti e comparti."
     },
     "composizione_retribuzione": {
       "name": "Composizione Retribuzione",
@@ -98582,7 +98934,7 @@
         "spesa",
         "dipendenti-pubblici"
       ],
-      "description": "Importi retributivi per voce di spesa e qualifica del personale delle PA italiane (2020-2024), arricchiti con anagrafica enti, comparti, qualifiche e voci di spesa."
+      "description": "Importi retributivi per voce di spesa e qualifica del personale delle PA italiane (2011-2024), arricchiti con anagrafica enti, comparti, qualifiche e voci di spesa."
     },
     "contorno_comparti": {
       "name": "Contorno Comparti",
@@ -98615,7 +98967,7 @@
         "contrattazione",
         "dipendenti-pubblici"
       ],
-      "description": "Spese di contrattazione integrativa delle PA italiane (2020-2024), arricchite con anagrafica enti e comparti."
+      "description": "Spese di contrattazione integrativa delle PA italiane (2011-2024), arricchite con anagrafica enti e comparti."
     },
     "costo_lavoro": {
       "name": "Costo Lavoro",
@@ -98631,7 +98983,7 @@
         "spesa",
         "dipendenti-pubblici"
       ],
-      "description": "Costo del lavoro del personale delle PA italiane per voce di spesa (2020-2024), arricchito con anagrafica enti, comparti e voci di spesa."
+      "description": "Costo del lavoro del personale delle PA italiane per voce di spesa (2011-2024), arricchito con anagrafica enti, comparti e voci di spesa."
     },
     "distribuzione": {
       "name": "Distribuzione",
@@ -98647,7 +98999,7 @@
         "territorio",
         "dipendenti-pubblici"
       ],
-      "description": "Distribuzione geografica per regione del personale delle PA italiane (2020-2024), arricchita con anagrafica enti e comparti."
+      "description": "Distribuzione geografica per regione del personale delle PA italiane (2011-2024), arricchita con anagrafica enti e comparti."
     },
     "flessibili": {
       "name": "Flessibili",
@@ -98662,7 +99014,7 @@
         "lavoro-flessibile",
         "dipendenti-pubblici"
       ],
-      "description": "Lavoratori flessibili delle PA italiane per tipologia di contratto (2020-2024), arricchiti con anagrafica enti e comparti."
+      "description": "Lavoratori flessibili delle PA italiane per tipologia di contratto (2011-2024), arricchiti con anagrafica enti e comparti."
     },
     "modalita_flessibile": {
       "name": "Modalita Flessibile",
@@ -98678,7 +99030,7 @@
         "telelavoro",
         "dipendenti-pubblici"
       ],
-      "description": "Modalit\u00e0 di lavoro flessibile (telelavoro, lavoro agile, coworking, turnazione) nelle PA italiane (2021-2024), arricchite con anagrafica enti e comparti."
+      "description": "Modalit\u00e0 di lavoro flessibile (telelavoro, lavoro agile, coworking, turnazione) nelle PA italiane (2011-2024), arricchite con anagrafica enti e comparti."
     },
     "occupazione": {
       "name": "Occupazione",
@@ -98695,7 +99047,7 @@
         "part-time",
         "dipendenti-pubblici"
       ],
-      "description": "Occupazione del personale delle PA italiane per regime orario (tempo pieno, part-time) e genere (2020-2024), arricchita con anagrafica enti e comparti."
+      "description": "Occupazione del personale delle PA italiane per regime orario (tempo pieno, part-time) e genere (2011-2024), arricchita con anagrafica enti e comparti."
     },
     "passaggi": {
       "name": "Passaggi",
@@ -98710,7 +99062,7 @@
         "passaggi",
         "dipendenti-pubblici"
       ],
-      "description": "Passaggi di qualifica e categoria del personale delle PA italiane (2020-2024), arricchiti con anagrafica enti e comparti."
+      "description": "Passaggi di qualifica e categoria del personale delle PA italiane (2011-2024), arricchiti con anagrafica enti e comparti."
     },
     "personale": {
       "name": "Personale",
@@ -98726,7 +99078,7 @@
         "eta",
         "dipendenti-pubblici"
       ],
-      "description": "Distribuzione per fascia di et\u00e0 del personale delle PA italiane (2020-2024), arricchita con anagrafica enti, comparti e qualifiche."
+      "description": "Distribuzione per fascia di et\u00e0 del personale delle PA italiane (2011-2024), arricchita con anagrafica enti, comparti e qualifiche."
     },
     "retribuzione_media": {
       "name": "Retribuzione Media",
@@ -98741,7 +99093,7 @@
         "retribuzione-media",
         "dipendenti-pubblici"
       ],
-      "description": "Retribuzione media per componente stipendiale del personale delle PA italiane (2020-2024), arricchita con anagrafica enti e comparti."
+      "description": "Retribuzione media per componente stipendiale del personale delle PA italiane (2011-2024), arricchita con anagrafica enti e comparti."
     },
     "titoli_studio": {
       "name": "Titoli Studio",
@@ -98756,7 +99108,7 @@
         "titoli-studio",
         "dipendenti-pubblici"
       ],
-      "description": "Titoli di studio del personale delle PA italiane (2020-2024), arricchiti con anagrafica enti, comparti e qualifiche."
+      "description": "Titoli di studio del personale delle PA italiane (2011-2024), arricchiti con anagrafica enti, comparti e qualifiche."
     },
     "dait_amministratori_locali": {
       "name": "Dait Amministratori Locali",
@@ -98771,7 +99123,7 @@
         "amministratori",
         "locali"
       ],
-      "description": null
+      "description": "Amministratori locali in carica (snapshot corrente 2026): sindaci, consiglieri, assessori comunali, provinciali e regionali con ente, carica, dati anagrafici, lista e dati elettorali (DAIT)."
     },
     "dait_amministratori_storico": {
       "name": "Dait Amministratori Storico",
@@ -98788,7 +99140,7 @@
         "storico",
         "serie-storica"
       ],
-      "description": null
+      "description": "Serie storica degli amministratori locali dal 1986 al 2025 (snapshot 31/12): cariche comunali, provinciali e regionali con anagrafica, lista, date di carica e dati elettorali (DAIT)."
     },
     "elezioni_comunali": {
       "name": "Elezioni Comunali",
@@ -98801,7 +99153,7 @@
         "politica",
         "elezioni"
       ],
-      "description": null
+      "description": "Elezioni comunali italiane 1964-2026: voti e seggi per lista e preferenze per candidato nei comuni e turni di ballottaggio (Eligendo DAIT)."
     },
     "elezioni_europee": {
       "name": "Elezioni Europee",
@@ -98815,7 +99167,7 @@
         "elezioni",
         "europee"
       ],
-      "description": null
+      "description": "Elezioni europee 1979-2024: voti per lista, elettori, votanti e schede per circoscrizione e comune (Eligendo DAIT)."
     },
     "elezioni_politiche": {
       "name": "Elezioni Politiche",
@@ -98829,7 +99181,7 @@
         "elezioni",
         "politiche"
       ],
-      "description": null
+      "description": "Elezioni politiche 1948-2022: voti Camera e Senato per lista, collegio e comune, preferenze candidati e affluenza (Eligendo DAIT)."
     },
     "elezioni_provinciali": {
       "name": "Elezioni Provinciali",
@@ -98843,7 +99195,7 @@
         "elezioni",
         "provinciali"
       ],
-      "description": null
+      "description": "Elezioni provinciali 2004-2011: voti per lista e candidato nei collegi provinciali, con elettori, votanti e schede (Eligendo DAIT)."
     },
     "elezioni_referendum": {
       "name": "Elezioni Referendum",
@@ -98857,7 +99209,7 @@
         "elezioni",
         "referendum"
       ],
-      "description": null
+      "description": "Referendum abrogativi e costituzionali 1974-2026: elettori, votanti, voti s\u00ec/no, schede e affluenza per quesito e comune/regione (Eligendo DAIT)."
     },
     "elezioni_regionali": {
       "name": "Elezioni Regionali",
@@ -98870,7 +99222,7 @@
         "politica",
         "elezioni"
       ],
-      "description": null
+      "description": "Elezioni regionali 1970-2025: voti per lista e preferenze per candidato nelle regioni, province e comuni, con elettori e votanti (Eligendo DAIT)."
     },
     "sut_codici_comuni": {
       "name": "Sut Codici Comuni",
@@ -101141,7 +101493,7 @@
         "ispra",
         "rs_export"
       ],
-      "description": null
+      "description": "Rifiuti speciali esportati dall'Italia verso l'estero per regione di origine e paese di destinazione (ISPRA, 2018-2024), con totale nazionale e quota percentuale."
     },
     "ispra_rs_gestione": {
       "name": "Ispra Rs Gestione",
@@ -101217,7 +101569,7 @@
         "ispra",
         "rs_import"
       ],
-      "description": null
+      "description": "Rifiuti speciali importati dall'estero verso l'Italia per regione di destinazione e paese di origine (ISPRA, 2018-2024), con totale nazionale e quota percentuale."
     },
     "ispra_rs_produzione": {
       "name": "Ispra Rs Produzione",
@@ -101261,7 +101613,7 @@
         "ambiente",
         "rifiuti"
       ],
-      "description": null
+      "description": "Rifiuti urbani e raccolta differenziata a livello comunale (ISPRA Catasto Rifiuti, 2010-2024): quantit\u00e0 per frazione, totale RU/RD, popolazione e % RD, con comuni e aggregazioni."
     },
     "ispra_ru_costi_kg": {
       "name": "Ispra Ru Costi Kg",
@@ -101277,7 +101629,7 @@
         "costi",
         "kg"
       ],
-      "description": null
+      "description": "Costi del servizio di gestione dei rifiuti urbani in centesimi di euro per kg (ISPRA/ARERA, 2018-2024): voci CRT, CRD, CSL, CC, CK e costo totale per comune."
     },
     "ispra_ru_costi_procapite": {
       "name": "Ispra Ru Costi Procapite",
@@ -101293,7 +101645,7 @@
         "costi",
         "procapite"
       ],
-      "description": null
+      "description": "Costi del servizio di gestione dei rifiuti urbani in euro per abitante (ISPRA/ARERA, 2018-2024): voci CRT, CTS, CRD, CTR, CSL, CC, CK e costo totale pro capite per comune."
     },
     "ispra_ru_export": {
       "name": "Ispra Ru Export",
@@ -101307,7 +101659,7 @@
         "ispra",
         "ru_export"
       ],
-      "description": null
+      "description": "Rifiuti urbani esportati dall'Italia verso l'estero per regione di origine e paese di destinazione (ISPRA, 2018-2024), con totale nazionale e quota percentuale."
     },
     "ispra_ru_flussi": {
       "name": "Ispra Ru Flussi",
@@ -101322,7 +101674,7 @@
         "ru",
         "flussi"
       ],
-      "description": null
+      "description": "Flussi di rifiuti urbani movimentati fuori regione per tipo di flusso e regione (ISPRA, 2018-2024): frazione organica, incenerimento e discarica."
     },
     "ispra_ru_gestione": {
       "name": "Ispra Ru Gestione",
@@ -101386,7 +101738,7 @@
         "ispra",
         "ru_import"
       ],
-      "description": null
+      "description": "Rifiuti urbani importati dall'estero verso l'Italia per regione di destinazione e paese di origine (ISPRA, 2018-2024), con totale nazionale e quota percentuale."
     },
     "rifiuti_regioni": {
       "name": "Rifiuti Regioni",
