@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-19T20:56:44.894759",
+  "generated_at": "2026-12-20T03:53:43.424762",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -158,7 +158,7 @@
         "irena",
         "terna_opendata"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-19"
     },
     "eurostat": {
       "description": "European regional data at your fingertips \u2014 GDP, population, crime and more at NUTS2/NUTS3 level.",
@@ -38264,6 +38264,7 @@
         },
         "registry_source": "energia-italia",
         "published": false,
+        "description": "Prezzi storici mensili del mercato energetico (Portale Offerte): PUN, PSV, PE e altre componenti di prezzo; 2020-2026.",
         "tags": [
           "energia",
           "elettricit\u00e0",
@@ -38278,7 +38279,7 @@
         },
         "clean_rows": 78,
         "last_run": {
-          "at": "2026-12-02T00:58:20.859593+00:00",
+          "at": "2026-12-19T21:13:25.517353+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -38354,6 +38355,7 @@
         },
         "registry_source": "energia-italia",
         "published": false,
+        "description": "Costi di generazione rinnovabile (IRENA 2024): capex, capacity factor e LCOE per tecnologia, confronto 2010 vs 2024 (CF 2010 vs 2023).",
         "tags": [
           "energia",
           "costi",
@@ -38368,7 +38370,7 @@
         },
         "clean_rows": 7,
         "last_run": {
-          "at": "2026-12-02T00:58:24.175084+00:00",
+          "at": "2026-12-19T21:13:28.492503+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -38444,6 +38446,7 @@
         },
         "registry_source": "energia-italia",
         "published": false,
+        "description": "LCOE globale pesato per tecnologia rinnovabile (IRENA 2024), serie annuale 2010-2024 in USD/kWh.",
         "tags": [
           "energia",
           "costi",
@@ -38457,7 +38460,7 @@
         },
         "clean_rows": 104,
         "last_run": {
-          "at": "2026-12-02T00:58:26.652582+00:00",
+          "at": "2026-12-19T21:13:30.744327+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -38501,6 +38504,7 @@
         },
         "registry_source": "energia-italia",
         "published": false,
+        "description": "Bilancio elettrico internazionale per nazione e anno (Terna ElectricityBalance): produzione netta, importazioni, richiesta ed emissioni CO2; 2022-2023.",
         "tags": [
           "energia",
           "elettricit\u00e0",
@@ -38515,7 +38519,7 @@
         },
         "clean_rows": 418,
         "last_run": {
-          "at": "2026-12-02T00:58:32.088412+00:00",
+          "at": "2026-12-19T21:13:37.122570+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -38599,6 +38603,7 @@
         },
         "registry_source": "energia-italia",
         "published": true,
+        "description": "Capacit\u00e0 rinnovabile installata (lorda e netta) per regione, provincia e fonte a fine anno, 2000-2024 (Terna).",
         "tags": [
           "energia",
           "elettricit\u00e0",
@@ -38634,7 +38639,7 @@
         },
         "clean_rows": 25087,
         "last_run": {
-          "at": "2026-12-02T00:59:24.745532+00:00",
+          "at": "2026-12-19T21:14:35.530073+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -38676,6 +38681,11 @@
             "name": "potenza_mw",
             "type": "DOUBLE",
             "role": "metric"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -38693,6 +38703,7 @@
         },
         "registry_source": "energia-italia",
         "published": false,
+        "description": "Copertura della domanda elettrica per fonte e regione (Terna ConsumptionBySource), 2005-2024.",
         "tags": [
           "energia",
           "elettricit\u00e0",
@@ -38725,8 +38736,8 @@
         },
         "clean_rows": 3300,
         "last_run": {
-          "at": "2026-12-02T00:59:58.139128+00:00",
-          "year": 2023,
+          "at": "2026-12-19T21:15:13.406404+00:00",
+          "year": 2024,
           "status": "SUCCESS"
         },
         "location": {
@@ -38774,6 +38785,7 @@
         },
         "registry_source": "energia-italia",
         "published": true,
+        "description": "Produzione elettrica lorda e netta per fonte, regione e provincia (Terna ElectricityBySource), 2000-2024.",
         "tags": [
           "energia",
           "elettricit\u00e0",
@@ -38811,7 +38823,7 @@
         },
         "clean_rows": 17652,
         "last_run": {
-          "at": "2026-12-02T01:01:03.272794+00:00",
+          "at": "2026-12-19T21:16:14.196155+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -38853,6 +38865,11 @@
             "name": "produzione_gwh",
             "type": "DOUBLE",
             "role": "metric"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -38870,6 +38887,7 @@
         },
         "registry_source": "energia-italia",
         "published": false,
+        "description": "Consumi elettrici per settore economico (domestico, industria, servizi, agricoltura), regione e provincia (Terna ElectricalEnergy), 2000-2024.",
         "tags": [
           "energia",
           "elettricit\u00e0",
@@ -38906,7 +38924,7 @@
         },
         "clean_rows": 10698,
         "last_run": {
-          "at": "2026-12-02T01:03:45.334382+00:00",
+          "at": "2026-12-19T21:18:56.111081+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -38960,6 +38978,7 @@
         },
         "registry_source": "energia-italia",
         "published": false,
+        "description": "Emissioni CO2 della produzione termoelettrica per combustibile e regione (Terna GrossVsCO2Emissions), 2000-2024.",
         "tags": [
           "energia",
           "emissioni",
@@ -38997,8 +39016,8 @@
         },
         "clean_rows": 2264,
         "last_run": {
-          "at": "2026-12-02T01:04:33.098550+00:00",
-          "year": 2024,
+          "at": "2026-12-19T21:19:47.233498+00:00",
+          "year": 2023,
           "status": "SUCCESS"
         },
         "location": {
@@ -39071,7 +39090,7 @@
         },
         "clean_rows": 525840,
         "last_run": {
-          "at": "2026-12-02T01:05:09.051988+00:00",
+          "at": "2026-12-19T21:21:00.192542+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -39105,6 +39124,11 @@
           {
             "name": "passo_ore",
             "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
             "role": "metric"
           }
         ],
@@ -39162,7 +39186,7 @@
         },
         "clean_rows": 9830,
         "last_run": {
-          "at": "2026-12-02T01:06:14.877862+00:00",
+          "at": "2026-12-19T21:22:08.290077+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -39204,6 +39228,11 @@
             "name": "produzione_gwh",
             "type": "DOUBLE",
             "role": "metric"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -39241,7 +39270,7 @@
         },
         "clean_rows": 3295910,
         "last_run": {
-          "at": "2026-12-02T01:10:23.103964+00:00",
+          "at": "2026-12-19T21:27:26.191696+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -39286,6 +39315,11 @@
             "name": "passo_ore",
             "type": "DOUBLE",
             "role": "metric"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -39317,11 +39351,11 @@
         ],
         "category": "energia",
         "partitions": {
-          "2024": 1699
+          "2024": 1696
         },
-        "clean_rows": 1699,
+        "clean_rows": 1696,
         "last_run": {
-          "at": "2026-12-02T01:11:07.794123+00:00",
+          "at": "2026-12-19T21:28:02.107150+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -53828,7 +53862,7 @@
         },
         "clean_rows": 127805,
         "last_run": {
-          "at": "2026-12-02T00:42:37.466649+00:00",
+          "at": "2026-12-19T20:45:01.943756+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -54014,7 +54048,7 @@
         },
         "clean_rows": 6075430,
         "last_run": {
-          "at": "2026-12-02T00:42:41.999817+00:00",
+          "at": "2026-12-19T20:45:07.028659+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -54284,7 +54318,7 @@
         },
         "clean_rows": 326096,
         "last_run": {
-          "at": "2026-12-02T00:49:29.178910+00:00",
+          "at": "2026-12-19T20:51:26.730624+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -54436,7 +54470,7 @@
         },
         "clean_rows": 1189877,
         "last_run": {
-          "at": "2026-12-02T00:50:11.668094+00:00",
+          "at": "2026-12-19T20:52:05.713129+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -54550,7 +54584,7 @@
         },
         "clean_rows": 3784837,
         "last_run": {
-          "at": "2026-12-02T00:50:17.944703+00:00",
+          "at": "2026-12-19T20:52:11.199748+00:00",
           "year": 2022,
           "status": "SUCCESS"
         },
@@ -54732,7 +54766,7 @@
         },
         "clean_rows": 393441,
         "last_run": {
-          "at": "2026-12-02T00:54:30.193459+00:00",
+          "at": "2026-12-19T20:56:08.030038+00:00",
           "year": 2011,
           "status": "SUCCESS"
         },
@@ -54893,7 +54927,7 @@
         },
         "clean_rows": 245528,
         "last_run": {
-          "at": "2026-12-02T00:52:29.857059+00:00",
+          "at": "2026-12-19T20:54:12.613675+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -55052,7 +55086,7 @@
         },
         "clean_rows": 1009965,
         "last_run": {
-          "at": "2026-12-19T20:41:12.137102+00:00",
+          "at": "2026-12-19T20:55:26.893500+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -55180,7 +55214,7 @@
         },
         "clean_rows": 7894,
         "last_run": {
-          "at": "2026-12-02T00:42:22.096436+00:00",
+          "at": "2026-12-19T20:44:45.847411+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -55253,7 +55287,7 @@
         },
         "clean_rows": 7906,
         "last_run": {
-          "at": "2026-12-02T00:42:25.704387+00:00",
+          "at": "2026-12-19T20:44:49.821194+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -55330,7 +55364,7 @@
         },
         "clean_rows": 7898,
         "last_run": {
-          "at": "2026-12-02T00:42:29.102950+00:00",
+          "at": "2026-12-19T20:44:53.411038+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -55408,7 +55442,7 @@
         },
         "clean_rows": 7894,
         "last_run": {
-          "at": "2026-12-19T20:39:53.479434+00:00",
+          "at": "2026-12-19T20:44:54.670624+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -95635,7 +95669,7 @@
         "psv",
         "mercato"
       ],
-      "description": null
+      "description": "Prezzi storici mensili del mercato energetico (Portale Offerte): PUN, PSV, PE e altre componenti di prezzo; 2020-2026."
     },
     "irena_costi_tecnologia": {
       "name": "Irena Costi Tecnologia",
@@ -95652,7 +95686,7 @@
         "rinnovabili",
         "confronti-internazionali"
       ],
-      "description": null
+      "description": "Costi di generazione rinnovabile (IRENA 2024): capex, capacity factor e LCOE per tecnologia, confronto 2010 vs 2024 (CF 2010 vs 2023)."
     },
     "irena_lcoe": {
       "name": "Irena Lcoe",
@@ -95668,7 +95702,7 @@
         "rinnovabili",
         "confronti-internazionali"
       ],
-      "description": null
+      "description": "LCOE globale pesato per tecnologia rinnovabile (IRENA 2024), serie annuale 2010-2024 in USD/kWh."
     },
     "terna_bilancio_elettrico": {
       "name": "Terna Bilancio Elettrico",
@@ -95684,7 +95718,7 @@
         "emissioni",
         "confronti-internazionali"
       ],
-      "description": null
+      "description": "Bilancio elettrico internazionale per nazione e anno (Terna ElectricityBalance): produzione netta, importazioni, richiesta ed emissioni CO2; 2022-2023."
     },
     "terna_capacita_rinnovabile": {
       "name": "Terna Capacita Rinnovabile",
@@ -95698,7 +95732,7 @@
         "elettricit\u00e0",
         "fonti-rinnovabili"
       ],
-      "description": null
+      "description": "Capacit\u00e0 rinnovabile installata (lorda e netta) per regione, provincia e fonte a fine anno, 2000-2024 (Terna)."
     },
     "terna_copertura_domanda": {
       "name": "Terna Copertura Domanda",
@@ -95714,7 +95748,7 @@
         "fonti-rinnovabili",
         "regioni"
       ],
-      "description": null
+      "description": "Copertura della domanda elettrica per fonte e regione (Terna ConsumptionBySource), 2005-2024."
     },
     "terna_elettricita_per_fonte": {
       "name": "Terna Elettricita Per Fonte",
@@ -95730,7 +95764,7 @@
         "clima",
         "mix-energetico"
       ],
-      "description": null
+      "description": "Produzione elettrica lorda e netta per fonte, regione e provincia (Terna ElectricityBySource), 2000-2024."
     },
     "terna_elettricita_per_settore": {
       "name": "Terna Elettricita Per Settore",
@@ -95745,7 +95779,7 @@
         "consumi",
         "settore"
       ],
-      "description": null
+      "description": "Consumi elettrici per settore economico (domestico, industria, servizi, agricoltura), regione e provincia (Terna ElectricalEnergy), 2000-2024."
     },
     "terna_emissioni_co2": {
       "name": "Terna Emissioni Co2",
@@ -95761,7 +95795,7 @@
         "combustibile",
         "regioni"
       ],
-      "description": null
+      "description": "Emissioni CO2 della produzione termoelettrica per combustibile e regione (Terna GrossVsCO2Emissions), 2000-2024."
     },
     "terna_generation_oraria": {
       "name": "Terna Generation Oraria",
