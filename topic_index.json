@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-20T03:53:43.424762",
+  "generated_at": "2026-12-20T11:43:29.848672",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -283,7 +283,7 @@
       "description": "Quanto dipende l'Italia dall'estero per le risorse che tiene in funzione?",
       "url": "https://github.com/dataciviclab/italia-dipendenze",
       "role": "dati",
-      "domain": "territorio-ambiente",
+      "domain": "finanza-pubblica",
       "n_datasets": 5,
       "n_published": 0,
       "sources": [
@@ -292,7 +292,7 @@
         "faostat",
         "un_comtrade"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-20"
     },
     "lab-connectors": {
       "description": "Libreria condivisa per connettersi a fonti dati pubbliche \u2014 HTTP, GCS, DuckDB.",
@@ -4172,9 +4172,9 @@
           "commercio",
           "agricoltura"
         ],
-        "category": "economia-reale",
+        "category": "economia",
         "last_run": {
-          "at": "2026-12-02T01:22:22.616104+00:00",
+          "at": "2026-12-20T10:54:17.582455+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -33449,7 +33449,7 @@
         },
         "clean_rows": 2086,
         "last_run": {
-          "at": "2026-12-02T01:20:28.644146+00:00",
+          "at": "2026-12-20T10:52:57.143599+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -33538,7 +33538,7 @@
         },
         "registry_source": "italia-dipendenze",
         "published": false,
-        "description": "Complete energy balances \u2014 Italy physical flows by SIEC product (imports, exports, production)",
+        "description": "Complete energy balances \u2014 Italy physical flows and final consumption by SIEC product",
         "tags": [
           "energia",
           "gas",
@@ -33554,7 +33554,7 @@
         },
         "clean_rows": 11235,
         "last_run": {
-          "at": "2026-12-02T01:22:17.119508+00:00",
+          "at": "2026-12-20T10:54:10.721528+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44962,13 +44962,13 @@
           "esportazioni",
           "comtrade"
         ],
-        "category": "commercio",
+        "category": "economia",
         "partitions": {
           "2026": 8596
         },
         "clean_rows": 8596,
         "last_run": {
-          "at": "2026-12-02T01:20:40.554022+00:00",
+          "at": "2026-12-20T10:53:18.983815+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45067,13 +45067,13 @@
           "fao",
           "italia"
         ],
-        "category": "agricoltura",
+        "category": "economia",
         "partitions": {
           "2026": 6
         },
         "clean_rows": 6,
         "last_run": {
-          "at": "2026-12-02T01:22:22.125990+00:00",
+          "at": "2026-12-20T10:54:17.083121+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -78602,6 +78602,10 @@
       "dataset": "comtrade_bilateral",
       "layout": "year",
       "table": "mart_trade_balance",
+      "primary_key": [
+        "year",
+        "resource"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/italia_dipendenze/comtrade_bilateral/2026/mart_trade_balance.parquet",
@@ -78628,6 +78632,10 @@
       "dataset": "comtrade_bilateral",
       "layout": "year",
       "table": "mart_trade_concentration",
+      "primary_key": [
+        "year",
+        "resource"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/italia_dipendenze/comtrade_bilateral/2026/mart_trade_concentration.parquet",
@@ -78679,6 +78687,10 @@
       "dataset": "resource_dependency_compose",
       "layout": "year",
       "table": "mart_energy_vs_trade",
+      "primary_key": [
+        "year",
+        "resource"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/italia_dipendenze/resource_dependency_compose/2026/mart_energy_vs_trade.parquet",
@@ -88099,6 +88111,7 @@
         "eurostat",
         "filiere-agroalimentari",
         "imprese-italia",
+        "italia-dipendenze",
         "oecd-benchmark",
         "open-coesione",
         "open-consip",
@@ -88163,6 +88176,7 @@
         "camcom_stock_marche",
         "camcom_stock_marche_6cifre",
         "camcom_variazione",
+        "comtrade_bilateral",
         "consip_anac_imprese",
         "consip_bandi_e_gare",
         "consip_cataloghi",
@@ -88200,6 +88214,7 @@
         "eurostat_sbs_food_retail",
         "eurostat_tassi_breve",
         "eurostat_tourism_nuts3",
+        "fao_fertilizer_consumption",
         "filiere_valore_aggiunto",
         "fpi_debito_pa",
         "fts_eu_grants",
@@ -88274,6 +88289,7 @@
         "pnrr_quadro_finanziario",
         "pnrr_tag_clima_digitale",
         "reddito_mediano",
+        "resource_dependency_compose",
         "rica_area_redditi",
         "rna_aiuti_stato",
         "rna_misure",
@@ -88291,7 +88307,7 @@
         "ted_contract_notices",
         "wb_financial"
       ],
-      "dataset_count": 176
+      "dataset_count": 179
     },
     {
       "slug": "sanita",
@@ -88729,6 +88745,7 @@
         "camcom_stock_marche",
         "camcom_stock_marche_6cifre",
         "camcom_variazione",
+        "comtrade_bilateral",
         "consip_anac_imprese",
         "consip_bandi_e_gare",
         "consip_cataloghi",
@@ -88766,6 +88783,7 @@
         "eurostat_sbs_food_retail",
         "eurostat_tassi_breve",
         "eurostat_tourism_nuts3",
+        "fao_fertilizer_consumption",
         "filiere_valore_aggiunto",
         "fpi_debito_pa",
         "fts_eu_grants",
@@ -88840,6 +88858,7 @@
         "pnrr_quadro_finanziario",
         "pnrr_tag_clima_digitale",
         "reddito_mediano",
+        "resource_dependency_compose",
         "rica_area_redditi",
         "rna_aiuti_stato",
         "rna_misure",
@@ -92740,6 +92759,7 @@
       "camcom_stock_marche",
       "camcom_stock_marche_6cifre",
       "camcom_variazione",
+      "comtrade_bilateral",
       "consip_anac_imprese",
       "consip_bandi_e_gare",
       "consip_cataloghi",
@@ -92777,6 +92797,7 @@
       "eurostat_sbs_food_retail",
       "eurostat_tassi_breve",
       "eurostat_tourism_nuts3",
+      "fao_fertilizer_consumption",
       "filiere_valore_aggiunto",
       "fpi_debito_pa",
       "fts_eu_grants",
@@ -92851,6 +92872,7 @@
       "pnrr_quadro_finanziario",
       "pnrr_tag_clima_digitale",
       "reddito_mediano",
+      "resource_dependency_compose",
       "rica_area_redditi",
       "rna_aiuti_stato",
       "rna_misure",
@@ -97898,8 +97920,8 @@
       "published": false,
       "source_id": "un_comtrade",
       "registry_source": "italia-dipendenze",
-      "domain": null,
-      "category": "commercio",
+      "domain": "finanza-pubblica",
+      "category": "economia",
       "tags": [
         "commercio",
         "bilaterale",
@@ -97926,15 +97948,15 @@
         "eurostat",
         "italia"
       ],
-      "description": "Complete energy balances \u2014 Italy physical flows by SIEC product (imports, exports, production)"
+      "description": "Complete energy balances \u2014 Italy physical flows and final consumption by SIEC product"
     },
     "fao_fertilizer_consumption": {
       "name": "Fao Fertilizer Consumption",
       "published": false,
       "source_id": "faostat",
       "registry_source": "italia-dipendenze",
-      "domain": null,
-      "category": "agricoltura",
+      "domain": "finanza-pubblica",
+      "category": "economia",
       "tags": [
         "agricoltura",
         "fertilizzanti",
@@ -97949,8 +97971,8 @@
       "published": false,
       "source_id": "dataciviclab_composite",
       "registry_source": "italia-dipendenze",
-      "domain": null,
-      "category": "economia-reale",
+      "domain": "finanza-pubblica",
+      "category": "economia",
       "tags": [
         "dipendenze",
         "risorse",
