@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-20T14:09:59.609239",
+  "generated_at": "2026-12-20T16:56:11.704608",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -103,7 +103,7 @@
         "sedia",
         "ted"
       ],
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-20"
     },
     "dcl-bologna": {
       "description": "Bologna in dati \u2014 analisi e dataset aperti sul Comune di Bologna.",
@@ -171,7 +171,7 @@
         "dataciviclab_composite",
         "eurostat"
       ],
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-20"
     },
     "filiere-agroalimentari": {
       "description": "Prezzi, redditi e aiuti della filiera agroalimentare italiana",
@@ -201,7 +201,7 @@
         "dataciviclab_composite",
         "openga"
       ],
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-20"
     },
     "giustizia-statistiche": {
       "description": "Statistiche giudiziarie Ministero Giustizia: flussi civile/penale, indicatori, intercettazioni, spese",
@@ -428,7 +428,7 @@
         "ispra",
         "ispra_linked_data"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-20"
     },
     "open-mim": {
       "description": "Scuola statale italiana: docenti, ATA e alunni dai dati MIM",
@@ -2700,6 +2700,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Compose sanitario regionale: mortalit\u00e0 evitabile, personale e posti letto ospedalieri, medici di medicina generale e pediatri per regione e anno (baseline v1/v2/v3).",
         "tags": [
           "sanita",
           "malasanita",
@@ -2884,9 +2885,9 @@
           "compose",
           "benchmark"
         ],
-        "category": "benchmark",
+        "category": "economia",
         "last_run": {
-          "at": "2026-12-02T01:06:30.825773+00:00",
+          "at": "2026-12-20T16:34:14.384183+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -11830,6 +11831,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Conto economico del Servizio sanitario nazionale per regione e voce di bilancio (BDAP): ricavi, costi e risultato d'esercizio, 2012-2024.",
         "tags": [
           "sanita",
           "bdap",
@@ -14214,6 +14216,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Accertamenti di accisa su energia elettrica e gas per regione, settore e anno (ADM), 2022-2024.",
         "tags": [
           "finanza-pubblica",
           "accise",
@@ -14464,6 +14467,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Indicatori macroeconomici AMECO della Commissione europea (PIL, debito, disoccupazione, investimenti, previsioni) per 6 paesi, 1960-2028.",
         "tags": [
           "economia",
           "previsioni",
@@ -14635,6 +14639,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Licenze taxi e NCC per comune italiano: numero di taxi, NCC e popolazione residente, con indicatori per 10.000 abitanti.",
         "tags": [
           "mobilita",
           "taxi",
@@ -17281,6 +17286,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Comunit\u00e0 energetiche rinnovabili (CER) italiane (GSE): denominazione, potenza, impianti, utenze, comune e regione, snapshot 2025.",
         "tags": [
           "energia",
           "cer",
@@ -19543,7 +19549,7 @@
         },
         "clean_rows": 94752,
         "last_run": {
-          "at": "2026-12-02T00:47:59.115743+00:00",
+          "at": "2026-12-20T16:48:51.393334+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -19637,15 +19643,16 @@
           "ispra",
           "frane",
           "dissesto",
-          "idrogeologico"
+          "idrogeologico",
+          "monitoraggio"
         ],
         "category": "ambiente",
         "partitions": {
-          "2024": 20
+          "2024": 5571
         },
-        "clean_rows": 20,
+        "clean_rows": 5571,
         "last_run": {
-          "at": "2026-12-02T00:48:04.363540+00:00",
+          "at": "2026-12-20T16:48:57.840721+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -19656,26 +19663,61 @@
         },
         "columns": [
           {
+            "name": "livello",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "uid",
+            "type": "INTEGER",
+            "role": "metric"
+          },
+          {
+            "name": "cod_reg",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "region_code"
+          },
+          {
             "name": "regione",
             "type": "VARCHAR",
             "role": "dimension",
             "semantic_type": "region_code"
           },
           {
-            "name": "cod_regione",
+            "name": "cod_prov",
             "type": "INTEGER",
             "role": "dimension",
-            "semantic_type": "region_code"
+            "semantic_type": "province_code"
           },
           {
-            "name": "nr_frane",
+            "name": "nome",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "metrica",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "chiave",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "valore",
             "type": "BIGINT",
             "role": "metric"
           }
         ],
         "mart_refs": [
           "ispra_iffi__mart_italia",
-          "ispra_iffi__mart_regioni"
+          "ispra_iffi__mart_regioni",
+          "ispra_iffi__mart_province",
+          "ispra_iffi__mart_frane_tipo",
+          "ispra_iffi__mart_eventi_anno",
+          "ispra_iffi__mart_siti_monitoraggio"
         ]
       }
     ],
@@ -19691,6 +19733,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Abitazioni per comune e titolo di possesso (Censimento ISTAT): stock, occupate, sfitte e tasso di sfitto, 2019-2023.",
         "tags": [
           "welfare-lavoro",
           "istat",
@@ -20397,6 +20440,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Presidi residenziali socio-assistenziali e sanitari per regione, utenza e caratteristiche (ISTAT): strutture e posti letto, 2009-2023.",
         "tags": [
           "sanita",
           "rsa",
@@ -20551,6 +20595,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Mortalit\u00e0 evitabile per regione, sesso, et\u00e0, istruzione e causa (ISTAT): decessi, popolazione e tassi standardizzati, 2022.",
         "tags": [
           "sanita",
           "mortalita",
@@ -20934,6 +20979,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Imprese e addetti delle imprese attive per territorio, sezione NACE e anno (ISTAT ASIA), 2012-2024.",
         "tags": [
           "economia",
           "istat",
@@ -21290,6 +21336,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Immigrazioni per provincia di destinazione e anno (ISTAT), 2002-2024.",
         "tags": [
           "immigrazione",
           "flussi",
@@ -21360,6 +21407,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Ospiti dei presidi residenziali socio-assistenziali per regione, et\u00e0 e livello di assistenza (ISTAT), 2009-2023.",
         "tags": [
           "sanita",
           "rsa",
@@ -21464,6 +21512,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Permessi di soggiorno validi per provincia e cittadinanza (ISTAT), 2008-2024.",
         "tags": [
           "immigrazione",
           "permessi-soggiorno",
@@ -21544,6 +21593,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Statistiche strutturali delle imprese (ISTAT SBS): fatturato, valore aggiunto, occupazione, costi e classi dimensionali per settore e territorio, 2008-2024.",
         "tags": [
           "economia",
           "istat",
@@ -21649,6 +21699,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Stranieri residenti per provincia e cittadinanza (ISTAT), 2019-2023.",
         "tags": [
           "immigrazione",
           "popolazione-straniera",
@@ -21729,7 +21780,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
-        "description": "ISTAT 117_1057 via DBnomics",
+        "description": "Trasporto ferroviario di merci in Italia (ISTAT 117_1057): tonnellate-km per area, merceologia, unit\u00e0 di carico e paese di origine/destinazione, 2004-2024.",
         "tags": [
           "trasporti",
           "ferrovia",
@@ -21816,7 +21867,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
-        "description": "ISTAT 121_330 via DBnomics \u2014 tonnellate-km per regione di carico e scarico",
+        "description": "Trasporto merci su strada per regione di carico e scarico, merceologia, tipo di trasporto e classe di distanza (ISTAT 121_330), 2008-2024.",
         "tags": [
           "trasporti",
           "merci",
@@ -21898,6 +21949,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Valore aggiunto per branca NACE, territorio e anno (ISTAT): prezzi correnti e costanti, 1995-2023.",
         "tags": [
           "economia",
           "istat",
@@ -22109,6 +22161,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Proiezioni demografiche ISTAT della popolazione residente per territorio, sesso ed et\u00e0, 2025-2080.",
         "tags": [
           "demografia",
           "welfare-lavoro",
@@ -22178,6 +22231,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Consumi mensili di prodotti petroliferi per prodotto e anno (MASE), 2002-2025.",
         "tags": [
           "energia",
           "petrolio",
@@ -22242,6 +22296,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Consumi di gas naturale per provincia, settore e anno (MASE), 2004-2025.",
         "tags": [
           "energia",
           "gas",
@@ -22313,6 +22368,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Importazioni di gas naturale per paese di origine, mese e anno (MASE), 1990-2024.",
         "tags": [
           "energia",
           "gas",
@@ -22382,6 +22438,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Prezzi medi mensili dei carburanti e accise per prodotto (MASE), 1996-2026.",
         "tags": [
           "energia",
           "carburanti",
@@ -22474,6 +22531,7 @@
         },
         "registry_source": "dataset-incubator",
         "published": false,
+        "description": "Prezzi settimanali dei carburanti e accise per prodotto (MASE), 2005-2026.",
         "tags": [
           "energia",
           "carburanti",
@@ -26513,7 +26571,7 @@
         },
         "clean_rows": 65240,
         "last_run": {
-          "at": "2026-12-16T15:34:30.505014+00:00",
+          "at": "2026-12-20T16:34:28.293189+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -26640,7 +26698,7 @@
         },
         "clean_rows": 4391569,
         "last_run": {
-          "at": "2026-12-16T15:34:36.195504+00:00",
+          "at": "2026-12-20T16:34:32.233694+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -26767,7 +26825,7 @@
         },
         "clean_rows": 1693965,
         "last_run": {
-          "at": "2026-12-16T15:35:35.418562+00:00",
+          "at": "2026-12-20T16:35:13.547367+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -26904,7 +26962,7 @@
         },
         "clean_rows": 436118,
         "last_run": {
-          "at": "2026-12-16T15:36:03.136631+00:00",
+          "at": "2026-12-20T16:35:33.785277+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -27024,13 +27082,13 @@
           "benchmark",
           "nuts2"
         ],
-        "category": "cultura",
+        "category": "welfare-lavoro",
         "partitions": {
           "2026": 10920
         },
         "clean_rows": 10920,
         "last_run": {
-          "at": "2026-12-16T15:36:11.272729+00:00",
+          "at": "2026-12-20T16:35:39.612736+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -27147,7 +27205,7 @@
         },
         "clean_rows": 631314,
         "last_run": {
-          "at": "2026-12-16T15:36:14.403553+00:00",
+          "at": "2026-12-20T16:35:41.294364+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -27263,7 +27321,7 @@
         },
         "clean_rows": 322968,
         "last_run": {
-          "at": "2026-12-16T15:36:24.163188+00:00",
+          "at": "2026-12-20T16:35:48.369091+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -27389,7 +27447,7 @@
         },
         "clean_rows": 1618596,
         "last_run": {
-          "at": "2026-12-16T15:36:30.654039+00:00",
+          "at": "2026-12-20T16:35:53.211600+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -27526,7 +27584,7 @@
         },
         "clean_rows": 1683180,
         "last_run": {
-          "at": "2026-12-16T15:37:25.695745+00:00",
+          "at": "2026-12-20T16:36:10.454938+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -27662,7 +27720,7 @@
         },
         "clean_rows": 39936,
         "last_run": {
-          "at": "2026-12-16T15:38:47.227156+00:00",
+          "at": "2026-12-20T16:36:30.713044+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -27799,7 +27857,7 @@
         },
         "clean_rows": 1541975,
         "last_run": {
-          "at": "2026-12-16T15:38:50.199163+00:00",
+          "at": "2026-12-20T16:36:32.838711+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -27937,7 +27995,7 @@
         },
         "clean_rows": 497664,
         "last_run": {
-          "at": "2026-12-16T15:39:15.572765+00:00",
+          "at": "2026-12-20T16:36:51.280958+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -28074,7 +28132,7 @@
         },
         "clean_rows": 1855,
         "last_run": {
-          "at": "2026-12-16T15:39:37.729761+00:00",
+          "at": "2026-12-20T16:36:57.973244+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -28191,7 +28249,7 @@
         },
         "clean_rows": 76392,
         "last_run": {
-          "at": "2026-12-16T15:39:39.267961+00:00",
+          "at": "2026-12-20T16:36:59.000251+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -28317,7 +28375,7 @@
         },
         "clean_rows": 308950,
         "last_run": {
-          "at": "2026-12-16T15:39:42.847118+00:00",
+          "at": "2026-12-20T16:37:01.283500+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -28434,7 +28492,7 @@
         },
         "clean_rows": 311800,
         "last_run": {
-          "at": "2026-12-16T15:39:59.193706+00:00",
+          "at": "2026-12-20T16:37:06.272049+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -28559,7 +28617,7 @@
         },
         "clean_rows": 1339200,
         "last_run": {
-          "at": "2026-12-16T15:40:05.812809+00:00",
+          "at": "2026-12-20T16:37:10.820454+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -28686,7 +28744,7 @@
         },
         "clean_rows": 26829,
         "last_run": {
-          "at": "2026-12-16T15:42:01.128227+00:00",
+          "at": "2026-12-20T16:37:51.619191+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -28803,7 +28861,7 @@
         },
         "clean_rows": 8602,
         "last_run": {
-          "at": "2026-12-16T15:42:03.562291+00:00",
+          "at": "2026-12-20T16:37:53.189668+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -28914,13 +28972,13 @@
           "benchmark",
           "nuts2"
         ],
-        "category": "digitale",
+        "category": "economia",
         "partitions": {
           "2026": 27807
         },
         "clean_rows": 27807,
         "last_run": {
-          "at": "2026-12-16T15:42:06.852050+00:00",
+          "at": "2026-12-20T16:37:55.191959+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -29066,7 +29124,7 @@
         },
         "clean_rows": 724260,
         "last_run": {
-          "at": "2026-12-16T15:42:09.352258+00:00",
+          "at": "2026-12-20T16:37:56.923925+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -29188,7 +29246,7 @@
         },
         "clean_rows": 121725,
         "last_run": {
-          "at": "2026-12-16T15:42:27.367401+00:00",
+          "at": "2026-12-20T16:38:08.270121+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -29316,7 +29374,7 @@
         },
         "clean_rows": 5106,
         "last_run": {
-          "at": "2026-12-16T15:42:32.055335+00:00",
+          "at": "2026-12-20T16:38:11.045246+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -29433,7 +29491,7 @@
         },
         "clean_rows": 297972,
         "last_run": {
-          "at": "2026-12-16T15:42:37.748619+00:00",
+          "at": "2026-12-20T16:38:13.648090+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -29589,7 +29647,7 @@
         },
         "clean_rows": 374508,
         "last_run": {
-          "at": "2026-12-16T15:42:47.249879+00:00",
+          "at": "2026-12-20T16:38:18.753701+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -29746,7 +29804,7 @@
         },
         "clean_rows": 756432,
         "last_run": {
-          "at": "2026-12-16T15:43:03.876613+00:00",
+          "at": "2026-12-20T16:38:24.588025+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -29903,7 +29961,7 @@
         },
         "clean_rows": 213552,
         "last_run": {
-          "at": "2026-12-16T15:43:25.017282+00:00",
+          "at": "2026-12-20T16:38:34.352634+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -30059,7 +30117,7 @@
         },
         "clean_rows": 246321,
         "last_run": {
-          "at": "2026-12-16T15:43:36.142429+00:00",
+          "at": "2026-12-20T16:38:40.452215+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -30215,7 +30273,7 @@
         },
         "clean_rows": 273186,
         "last_run": {
-          "at": "2026-12-16T15:43:42.005993+00:00",
+          "at": "2026-12-20T16:38:44.794452+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -30371,7 +30429,7 @@
         },
         "clean_rows": 236208,
         "last_run": {
-          "at": "2026-12-16T15:43:48.359934+00:00",
+          "at": "2026-12-20T16:38:49.293704+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -30516,7 +30574,7 @@
         },
         "clean_rows": 2242440,
         "last_run": {
-          "at": "2026-12-16T15:43:58.738331+00:00",
+          "at": "2026-12-20T16:38:54.437491+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -30661,7 +30719,7 @@
         },
         "clean_rows": 2967552,
         "last_run": {
-          "at": "2026-12-16T15:44:24.479208+00:00",
+          "at": "2026-12-20T16:39:13.143587+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -30803,11 +30861,11 @@
         ],
         "category": "economia",
         "partitions": {
-          "2026": 1808358
+          "2026": 1807440
         },
-        "clean_rows": 1808358,
+        "clean_rows": 1807440,
         "last_run": {
-          "at": "2026-12-16T15:44:57.100600+00:00",
+          "at": "2026-12-20T16:39:37.383917+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -30932,7 +30990,7 @@
         },
         "clean_rows": 13155675,
         "last_run": {
-          "at": "2026-12-16T15:45:21.403280+00:00",
+          "at": "2026-12-20T16:39:55.086134+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -31068,7 +31126,7 @@
         },
         "clean_rows": 165600,
         "last_run": {
-          "at": "2026-12-16T15:54:17.559501+00:00",
+          "at": "2026-12-20T16:41:59.614185+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -31196,7 +31254,7 @@
         },
         "clean_rows": 1987200,
         "last_run": {
-          "at": "2026-12-16T15:41:29.033941+00:00",
+          "at": "2026-12-20T16:37:28.455528+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -31333,7 +31391,7 @@
         },
         "clean_rows": 28182,
         "last_run": {
-          "at": "2026-12-16T15:54:30.659154+00:00",
+          "at": "2026-12-20T16:42:03.169984+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -31450,7 +31508,7 @@
         },
         "clean_rows": 73010,
         "last_run": {
-          "at": "2026-12-16T15:54:33.043544+00:00",
+          "at": "2026-12-20T16:42:04.647183+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -31567,7 +31625,7 @@
         },
         "clean_rows": 5892156,
         "last_run": {
-          "at": "2026-12-16T15:54:36.507668+00:00",
+          "at": "2026-12-20T16:42:06.765488+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -31704,7 +31762,7 @@
         },
         "clean_rows": 1327452,
         "last_run": {
-          "at": "2026-12-16T15:55:57.914225+00:00",
+          "at": "2026-12-20T16:43:08.884182+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -31830,7 +31888,7 @@
         },
         "clean_rows": 9775,
         "last_run": {
-          "at": "2026-12-16T15:57:11.299715+00:00",
+          "at": "2026-12-20T16:43:24.803504+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -31947,7 +32005,7 @@
         },
         "clean_rows": 931592,
         "last_run": {
-          "at": "2026-12-16T15:57:13.871215+00:00",
+          "at": "2026-12-20T16:43:26.399187+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -32074,7 +32132,7 @@
         },
         "clean_rows": 819252,
         "last_run": {
-          "at": "2026-12-16T15:57:26.978837+00:00",
+          "at": "2026-12-20T16:43:35.718868+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -32201,7 +32259,7 @@
         },
         "clean_rows": 523200,
         "last_run": {
-          "at": "2026-12-16T15:57:59.218217+00:00",
+          "at": "2026-12-20T16:43:44.897696+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -32337,7 +32395,7 @@
         },
         "clean_rows": 12276,
         "last_run": {
-          "at": "2026-12-16T15:58:12.725003+00:00",
+          "at": "2026-12-20T16:43:54.263220+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -32484,7 +32542,7 @@
         },
         "clean_rows": 1206432,
         "last_run": {
-          "at": "2026-12-16T15:58:19.474843+00:00",
+          "at": "2026-12-20T16:43:56.989321+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -32623,7 +32681,7 @@
         },
         "clean_rows": 2480,
         "last_run": {
-          "at": "2026-12-15T21:40:20.855572+00:00",
+          "at": "2026-12-20T16:44:09.733962+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -32750,7 +32808,7 @@
         },
         "clean_rows": 5180,
         "last_run": {
-          "at": "2026-12-15T21:40:24.429998+00:00",
+          "at": "2026-12-20T16:44:11.059199+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -32877,7 +32935,7 @@
         },
         "clean_rows": 140940,
         "last_run": {
-          "at": "2026-12-15T21:40:28.541952+00:00",
+          "at": "2026-12-20T16:44:12.423095+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -39715,6 +39773,7 @@
         },
         "registry_source": "giustizia-amministrativa",
         "published": false,
+        "description": "Decreti delle sedi della Giustizia Amministrativa (CdS, CGA Sicilia, TAR, TRGA): un provvedimento pubblicato per riga con ricorso, date, esito e sezione, 2017-2026.",
         "tags": [
           "giustizia",
           "giustizia-amministrativa",
@@ -39841,6 +39900,7 @@
         },
         "registry_source": "giustizia-amministrativa",
         "published": false,
+        "description": "Ordinanze delle sedi della Giustizia Amministrativa (CdS, CGA Sicilia, TAR, TRGA): un provvedimento pubblicato per riga con ricorso, date, esito e sezione, 2017-2026.",
         "tags": [
           "giustizia",
           "giustizia-amministrativa",
@@ -39967,6 +40027,7 @@
         },
         "registry_source": "giustizia-amministrativa",
         "published": false,
+        "description": "Pareri delle sezioni consultive di CdS e CGA Sicilia: un parere pubblicato per riga con ricorso, date, esito e tipo di provvedimento, 2017-2026.",
         "tags": [
           "giustizia",
           "giustizia-amministrativa",
@@ -40094,6 +40155,7 @@
         },
         "registry_source": "giustizia-amministrativa",
         "published": false,
+        "description": "Provvedimenti pubblicati dalle sedi della Giustizia Amministrativa: conteggi mensili per sede e tipo di provvedimento, con provvedimenti e ricorsi definiti e non definiti, 2017-2026.",
         "tags": [
           "giustizia",
           "giustizia-amministrativa",
@@ -40189,6 +40251,7 @@
         },
         "registry_source": "giustizia-amministrativa",
         "published": false,
+        "description": "Ricorsi definiti per classificazione ed esito: conteggi per anno, mese, sede, materia ed esito del provvedimento, con flag esito_definitorio dalla codelist, 2017-2026.",
         "tags": [
           "giustizia",
           "giustizia-amministrativa",
@@ -40337,6 +40400,7 @@
         },
         "registry_source": "giustizia-amministrativa",
         "published": false,
+        "description": "Ricorsi pervenuti per classificazione: conteggi per anno/mese, sede e materia (classificazione_ricorso), con nomi sede canonici, 2017-2026.",
         "tags": [
           "giustizia",
           "giustizia-amministrativa",
@@ -40406,6 +40470,7 @@
         },
         "registry_source": "giustizia-amministrativa",
         "published": false,
+        "description": "Ricorsi definiti per meccanismo decisionale (sentenza o sentenza breve, decreto decisorio, altri provvedimenti) per anno, mese e sede, 2017-2026.",
         "tags": [
           "giustizia",
           "giustizia-amministrativa",
@@ -40487,6 +40552,7 @@
         },
         "registry_source": "giustizia-amministrativa",
         "published": false,
+        "description": "Sentenze delle sedi della Giustizia Amministrativa (CdS, CGA Sicilia, TAR, TRGA): un provvedimento pubblicato per riga con ricorso, date, esito e sezione, 2017-2026.",
         "tags": [
           "giustizia",
           "giustizia-amministrativa",
@@ -40613,6 +40679,7 @@
         },
         "registry_source": "giustizia-amministrativa",
         "published": false,
+        "description": "Sentenze e sentenze brevi per classificazione della materia: conteggi per anno, mese, sede, materia e tipo_sentenza, 2017-2026.",
         "tags": [
           "giustizia",
           "giustizia-amministrativa",
@@ -40689,6 +40756,7 @@
         },
         "registry_source": "giustizia-amministrativa",
         "published": false,
+        "description": "Ricorsi in materia di appalti pubblici presso le sedi della Giustizia Amministrativa, con CIG, gare, lotti, importi e stazione appaltante (OpenGA), 2023-2026.",
         "tags": [
           "giustizia",
           "giustizia-amministrativa",
@@ -55528,7 +55596,7 @@
         "source_id": "ispra_linked_data",
         "period": {
           "start": 1990,
-          "end": 2024
+          "end": 2025
         },
         "registry_source": "open-ispra",
         "published": false,
@@ -55542,11 +55610,11 @@
         ],
         "category": "ambiente",
         "partitions": {
-          "2024": 173074
+          "2024": 184738
         },
-        "clean_rows": 173074,
+        "clean_rows": 184738,
         "last_run": {
-          "at": "2026-12-02T00:46:38.984064+00:00",
+          "at": "2026-12-20T16:47:35.308904+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -55572,6 +55640,11 @@
             "type": "INTEGER",
             "role": "dimension",
             "semantic_type": "year"
+          },
+          {
+            "name": "valore_grezzo",
+            "type": "VARCHAR",
+            "role": "dimension"
           },
           {
             "name": "valore",
@@ -55610,11 +55683,11 @@
         ],
         "category": "ambiente",
         "partitions": {
-          "2021": 6931558
+          "2021": 1535406
         },
-        "clean_rows": 6931558,
+        "clean_rows": 1535406,
         "last_run": {
-          "at": "2026-12-02T00:48:17.890626+00:00",
+          "at": "2026-12-20T16:23:34.575108+00:00",
           "year": 2021,
           "status": "SUCCESS"
         },
@@ -55625,13 +55698,28 @@
         },
         "columns": [
           {
+            "name": "station_id",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "station_key",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
             "name": "anno",
             "type": "INTEGER",
             "role": "dimension",
             "semantic_type": "year"
           },
           {
-            "name": "station_id",
+            "name": "matrice",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "sostanza_cod",
             "type": "VARCHAR",
             "role": "dimension"
           },
@@ -55641,18 +55729,30 @@
             "role": "dimension"
           },
           {
-            "name": "valore",
+            "name": "concentrazione_max_ug_l",
             "type": "DOUBLE",
             "role": "metric"
           },
           {
-            "name": "unita_misura",
-            "type": "VARCHAR",
-            "role": "dimension"
+            "name": "concentrazione_media_ug_l",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "n_misure",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "n_misure_positive",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
-          "ispra_pest__mart_sintesi"
+          "ispra_pest__mart_sintesi",
+          "ispra_pest__mart_sostanze",
+          "ispra_pest__mart_stazioni"
         ]
       },
       {
@@ -55675,11 +55775,11 @@
         ],
         "category": "support",
         "partitions": {
-          "2021": 16507
+          "2021": 18986
         },
-        "clean_rows": 16507,
+        "clean_rows": 18986,
         "last_run": {
-          "at": "2026-12-02T00:46:27.997233+00:00",
+          "at": "2026-12-20T16:47:20.943827+00:00",
           "year": 2021,
           "status": "SUCCESS"
         },
@@ -55696,7 +55796,17 @@
             "semantic_type": "year"
           },
           {
+            "name": "feature_uri",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
             "name": "station_id",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "station_key",
             "type": "VARCHAR",
             "role": "dimension"
           },
@@ -55709,6 +55819,11 @@
             "name": "lon",
             "type": "DOUBLE",
             "role": "metric"
+          },
+          {
+            "name": "label",
+            "type": "VARCHAR",
+            "role": "dimension"
           }
         ],
         "mart_refs": [
@@ -55739,7 +55854,7 @@
         },
         "clean_rows": 9530,
         "last_run": {
-          "at": "2026-12-02T00:46:36.115039+00:00",
+          "at": "2026-12-20T16:51:18.921522+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -55776,7 +55891,7 @@
         "name": "Ispra Rmn",
         "source_id": "ispra_linked_data",
         "period": {
-          "start": 2010,
+          "start": 2014,
           "end": 2022
         },
         "registry_source": "open-ispra",
@@ -55792,11 +55907,11 @@
         ],
         "category": "ambiente",
         "partitions": {
-          "2023": 29229815
+          "2023": 11217681
         },
-        "clean_rows": 29229815,
+        "clean_rows": 11217681,
         "last_run": {
-          "at": "2026-12-02T00:57:00.828795+00:00",
+          "at": "2026-12-20T16:49:03.735697+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -55832,6 +55947,11 @@
             "name": "livello",
             "type": "DOUBLE",
             "role": "metric"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -55859,11 +55979,11 @@
         ],
         "category": "ambiente",
         "partitions": {
-          "2018": 201446
+          "2018": 205044
         },
-        "clean_rows": 201446,
+        "clean_rows": 205044,
         "last_run": {
-          "at": "2026-12-02T01:16:17.582406+00:00",
+          "at": "2026-12-20T16:50:16.757884+00:00",
           "year": 2018,
           "status": "SUCCESS"
         },
@@ -71138,6 +71258,9 @@
       "dataset": "bdap_anagrafe_enti",
       "layout": "year",
       "table": "mart_anagrafe_enti",
+      "primary_key": [
+        "id_ente"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/bdap_anagrafe_enti/2026/mart_anagrafe_enti.parquet",
@@ -71237,6 +71360,12 @@
       "dataset": "centri_accoglienza_italia",
       "layout": "year",
       "table": "centri_regione",
+      "primary_key": [
+        "anno",
+        "regione_codice_istat",
+        "regione_denominazione",
+        "tipologia_centro"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/centri_accoglienza_italia/2026/centri_regione.parquet",
@@ -71247,6 +71376,9 @@
       "dataset": "comuni_master",
       "layout": "year",
       "table": "mart_comuni_master",
+      "primary_key": [
+        "codice_istat"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/comuni_master/2026/mart_comuni_master.parquet",
@@ -71257,6 +71389,10 @@
       "dataset": "dipendenti_pubblici",
       "layout": "glob",
       "table": "mart_comparti_anno",
+      "primary_key": [
+        "anno",
+        "comparto"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/dipendenti_pubblici/*/mart_comparti_anno.parquet",
@@ -71267,6 +71403,10 @@
       "dataset": "dipendenti_pubblici",
       "layout": "glob",
       "table": "mart_genere_categoria",
+      "primary_key": [
+        "anno",
+        "macrocategoria"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/dipendenti_pubblici/*/mart_genere_categoria.parquet",
@@ -71277,6 +71417,10 @@
       "dataset": "dipendenti_pubblici",
       "layout": "glob",
       "table": "mart_part_time",
+      "primary_key": [
+        "anno",
+        "comparto"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/dipendenti_pubblici/*/mart_part_time.parquet",
@@ -71287,6 +71431,10 @@
       "dataset": "dipendenti_pubblici",
       "layout": "glob",
       "table": "mart_tipo_istituzione",
+      "primary_key": [
+        "anno",
+        "tipo_istituzione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/dipendenti_pubblici/*/mart_tipo_istituzione.parquet",
@@ -71297,6 +71445,12 @@
       "dataset": "dipendenti_pubblici",
       "layout": "glob",
       "table": "mart_turnover_enti",
+      "primary_key": [
+        "anno",
+        "ente",
+        "comparto",
+        "tipo_istituzione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/dipendenti_pubblici/*/mart_turnover_enti.parquet",
@@ -71333,6 +71487,16 @@
       "dataset": "farmacie",
       "layout": "year",
       "table": "farmacie",
+      "primary_key": [
+        "cod_comune",
+        "comune",
+        "sigla_provincia",
+        "provincia",
+        "cod_regione",
+        "regione",
+        "codice_tipologia",
+        "descrizione_tipologia"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/farmacie/2026/farmacie.parquet",
@@ -71477,6 +71641,15 @@
       "dataset": "inps_pensioni_trimestrale",
       "layout": "year",
       "table": "mart_pensioni_regione_importo",
+      "primary_key": [
+        "anno",
+        "trimestre",
+        "area_geografica",
+        "regione",
+        "sesso",
+        "classe_eta",
+        "classe_importo"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/inps_pensioni_trimestrale/2024/mart_pensioni_regione_importo.parquet",
@@ -71662,6 +71835,9 @@
       "dataset": "istat_elenco_comuni",
       "layout": "year",
       "table": "mart_codici_catastali",
+      "primary_key": [
+        "codice_istat"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/istat_elenco_comuni/2026/mart_codici_catastali.parquet",
@@ -71672,6 +71848,9 @@
       "dataset": "istat_elenco_comuni",
       "layout": "year",
       "table": "mart_superficie",
+      "primary_key": [
+        "codice_istat"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/istat_elenco_comuni/2026/mart_superficie.parquet",
@@ -71682,6 +71861,11 @@
       "dataset": "istat_gini_regionale",
       "layout": "year",
       "table": "mart_gini_regionale",
+      "primary_key": [
+        "anno",
+        "regione_codice",
+        "pres_aff_imp"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/istat_gini_regionale/2023/mart_gini_regionale.parquet",
@@ -71692,6 +71876,11 @@
       "dataset": "istat_housing_crowding",
       "layout": "year",
       "table": "mart_crowding_tenure_italy",
+      "primary_key": [
+        "anno",
+        "ref_area_codice",
+        "titolo_godimento_codice"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/istat_housing_crowding/2024/mart_crowding_tenure_italy.parquet",
@@ -71702,6 +71891,11 @@
       "dataset": "istat_ipab_aree",
       "layout": "year",
       "table": "ipab_aree",
+      "primary_key": [
+        "trimestre",
+        "area_codice",
+        "tipo_abitazione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/istat_ipab_aree/2024/ipab_aree.parquet",
@@ -71739,6 +71933,13 @@
       "dataset": "istat_occupazione_provinciale",
       "layout": "year",
       "table": "mart_occupazione_provinciale",
+      "primary_key": [
+        "ref_area",
+        "anno",
+        "indicatore",
+        "sesso_codice",
+        "eta_codice"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/istat_occupazione_provinciale/2025/mart_occupazione_provinciale.parquet",
@@ -71847,6 +72048,12 @@
       "dataset": "istat_pil_territoriale",
       "layout": "year",
       "table": "pil_territoriale",
+      "primary_key": [
+        "territorio_codice",
+        "territorio_nome",
+        "livello",
+        "anno"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/istat_pil_territoriale/2024/pil_territoriale.parquet",
@@ -72077,6 +72284,11 @@
       "dataset": "istat_va_branca",
       "layout": "year",
       "table": "mart_va_branca_share",
+      "primary_key": [
+        "territorio_codice",
+        "anno",
+        "nace_codice"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/istat_va_branca/2023/mart_va_branca_share.parquet",
@@ -72087,6 +72299,10 @@
       "dataset": "malasanita_compose",
       "layout": "year",
       "table": "mart_compose_regioni_v1",
+      "primary_key": [
+        "anno",
+        "codice_regione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/malasanita_compose/2022/mart_compose_regioni_v1.parquet",
@@ -72097,6 +72313,10 @@
       "dataset": "malasanita_compose",
       "layout": "year",
       "table": "mart_compose_regioni_v2",
+      "primary_key": [
+        "anno",
+        "codice_regione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/malasanita_compose/2022/mart_compose_regioni_v2.parquet",
@@ -72107,6 +72327,10 @@
       "dataset": "malasanita_compose",
       "layout": "year",
       "table": "mart_compose_regioni_v3",
+      "primary_key": [
+        "anno",
+        "codice_regione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/malasanita_compose/2022/mart_compose_regioni_v3.parquet",
@@ -72328,6 +72552,10 @@
       "dataset": "minlavoro_agevolazioni",
       "layout": "year",
       "table": "mart_agevolazioni_anno",
+      "primary_key": [
+        "anno",
+        "tipo_agevolazione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/minlavoro_agevolazioni/2024/mart_agevolazioni_anno.parquet",
@@ -72384,6 +72612,10 @@
       "dataset": "minlavoro_flussi",
       "layout": "year",
       "table": "mart_gap_genere",
+      "primary_key": [
+        "anno",
+        "tipo_flusso"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/minlavoro_flussi/2023/mart_gap_genere.parquet",
@@ -72394,6 +72626,12 @@
       "dataset": "minlavoro_flussi",
       "layout": "year",
       "table": "mart_trasformazioni",
+      "primary_key": [
+        "anno",
+        "geo_level",
+        "territorio",
+        "genere"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/minlavoro_flussi/2023/mart_trasformazioni.parquet",
@@ -72444,6 +72682,10 @@
       "dataset": "mit_incidentalita_mensile",
       "layout": "year",
       "table": "mart_mensile",
+      "primary_key": [
+        "anno",
+        "mese"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/mit_incidentalita_mensile/2001/mart_mensile.parquet",
@@ -72454,6 +72696,9 @@
       "dataset": "mit_opere_incompiute_2020",
       "layout": "year",
       "table": "mart_opere_snapshot",
+      "primary_key": [
+        "codice_cup"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/mit_opere_incompiute_2020/2020/mart_opere_snapshot.parquet",
@@ -72464,6 +72709,11 @@
       "dataset": "mortalita_istat_evitabile",
       "layout": "year",
       "table": "mart_regioni_v1",
+      "primary_key": [
+        "anno",
+        "cod_territorio",
+        "territorio"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/mortalita_istat_evitabile/2022/mart_regioni_v1.parquet",
@@ -72474,6 +72724,11 @@
       "dataset": "mortalita_istat_evitabile",
       "layout": "year",
       "table": "mart_regioni_v2",
+      "primary_key": [
+        "anno",
+        "cod_territorio",
+        "territorio"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/mortalita_istat_evitabile/2022/mart_regioni_v2.parquet",
@@ -72484,6 +72739,11 @@
       "dataset": "mortalita_istat_evitabile",
       "layout": "year",
       "table": "mart_regioni_v3",
+      "primary_key": [
+        "anno",
+        "cod_territorio",
+        "territorio"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/mortalita_istat_evitabile/2022/mart_regioni_v3.parquet",
@@ -72537,6 +72797,12 @@
       "dataset": "personale_ssn",
       "layout": "year",
       "table": "mart_personale_ssn_serie",
+      "primary_key": [
+        "anno",
+        "codice_regione",
+        "denominazione_regione",
+        "ruolo_categoria"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/personale_ssn/2021/mart_personale_ssn_serie.parquet",
@@ -72547,6 +72813,11 @@
       "dataset": "popolazione_istat_comunale_2019_2025",
       "layout": "glob",
       "table": "popolazione_by_comune",
+      "primary_key": [
+        "anno_riferimento",
+        "codice_comune",
+        "comune"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/popolazione_istat_comunale_2019_2025/*/popolazione_by_comune.parquet",
@@ -72557,6 +72828,11 @@
       "dataset": "popolazione_istat_comunale_2019_2025",
       "layout": "glob",
       "table": "popolazione_by_eta",
+      "primary_key": [
+        "anno_riferimento",
+        "codice_comune",
+        "eta"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/popolazione_istat_comunale_2019_2025/*/popolazione_by_eta.parquet",
@@ -72567,6 +72843,12 @@
       "dataset": "popolazione_istat_comunale_2019_2025",
       "layout": "glob",
       "table": "popolazione_by_provincia",
+      "primary_key": [
+        "anno_riferimento",
+        "sigla_provincia",
+        "provincia",
+        "regione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/popolazione_istat_comunale_2019_2025/*/popolazione_by_provincia.parquet",
@@ -72577,6 +72859,10 @@
       "dataset": "popolazione_istat_comunale_2019_2025",
       "layout": "glob",
       "table": "popolazione_by_regione",
+      "primary_key": [
+        "anno_riferimento",
+        "regione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/popolazione_istat_comunale_2019_2025/*/popolazione_by_regione.parquet",
@@ -72587,6 +72873,11 @@
       "dataset": "popolazione_istat_comunale_2019_2025",
       "layout": "glob",
       "table": "popolazione_indicatori",
+      "primary_key": [
+        "anno_riferimento",
+        "codice_comune",
+        "comune"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/popolazione_istat_comunale_2019_2025/*/popolazione_indicatori.parquet",
@@ -72597,6 +72888,12 @@
       "dataset": "posti_letto_stabilimento",
       "layout": "glob",
       "table": "mart_regioni_disciplina",
+      "primary_key": [
+        "anno",
+        "codice_regione",
+        "codice_disciplina",
+        "tipo_di_disciplina"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/posti_letto_stabilimento/*/mart_regioni_disciplina.parquet",
@@ -72607,6 +72904,11 @@
       "dataset": "reparti_ricovero",
       "layout": "year",
       "table": "mart_regioni",
+      "primary_key": [
+        "anno",
+        "codice_regione",
+        "regione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/reparti_ricovero/2022/mart_regioni.parquet",
@@ -72617,6 +72919,13 @@
       "dataset": "reparti_ricovero",
       "layout": "year",
       "table": "mart_regioni_disciplina",
+      "primary_key": [
+        "anno",
+        "codice_regione",
+        "regione",
+        "codice_disciplina",
+        "disciplina"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/reparti_ricovero/2022/mart_regioni_disciplina.parquet",
@@ -72627,6 +72936,12 @@
       "dataset": "sai_progetti_italia",
       "layout": "year",
       "table": "progetti_regione",
+      "primary_key": [
+        "anno",
+        "regione_codice_istat",
+        "regione_denominazione",
+        "tipologia"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/sai_progetti_italia/2026/progetti_regione.parquet",
@@ -72637,6 +72952,13 @@
       "dataset": "sai_strutture_italia",
       "layout": "year",
       "table": "strutture_regione",
+      "primary_key": [
+        "anno",
+        "regione_codice_istat",
+        "regione_denominazione",
+        "sai_struttura_tipologia",
+        "sai_progetto_tipologia"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/sai_strutture_italia/2026/strutture_regione.parquet",
@@ -72647,6 +72969,9 @@
       "dataset": "sbarchi_migranti_italia",
       "layout": "year",
       "table": "mart_sbarchi_mensili",
+      "primary_key": [
+        "mese"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/sbarchi_migranti_italia/2026/mart_sbarchi_mensili.parquet",
@@ -72657,6 +72982,11 @@
       "dataset": "strutture_asl",
       "layout": "year",
       "table": "mart_regioni",
+      "primary_key": [
+        "anno",
+        "codice_regione",
+        "regione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/strutture_asl/2022/mart_regioni.parquet",
@@ -72667,6 +72997,11 @@
       "dataset": "strutture_ricovero_asl",
       "layout": "year",
       "table": "mart_regioni",
+      "primary_key": [
+        "anno",
+        "codice_regione",
+        "regione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/strutture_ricovero_asl/2022/mart_regioni.parquet",
@@ -72677,6 +73012,11 @@
       "dataset": "ted_contract_notices",
       "layout": "glob",
       "table": "mart_bandi_ue_italia",
+      "primary_key": [
+        "id_notice_cn",
+        "id_lotto",
+        "occorrenza"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/ted_contract_notices/*/mart_bandi_ue_italia.parquet",
@@ -76650,6 +76990,10 @@
       "dataset": "ga_cross",
       "layout": "year",
       "table": "mart_esiti",
+      "primary_key": [
+        "anno",
+        "classificazione_ricorso"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/giustizia-amministrativa/ga_cross/2026/mart_esiti.parquet",
@@ -76660,6 +77004,9 @@
       "dataset": "ga_cross",
       "layout": "year",
       "table": "mart_panoramica",
+      "primary_key": [
+        "anno"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/giustizia-amministrativa/ga_cross/2026/mart_panoramica.parquet",
@@ -76684,6 +77031,10 @@
       "dataset": "ga_cross",
       "layout": "year",
       "table": "mart_sede_flusso",
+      "primary_key": [
+        "anno",
+        "codice_sede"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/giustizia-amministrativa/ga_cross/2026/mart_sede_flusso.parquet",
@@ -76694,6 +77045,10 @@
       "dataset": "ga_cross",
       "layout": "year",
       "table": "mart_sede_stock",
+      "primary_key": [
+        "anno",
+        "codice_sede"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/giustizia-amministrativa/ga_cross/2026/mart_sede_stock.parquet",
@@ -76748,6 +77103,10 @@
       "dataset": "ga_definizioni",
       "layout": "year",
       "table": "mart_outlier_sedi",
+      "primary_key": [
+        "anno",
+        "codice_sede"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/giustizia-amministrativa/ga_definizioni/2026/mart_outlier_sedi.parquet",
@@ -82703,6 +83062,10 @@
       "dataset": "ispra_consumo_suolo",
       "layout": "year",
       "table": "mart_comuni",
+      "primary_key": [
+        "pro_com",
+        "periodo"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-ispra/ispra_consumo_suolo/2025/mart_comuni.parquet",
@@ -82713,9 +83076,42 @@
       "dataset": "ispra_consumo_suolo",
       "layout": "year",
       "table": "mart_sintesi",
+      "primary_key": [
+        "livello",
+        "entita",
+        "anno"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-ispra/ispra_consumo_suolo/2025/mart_sintesi.parquet",
+        "multi_file": false
+      }
+    },
+    "ispra_iffi__mart_eventi_anno": {
+      "dataset": "ispra_iffi",
+      "layout": "year",
+      "table": "mart_eventi_anno",
+      "primary_key": [
+        "cod_prov",
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-ispra/ispra_iffi/2024/mart_eventi_anno.parquet",
+        "multi_file": false
+      }
+    },
+    "ispra_iffi__mart_frane_tipo": {
+      "dataset": "ispra_iffi",
+      "layout": "year",
+      "table": "mart_frane_tipo",
+      "primary_key": [
+        "cod_prov",
+        "cod_frana"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-ispra/ispra_iffi/2024/mart_frane_tipo.parquet",
         "multi_file": false
       }
     },
@@ -82723,9 +83119,25 @@
       "dataset": "ispra_iffi",
       "layout": "year",
       "table": "mart_italia",
+      "primary_key": [
+        "totale_frane"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-ispra/ispra_iffi/2024/mart_italia.parquet",
+        "multi_file": false
+      }
+    },
+    "ispra_iffi__mart_province": {
+      "dataset": "ispra_iffi",
+      "layout": "year",
+      "table": "mart_province",
+      "primary_key": [
+        "cod_prov"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-ispra/ispra_iffi/2024/mart_province.parquet",
         "multi_file": false
       }
     },
@@ -82733,9 +83145,27 @@
       "dataset": "ispra_iffi",
       "layout": "year",
       "table": "mart_regioni",
+      "primary_key": [
+        "regione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-ispra/ispra_iffi/2024/mart_regioni.parquet",
+        "multi_file": false
+      }
+    },
+    "ispra_iffi__mart_siti_monitoraggio": {
+      "dataset": "ispra_iffi",
+      "layout": "year",
+      "table": "mart_siti_monitoraggio",
+      "primary_key": [
+        "cod_prov",
+        "tipo",
+        "cod"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-ispra/ispra_iffi/2024/mart_siti_monitoraggio.parquet",
         "multi_file": false
       }
     },
@@ -82743,9 +83173,43 @@
       "dataset": "ispra_pest",
       "layout": "year",
       "table": "mart_sintesi",
+      "primary_key": [
+        "anno",
+        "matrice"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-ispra/ispra_pest/2021/mart_sintesi.parquet",
+        "multi_file": false
+      }
+    },
+    "ispra_pest__mart_sostanze": {
+      "dataset": "ispra_pest",
+      "layout": "year",
+      "table": "mart_sostanze",
+      "primary_key": [
+        "anno",
+        "matrice",
+        "sostanza_cod"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-ispra/ispra_pest/2021/mart_sostanze.parquet",
+        "multi_file": false
+      }
+    },
+    "ispra_pest__mart_stazioni": {
+      "dataset": "ispra_pest",
+      "layout": "year",
+      "table": "mart_stazioni",
+      "primary_key": [
+        "anno",
+        "matrice",
+        "station_id"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-ispra/ispra_pest/2021/mart_stazioni.parquet",
         "multi_file": false
       }
     },
@@ -82754,8 +83218,8 @@
       "layout": "year",
       "table": "mart_stations",
       "primary_key": [
-        "station_id",
-        "anno"
+        "anno",
+        "station_id"
       ],
       "location": {
         "type": "gcs",
@@ -82780,6 +83244,10 @@
       "dataset": "ispra_rmn",
       "layout": "year",
       "table": "mart_sintesi",
+      "primary_key": [
+        "station_id",
+        "anno"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-ispra/ispra_rmn/2023/mart_sintesi.parquet",
@@ -82790,6 +83258,9 @@
       "dataset": "ispra_rmn",
       "layout": "year",
       "table": "mart_stazioni",
+      "primary_key": [
+        "station_id"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-ispra/ispra_rmn/2023/mart_stazioni.parquet",
@@ -88243,6 +88714,7 @@
         "eu_call_open",
         "eurostat_bd_hgnace2_r3_nuts3",
         "eurostat_business_demography_nuts3",
+        "eurostat_confronto",
         "eurostat_debito_pil",
         "eurostat_emp_nuts3",
         "eurostat_employment_sex_age_nuts2",
@@ -88250,6 +88722,7 @@
         "eurostat_gfcf_nuts2",
         "eurostat_gva_nuts3",
         "eurostat_hicp_prezzi_consumo",
+        "eurostat_internet_access_nace_nuts2",
         "eurostat_labour_productivity_nuts3",
         "eurostat_nama10_gdp",
         "eurostat_namq10_gdp",
@@ -88352,7 +88825,7 @@
         "ted_contract_notices",
         "wb_financial"
       ],
-      "dataset_count": 179
+      "dataset_count": 181
     },
     {
       "slug": "sanita",
@@ -88421,6 +88894,7 @@
         "convivenze",
         "dipendenti_pubblici",
         "emigrati_destinazione",
+        "eurostat_cultural_employment_nuts2",
         "eurostat_demo_balance_nuts3",
         "eurostat_demo_r_fagec3_nuts3",
         "eurostat_demo_r_magec3_nuts3",
@@ -88495,7 +88969,7 @@
         "popolazione_quartiere",
         "scuola_base"
       ],
-      "dataset_count": 83
+      "dataset_count": 84
     },
     {
       "slug": "giustizia",
@@ -88812,6 +89286,7 @@
         "eu_call_open",
         "eurostat_bd_hgnace2_r3_nuts3",
         "eurostat_business_demography_nuts3",
+        "eurostat_confronto",
         "eurostat_debito_pil",
         "eurostat_emp_nuts3",
         "eurostat_employment_sex_age_nuts2",
@@ -88819,6 +89294,7 @@
         "eurostat_gfcf_nuts2",
         "eurostat_gva_nuts3",
         "eurostat_hicp_prezzi_consumo",
+        "eurostat_internet_access_nace_nuts2",
         "eurostat_labour_productivity_nuts3",
         "eurostat_nama10_gdp",
         "eurostat_namq10_gdp",
@@ -88962,6 +89438,7 @@
         "convivenze",
         "dipendenti_pubblici",
         "emigrati_destinazione",
+        "eurostat_cultural_employment_nuts2",
         "eurostat_demo_balance_nuts3",
         "eurostat_demo_r_fagec3_nuts3",
         "eurostat_demo_r_magec3_nuts3",
@@ -90053,1774 +90530,6 @@
       "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
       "rule": "missing_primary_key",
       "repo": "appalti-pubblici"
-    },
-    {
-      "id": "bdap_anagrafe_enti",
-      "status": "warn",
-      "detail": "clean.required_columns o clean.validate.not_null assenti",
-      "action": "dichiarare le colonne attese e i vincoli not_null",
-      "rule": "missing_clean_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_elenco_comuni",
-      "status": "warn",
-      "detail": "clean.required_columns o clean.validate.not_null assenti",
-      "action": "dichiarare le colonne attese e i vincoli not_null",
-      "rule": "missing_clean_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_pil_territoriale",
-      "status": "warn",
-      "detail": "clean.required_columns o clean.validate.not_null assenti",
-      "action": "dichiarare le colonne attese e i vincoli not_null",
-      "rule": "missing_clean_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "adm_accertato_accise",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "aifa_spesa_consumo",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "ameco",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "anpr_mobilita_residenziale",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "art_taxi_ncc",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "bdap_anagrafe_enti",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "bdap_ssn_conto_economico",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "centri_accoglienza_italia",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "comuni_master",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "dipendenti_pubblici",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "farmacie",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "fts_eu_grants",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "gse_cer_elenco",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "inps_pensioni_trimestrale",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_abitazioni_censimento",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_asia_imprese_addetti",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_elenco_comuni",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_gini_regionale",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_housing_crowding",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_ipab_aree",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_migrazioni",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_occupazione_provinciale",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_ospiti_presidi",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_permessi",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_pil_territoriale",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_presidi_residenziali",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_proiezioni_demografiche",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_sbs_imprese",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_stranieri_residenti",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_va_branca",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "malasanita_compose",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "mase_consumi_petroliferi",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "mase_gas_consumi",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "mase_gas_import",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "mase_prezzi_carburanti_mensili",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "mase_prezzi_carburanti_settimanali",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "mit_incidentalita_mensile",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "mit_opere_incompiute_2020",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "mortalita_istat_evitabile",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "pensioni_pa_dag",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "personale_ssn",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "popolazione_istat_comunale_2019_2025",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "posti_letto_stabilimento",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "reparti_ricovero",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "sai_progetti_italia",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "sai_strutture_italia",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "sbarchi_migranti_italia",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "strutture_asl",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "strutture_ricovero_asl",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "ted_contract_notices",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "bdap_anagrafe_enti",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_anagrafe_enti",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "centri_accoglienza_italia",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: centri_regione",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "comuni_master",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_comuni_master",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "dipendenti_pubblici",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_comparti_anno, mart_genere_categoria, mart_turnover_enti, mart_part_time, mart_tipo_istituzione",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "farmacie",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: farmacie",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "inps_pensioni_trimestrale",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_pensioni_regione_importo",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_abitazioni_censimento",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_comuni_sfitto, mart_italia_serie, mart_affitto_2019",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_asia_ul",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_asia_ul_comuni",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_elenco_comuni",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_superficie, mart_codici_catastali",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_gini_regionale",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_gini_regionale",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_housing_crowding",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_crowding_tenure_italy",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_ipab_aree",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: ipab_aree",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_occupazione_provinciale",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_occupazione_provinciale",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_pendolarismo_od",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_comuni_pendolarismo, mart_flussi_top",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_pil_territoriale",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: pil_territoriale",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_va_branca",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_va_branca_share",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "malasanita_compose",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_compose_regioni_v1, mart_compose_regioni_v2, mart_compose_regioni_v3",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "minlavoro_agevolazioni",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_agevolazioni_anno",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "minlavoro_flussi",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_trasformazioni, mart_gap_genere",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "mit_erp_interventi",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_comuni_erp, mart_regioni_erp, mart_stati_intervento",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "mit_incidentalita_mensile",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_mensile",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "mit_opere_incompiute_2020",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_opere_snapshot",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "mortalita_istat_evitabile",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_regioni_v1, mart_regioni_v2, mart_regioni_v3",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "personale_ssn",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_personale_ssn_serie",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "popolazione_istat_comunale_2019_2025",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: popolazione_by_comune, popolazione_by_eta, popolazione_by_regione, popolazione_by_provincia, popolazione_indicatori",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "posti_letto_stabilimento",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_regioni_disciplina",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "reparti_ricovero",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_regioni, mart_regioni_disciplina",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "sai_progetti_italia",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: progetti_regione",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "sai_strutture_italia",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: strutture_regione",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "sbarchi_migranti_italia",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_sbarchi_mensili",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "strutture_asl",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_regioni",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "strutture_ricovero_asl",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_regioni",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "ted_contract_notices",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_bandi_ue_italia",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "aifa_spesa_consumo",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "bdap_anagrafe_enti",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "centri_accoglienza_italia",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "dipendenti_pubblici",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "farmacie",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "fts_eu_grants",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "gse_cer_elenco",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "inail_malattie_professionali",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "inps_pensioni_trimestrale",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_elenco_comuni",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_gini_regionale",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_housing_crowding",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_ipab_aree",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_migrazioni",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_occupazione_provinciale",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_permessi",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_pil_territoriale",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_stranieri_residenti",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_trasporto_ferroviario",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "istat_trasporto_merci_strada",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "minlavoro_agevolazioni",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "minlavoro_flussi",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "mit_incidentalita_mensile",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "mit_opere_incompiute_2020",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "personale_ssn",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "popolazione_istat_comunale_2019_2025",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "posti_letto_stabilimento",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "reparti_ricovero",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "sai_progetti_italia",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "sai_strutture_italia",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "strutture_asl",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "strutture_ricovero_asl",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "ted_contract_notices",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "dataset-incubator"
-    },
-    {
-      "id": "eurostat_confronto",
-      "status": "warn",
-      "detail": "category 'benchmark' fuori dal vocabolario",
-      "action": "usare una categoria del vocabolario chiuso (Appendice A; `support` \u00e8 ammesso per i dataset di supporto)",
-      "rule": "invalid_category",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_cultural_employment_nuts2",
-      "status": "warn",
-      "detail": "category 'cultura' fuori dal vocabolario",
-      "action": "usare una categoria del vocabolario chiuso (Appendice A; `support` \u00e8 ammesso per i dataset di supporto)",
-      "rule": "invalid_category",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_internet_access_nace_nuts2",
-      "status": "warn",
-      "detail": "category 'digitale' fuori dal vocabolario",
-      "action": "usare una categoria del vocabolario chiuso (Appendice A; `support` \u00e8 ammesso per i dataset di supporto)",
-      "rule": "invalid_category",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_bd_hgnace2_r3_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_business_demography_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_confronto",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_cultural_employment_nuts2",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_demo_balance_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_demo_r_fagec3_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_demo_r_magec3_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_demo_r_pjangrp3_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_early_school_leavers_nuts2",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_emp_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_employment_sex_age_nuts2",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_energy_poverty_nuts2",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_fertility_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_gfcf_nuts2",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_gva_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_income_inequality_nuts2",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_internet_access_nace_nuts2",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_jvs_nace2",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_labour_productivity_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_ltc_beds",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_acq",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_asylum_app",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_asylum_dec",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_eirtn",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_emi1ctz",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_imm1ctz",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_pop1ctz",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_resfirst",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_resvalid",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_nama10_gdp",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_namq10_gdp",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_nrg_chddr2_a_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_nrg_chddr2_m_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_physicians_nuts2",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_pop_density_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_pop_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_pop_structure_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_poverty_risk_nuts2",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_rd_expenditure_nuts2",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_road_freight_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_soil_erosion_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_tertiary_education_nuts2",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_tourism_nuts3",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_tran_hv_frmod",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_tran_hv_psmod",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_tran_r_net",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_tran_r_vehst",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_tran_sf_roadnu",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_area_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_bd_hgnace2_r3_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_business_demography_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_crime_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_cultural_employment_nuts2",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_demo_balance_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_demo_r_fagec3_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_demo_r_magec3_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_demo_r_pjangrp3_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_early_school_leavers_nuts2",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_emp_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_employment_sex_age_nuts2",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_energy_poverty_nuts2",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_fertility_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_gdp_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_gfcf_nuts2",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_gva_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_hospital_beds_nuts2",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_income_inequality_nuts2",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_internet_access_nace_nuts2",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_jvs_nace2",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_labour_productivity_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_ltc_beds",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_acq",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_asylum_app",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_asylum_dec",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_eirtn",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_emi1ctz",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_imm1ctz",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_pop1ctz",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_resfirst",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_migr_resvalid",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_nama10_gdp",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_namq10_gdp",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_nrg_chddr2_a_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_nrg_chddr2_m_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_physicians_nuts2",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_pop_density_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_pop_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_pop_structure_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_poverty_risk_nuts2",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_rd_expenditure_nuts2",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_road_freight_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_soil_erosion_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_tertiary_education_nuts2",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_tourism_nuts3",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_tran_hv_frmod",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_tran_hv_psmod",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_tran_r_net",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_tran_r_vehst",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
-    },
-    {
-      "id": "eurostat_tran_sf_roadnu",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
-      "repo": "eurostat"
     },
     {
       "id": "inpa_insight",
@@ -93074,6 +91783,7 @@
       "eu_call_open",
       "eurostat_bd_hgnace2_r3_nuts3",
       "eurostat_business_demography_nuts3",
+      "eurostat_confronto",
       "eurostat_debito_pil",
       "eurostat_emp_nuts3",
       "eurostat_employment_sex_age_nuts2",
@@ -93081,6 +91791,7 @@
       "eurostat_gfcf_nuts2",
       "eurostat_gva_nuts3",
       "eurostat_hicp_prezzi_consumo",
+      "eurostat_internet_access_nace_nuts2",
       "eurostat_labour_productivity_nuts3",
       "eurostat_nama10_gdp",
       "eurostat_namq10_gdp",
@@ -93406,6 +92117,7 @@
       "convivenze",
       "dipendenti_pubblici",
       "emigrati_destinazione",
+      "eurostat_cultural_employment_nuts2",
       "eurostat_demo_balance_nuts3",
       "eurostat_demo_r_fagec3_nuts3",
       "eurostat_demo_r_magec3_nuts3",
@@ -94180,7 +92892,7 @@
         "energia",
         "regioni"
       ],
-      "description": null
+      "description": "Accertamenti di accisa su energia elettrica e gas per regione, settore e anno (ADM), 2022-2024."
     },
     "aifa_spesa_consumo": {
       "name": "AIFA Spesa Farmaceutica Convenzionata",
@@ -94214,7 +92926,7 @@
         "pil",
         "ameco"
       ],
-      "description": null
+      "description": "Indicatori macroeconomici AMECO della Commissione europea (PIL, debito, disoccupazione, investimenti, previsioni) per 6 paesi, 1960-2028."
     },
     "anpr_mobilita_residenziale": {
       "name": "ANPR \u2014 Mobilita Residenziale Interregionale (2022-2026)",
@@ -94244,7 +92956,7 @@
         "trasporti",
         "comuni"
       ],
-      "description": null
+      "description": "Licenze taxi e NCC per comune italiano: numero di taxi, NCC e popolazione residente, con indicatori per 10.000 abitanti."
     },
     "bdap_anagrafe_enti": {
       "name": "BDAP Anagrafe Enti Pubblici",
@@ -94306,7 +93018,7 @@
         "conto-economico",
         "bilanci"
       ],
-      "description": null
+      "description": "Conto economico del Servizio sanitario nazionale per regione e voce di bilancio (BDAP): ricavi, costi e risultato d'esercizio, 2012-2024."
     },
     "bdap_ssn_sp_per_ente": {
       "name": "Bdap Ssn Sp Per Ente",
@@ -94442,7 +93154,7 @@
         "rinnovabili",
         "pnrr"
       ],
-      "description": null
+      "description": "Comunit\u00e0 energetiche rinnovabili (CER) italiane (GSE): denominazione, potenza, impianti, utenze, comune e regione, snapshot 2025."
     },
     "inail_malattie_professionali": {
       "name": "Inail Malattie Professionali",
@@ -94505,7 +93217,7 @@
         "sfitto",
         "abitazioni"
       ],
-      "description": null
+      "description": "Abitazioni per comune e titolo di possesso (Censimento ISTAT): stock, occupate, sfitte e tasso di sfitto, 2019-2023."
     },
     "istat_asia_imprese_addetti": {
       "name": "Istat Asia Imprese Addetti",
@@ -94523,7 +93235,7 @@
         "nace",
         "nuts1"
       ],
-      "description": null
+      "description": "Imprese e addetti delle imprese attive per territorio, sezione NACE e anno (ISTAT ASIA), 2012-2024."
     },
     "istat_asia_ul": {
       "name": "Istat Asia Ul",
@@ -94645,7 +93357,7 @@
         "istat",
         "province"
       ],
-      "description": null
+      "description": "Immigrazioni per provincia di destinazione e anno (ISTAT), 2002-2024."
     },
     "istat_occupazione_provinciale": {
       "name": "ISTAT \u2014 Tasso di Occupazione Provinciale (2018-2025)",
@@ -94676,7 +93388,7 @@
         "presidi-residenziali",
         "istat"
       ],
-      "description": null
+      "description": "Ospiti dei presidi residenziali socio-assistenziali per regione, et\u00e0 e livello di assistenza (ISTAT), 2009-2023."
     },
     "istat_pendolarismo_od": {
       "name": "Istat Pendolarismo Od",
@@ -94708,7 +93420,7 @@
         "istat",
         "province"
       ],
-      "description": null
+      "description": "Permessi di soggiorno validi per provincia e cittadinanza (ISTAT), 2008-2024."
     },
     "istat_pil_territoriale": {
       "name": "PIL regionale e provinciale",
@@ -94740,7 +93452,7 @@
         "posti-letto",
         "istat"
       ],
-      "description": null
+      "description": "Presidi residenziali socio-assistenziali e sanitari per regione, utenza e caratteristiche (ISTAT): strutture e posti letto, 2009-2023."
     },
     "istat_proiezioni_demografiche": {
       "name": "Istat Proiezioni Demografiche",
@@ -94757,7 +93469,7 @@
         "popolazione",
         "forecast"
       ],
-      "description": null
+      "description": "Proiezioni demografiche ISTAT della popolazione residente per territorio, sesso ed et\u00e0, 2025-2080."
     },
     "istat_sbs_imprese": {
       "name": "Istat Sbs Imprese",
@@ -94778,7 +93490,7 @@
         "classi-dimensionali",
         "quartili"
       ],
-      "description": null
+      "description": "Statistiche strutturali delle imprese (ISTAT SBS): fatturato, valore aggiunto, occupazione, costi e classi dimensionali per settore e territorio, 2008-2024."
     },
     "istat_stranieri_residenti": {
       "name": "Istat Stranieri Residenti",
@@ -94793,7 +93505,7 @@
         "istat",
         "province"
       ],
-      "description": null
+      "description": "Stranieri residenti per provincia e cittadinanza (ISTAT), 2019-2023."
     },
     "istat_trasporto_ferroviario": {
       "name": "Istat Trasporto Ferroviario",
@@ -94810,7 +93522,7 @@
         "istat",
         "dbnomics"
       ],
-      "description": "ISTAT 117_1057 via DBnomics"
+      "description": "Trasporto ferroviario di merci in Italia (ISTAT 117_1057): tonnellate-km per area, merceologia, unit\u00e0 di carico e paese di origine/destinazione, 2004-2024."
     },
     "istat_trasporto_merci_strada": {
       "name": "Istat Trasporto Merci Strada",
@@ -94827,7 +93539,7 @@
         "dbnomics",
         "origine-destinazione"
       ],
-      "description": "ISTAT 121_330 via DBnomics \u2014 tonnellate-km per regione di carico e scarico"
+      "description": "Trasporto merci su strada per regione di carico e scarico, merceologia, tipo di trasporto e classe di distanza (ISTAT 121_330), 2008-2024."
     },
     "istat_va_branca": {
       "name": "Istat Va Branca",
@@ -94845,7 +93557,7 @@
         "nace",
         "conti-territoriali"
       ],
-      "description": null
+      "description": "Valore aggiunto per branca NACE, territorio e anno (ISTAT): prezzi correnti e costanti, 1995-2023."
     },
     "malasanita_compose": {
       "name": "Malasanita Compose",
@@ -94859,7 +93571,7 @@
         "malasanita",
         "compose"
       ],
-      "description": null
+      "description": "Compose sanitario regionale: mortalit\u00e0 evitabile, personale e posti letto ospedalieri, medici di medicina generale e pediatri per regione e anno (baseline v1/v2/v3)."
     },
     "mase_consumi_petroliferi": {
       "name": "Mase Consumi Petroliferi",
@@ -94875,7 +93587,7 @@
         "consumi",
         "serie-storica"
       ],
-      "description": null
+      "description": "Consumi mensili di prodotti petroliferi per prodotto e anno (MASE), 2002-2025."
     },
     "mase_gas_consumi": {
       "name": "Mase Gas Consumi",
@@ -94892,7 +93604,7 @@
         "provincia",
         "serie-storica"
       ],
-      "description": null
+      "description": "Consumi di gas naturale per provincia, settore e anno (MASE), 2004-2025."
     },
     "mase_gas_import": {
       "name": "Mase Gas Import",
@@ -94908,7 +93620,7 @@
         "dipendenza-energetica",
         "serie-storica"
       ],
-      "description": null
+      "description": "Importazioni di gas naturale per paese di origine, mese e anno (MASE), 1990-2024."
     },
     "mase_prezzi_carburanti_mensili": {
       "name": "Mase Prezzi Carburanti Mensili",
@@ -94925,7 +93637,7 @@
         "fiscalita",
         "serie-storica"
       ],
-      "description": null
+      "description": "Prezzi medi mensili dei carburanti e accise per prodotto (MASE), 1996-2026."
     },
     "mase_prezzi_carburanti_settimanali": {
       "name": "Mase Prezzi Carburanti Settimanali",
@@ -94941,7 +93653,7 @@
         "accise",
         "fiscalita"
       ],
-      "description": null
+      "description": "Prezzi settimanali dei carburanti e accise per prodotto (MASE), 2005-2026."
     },
     "minlavoro_agevolazioni": {
       "name": "Minlavoro Agevolazioni",
@@ -95036,7 +93748,7 @@
         "istat",
         "evitabile"
       ],
-      "description": null
+      "description": "Mortalit\u00e0 evitabile per regione, sesso, et\u00e0, istruzione e causa (ISTAT): decessi, popolazione e tassi standardizzati, 2022."
     },
     "oneri_pensioni_pa": {
       "name": "Oneri Pensioni Pa",
@@ -96231,8 +94943,8 @@
       "published": false,
       "source_id": "dataciviclab_composite",
       "registry_source": "eurostat",
-      "domain": null,
-      "category": "benchmark",
+      "domain": "finanza-pubblica",
+      "category": "economia",
       "tags": [
         "eurostat",
         "confronto",
@@ -96264,8 +94976,8 @@
       "published": false,
       "source_id": "eurostat",
       "registry_source": "eurostat",
-      "domain": null,
-      "category": "cultura",
+      "domain": "welfare-lavoro",
+      "category": "welfare-lavoro",
       "tags": [
         "cultura",
         "occupazione",
@@ -96514,8 +95226,8 @@
       "published": false,
       "source_id": "eurostat",
       "registry_source": "eurostat",
-      "domain": null,
-      "category": "digitale",
+      "domain": "finanza-pubblica",
+      "category": "economia",
       "tags": [
         "digitale",
         "internet",
@@ -97241,7 +95953,7 @@
         "giustizia-amministrativa",
         "contenzioso"
       ],
-      "description": null
+      "description": "Decreti delle sedi della Giustizia Amministrativa (CdS, CGA Sicilia, TAR, TRGA): un provvedimento pubblicato per riga con ricorso, date, esito e sezione, 2017-2026."
     },
     "ga_definizioni": {
       "name": "Ga Definizioni",
@@ -97271,7 +95983,7 @@
         "giustizia-amministrativa",
         "contenzioso"
       ],
-      "description": null
+      "description": "Ordinanze delle sedi della Giustizia Amministrativa (CdS, CGA Sicilia, TAR, TRGA): un provvedimento pubblicato per riga con ricorso, date, esito e sezione, 2017-2026."
     },
     "ga_pareri": {
       "name": "Ga Pareri",
@@ -97286,7 +95998,7 @@
         "pareri",
         "consultivo"
       ],
-      "description": null
+      "description": "Pareri delle sezioni consultive di CdS e CGA Sicilia: un parere pubblicato per riga con ricorso, date, esito e tipo di provvedimento, 2017-2026."
     },
     "ga_provvedimenti": {
       "name": "Ga Provvedimenti",
@@ -97300,7 +96012,7 @@
         "giustizia-amministrativa",
         "contenzioso"
       ],
-      "description": null
+      "description": "Provvedimenti pubblicati dalle sedi della Giustizia Amministrativa: conteggi mensili per sede e tipo di provvedimento, con provvedimenti e ricorsi definiti e non definiti, 2017-2026."
     },
     "ga_ricorsi_definiti": {
       "name": "Ga Ricorsi Definiti",
@@ -97314,7 +96026,7 @@
         "giustizia-amministrativa",
         "contenzioso"
       ],
-      "description": null
+      "description": "Ricorsi definiti per classificazione ed esito: conteggi per anno, mese, sede, materia ed esito del provvedimento, con flag esito_definitorio dalla codelist, 2017-2026."
     },
     "ga_ricorsi_pendenti": {
       "name": "Ga Ricorsi Pendenti",
@@ -97344,7 +96056,7 @@
         "giustizia-amministrativa",
         "contenzioso"
       ],
-      "description": null
+      "description": "Ricorsi pervenuti per classificazione: conteggi per anno/mese, sede e materia (classificazione_ricorso), con nomi sede canonici, 2017-2026."
     },
     "ga_ricorsi_tipo_decisione": {
       "name": "Ga Ricorsi Tipo Decisione",
@@ -97359,7 +96071,7 @@
         "contenzioso",
         "definizioni"
       ],
-      "description": null
+      "description": "Ricorsi definiti per meccanismo decisionale (sentenza o sentenza breve, decreto decisorio, altri provvedimenti) per anno, mese e sede, 2017-2026."
     },
     "ga_sentenze": {
       "name": "Ga Sentenze",
@@ -97373,7 +96085,7 @@
         "giustizia-amministrativa",
         "contenzioso"
       ],
-      "description": null
+      "description": "Sentenze delle sedi della Giustizia Amministrativa (CdS, CGA Sicilia, TAR, TRGA): un provvedimento pubblicato per riga con ricorso, date, esito e sezione, 2017-2026."
     },
     "ga_sentenze_brevi": {
       "name": "Ga Sentenze Brevi",
@@ -97388,7 +96100,7 @@
         "contenzioso",
         "sentenze-brevi"
       ],
-      "description": null
+      "description": "Sentenze e sentenze brevi per classificazione della materia: conteggi per anno, mese, sede, materia e tipo_sentenza, 2017-2026."
     },
     "openga_ricorsi_appalto": {
       "name": "Openga Ricorsi Appalto",
@@ -97402,7 +96114,7 @@
         "giustizia-amministrativa",
         "contenzioso"
       ],
-      "description": null
+      "description": "Ricorsi in materia di appalti pubblici presso le sedi della Giustizia Amministrativa, con CIG, gare, lotti, importi e stazione appaltante (OpenGA), 2023-2026."
     },
     "civile_flussi": {
       "name": "Civile Flussi",
@@ -100055,7 +98767,8 @@
         "ispra",
         "frane",
         "dissesto",
-        "idrogeologico"
+        "idrogeologico",
+        "monitoraggio"
       ],
       "description": "Inventario dei Fenomeni Franosi in Italia (IFFI). Statistiche frane per regione e provincia da IdroGEO API."
     },
