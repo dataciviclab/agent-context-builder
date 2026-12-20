@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-20T11:43:29.848672
+**Generated**: 2026-12-20T14:09:59.609239
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -18,6 +18,37 @@ Radar: 45 fonti GREEN 42 · RED 1 · Registry: 44 repo · 568 dataset
 - [Fonte] aci: missing_data → verify used items
 - [Fonte] adm_opendata: inventory change → review inventory changes
 - [Fonte] agcm: inventory change → review inventory changes
+- [Pipeline] appalti-pubblici/anac_aggiudicatari: warn — dataset.description assente
+- [Pipeline] appalti-pubblici/anac_aggiudicazioni: warn — dataset.description assente
+- [Pipeline] appalti-pubblici/anac_avvio_contratto: warn — dataset.description assente
+- [Pipeline] appalti-pubblici/anac_bandi_gara: warn — dataset.description assente
+- [Pipeline] appalti-pubblici/anac_collaudo: warn — dataset.description assente
+- [Pipeline] appalti-pubblici/anac_cup: warn — dataset.description assente
+- [Pipeline] appalti-pubblici/anac_fine_contratto: warn — dataset.description assente
+- [Pipeline] appalti-pubblici/anac_partecipanti: warn — dataset.description assente
+- [Pipeline] appalti-pubblici/anac_sospensioni: warn — dataset.description assente
+- [Pipeline] appalti-pubblici/anac_stati_avanzamento: warn — dataset.description assente
+- [Pipeline] appalti-pubblici/anac_subappalti: warn — dataset.description assente
+- [Pipeline] appalti-pubblici/anac_varianti: warn — dataset.description assente
+- [Pipeline] appalti-pubblici/anac_aggiudicatari: warn — mart senza required_columns/primary_key: mart_top_aggiudicatari
+- [Pipeline] appalti-pubblici/anac_aggiudicazioni: warn — mart senza required_columns/primary_key: mart_annuale, mart_dettaglio
+- [Pipeline] appalti-pubblici/anac_avvio_contratto: warn — mart senza required_columns/primary_key: mart_avvio_contratto
+- [Pipeline] appalti-pubblici/anac_bandi_gara: warn — mart senza required_columns/primary_key: mart_annuale, mart_trend_pnrr, mart_top_stazioni, mart_esiti_per_procedura, mart_trend_settore, mart_sa_profilo, mart_cig
+- [Pipeline] appalti-pubblici/anac_collaudo: warn — mart senza required_columns/primary_key: mart_collaudo
+- [Pipeline] appalti-pubblici/anac_cross: warn — mart senza required_columns/primary_key: mart_panoramica, mart_imprese, mart_ritardi_per_sa, mart_competitivita, mart_esecuzione, mart_ritardi_contratto, mart_collaudo_ritardo, mart_sforamento, mart_chi_paga
+- [Pipeline] appalti-pubblici/anac_cup: warn — mart senza required_columns/primary_key: mart_cup
+- [Pipeline] appalti-pubblici/anac_fine_contratto: warn — mart senza required_columns/primary_key: mart_fine_contratto, mart_motivi_fine
+- [Pipeline] appalti-pubblici/anac_fonti_finanziamento: warn — mart senza required_columns/primary_key: mart_fonti
+- [Pipeline] appalti-pubblici/anac_partecipanti: warn — mart senza required_columns/primary_key: mart_top_partecipanti
+- [Pipeline] appalti-pubblici/anac_quadro_economico: warn — mart senza required_columns/primary_key: mart_cig, mart_eventi
+- [Pipeline] appalti-pubblici/anac_sospensioni: warn — mart senza required_columns/primary_key: mart_sospensioni
+- [Pipeline] appalti-pubblici/anac_stati_avanzamento: warn — mart senza required_columns/primary_key: mart_sal, mart_cig_sal
+- [Pipeline] appalti-pubblici/anac_stazioni_appaltanti: warn — mart senza required_columns/primary_key: mart_natura, mart_territorio
+- [Pipeline] appalti-pubblici/anac_subappalti: warn — mart senza required_columns/primary_key: mart_top_subappalti
+- [Pipeline] appalti-pubblici/anac_varianti: warn — mart senza required_columns/primary_key: mart_varianti
+- [Pipeline] appalti-pubblici/anac_cross: warn — notes.md assente
+- [Pipeline] appalti-pubblici/anac_fonti_finanziamento: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] appalti-pubblici/anac_partecipanti: warn — clean.validate.primary_key assente: nessun controllo duplicati
 - [Pipeline] dataset-incubator/bdap_anagrafe_enti: warn — clean.required_columns o clean.validate.not_null assenti
 - [Pipeline] dataset-incubator/istat_elenco_comuni: warn — clean.required_columns o clean.validate.not_null assenti
 - [Pipeline] dataset-incubator/istat_pil_territoriale: warn — clean.required_columns o clean.validate.not_null assenti

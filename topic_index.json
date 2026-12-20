@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-20T11:43:29.848672",
+  "generated_at": "2026-12-20T14:09:59.609239",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -22,7 +22,7 @@
         "anac",
         "dataciviclab_composite"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-20"
     },
     "bilancio-pubblico": {
       "description": "I conti dello Stato italiano in serie storica \u2014 spesa corrente, investimenti e saldi di bilancio.",
@@ -131,7 +131,7 @@
         "mef_tesoro",
         "ocpi"
       ],
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-20"
     },
     "dichiarazioni-italia": {
       "description": "Dataset MEF dichiarazioni fiscali italiane: IRPEF, IVA, IRES, IRAP per comuni, regioni e settori ATECO",
@@ -402,7 +402,7 @@
         "dait_sut",
         "eligendo"
       ],
-      "updated_at": "2026-12-19"
+      "updated_at": "2026-12-20"
     },
     "open-inps": {
       "description": "20 dataset INPS aperti: pensioni, mercato del lavoro, welfare (NASpI, RdC/PdC, DIS-COLL) in parquet, con compose e dashboard.",
@@ -478,7 +478,7 @@
         "dataciviclab_composite",
         "italiadomani"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-20"
     },
     "open-politica": {
       "description": "La politica italiana in dati aperti: chi vota, come vota, cosa decide. Parlamento, elezioni e governo in parquet pronti per l'analisi.",
@@ -1040,11 +1040,11 @@
           "2023": 655125,
           "2024": 1213524,
           "2025": 1453920,
-          "2026": 1071679
+          "2026": 1224313
         },
-        "clean_rows": 12080809,
+        "clean_rows": 12233443,
         "last_run": {
-          "at": "2026-12-02T01:03:15.489410+00:00",
+          "at": "2026-12-20T11:33:35.680589+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -1362,7 +1362,8 @@
           "anac_bandi_gara__mart_top_stazioni",
           "anac_bandi_gara__mart_esiti_per_procedura",
           "anac_bandi_gara__mart_trend_settore",
-          "anac_bandi_gara__mart_sa_profilo"
+          "anac_bandi_gara__mart_sa_profilo",
+          "anac_bandi_gara__mart_cig"
         ]
       },
       {
@@ -1983,11 +1984,11 @@
         ],
         "category": "appalti",
         "partitions": {
-          "2026": 1543585
+          "2026": 1580845
         },
-        "clean_rows": 1543585,
+        "clean_rows": 1580845,
         "last_run": {
-          "at": "2026-12-02T01:14:26.766459+00:00",
+          "at": "2026-12-20T11:41:23.620091+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -2065,7 +2066,8 @@
           }
         ],
         "mart_refs": [
-          "anac_stati_avanzamento__mart_sal"
+          "anac_stati_avanzamento__mart_sal",
+          "anac_stati_avanzamento__mart_cig_sal"
         ]
       },
       {
@@ -2736,7 +2738,7 @@
         ],
         "category": "finanza-pubblica",
         "last_run": {
-          "at": "2026-12-18T18:18:25.227840+00:00",
+          "at": "2026-12-20T13:25:48.744074+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -5255,7 +5257,7 @@
         ],
         "category": "finanza-pubblica",
         "last_run": {
-          "at": "2026-12-02T01:19:56.698882+00:00",
+          "at": "2026-12-20T13:39:40.722349+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -26335,7 +26337,7 @@
         },
         "clean_rows": 124,
         "last_run": {
-          "at": "2026-12-18T18:17:09.636358+00:00",
+          "at": "2026-12-20T13:24:36.483949+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -26397,7 +26399,7 @@
         },
         "clean_rows": 12061,
         "last_run": {
-          "at": "2026-12-18T18:17:10.872338+00:00",
+          "at": "2026-12-20T13:24:37.696701+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -26454,7 +26456,7 @@
         },
         "clean_rows": 1233,
         "last_run": {
-          "at": "2026-12-18T18:17:12.875367+00:00",
+          "at": "2026-12-20T13:24:39.437382+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -33669,7 +33671,7 @@
         },
         "clean_rows": 115602,
         "last_run": {
-          "at": "2026-12-18T18:17:14.615944+00:00",
+          "at": "2026-12-20T13:24:40.466214+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -33757,7 +33759,7 @@
         },
         "clean_rows": 956,
         "last_run": {
-          "at": "2026-12-18T18:17:18.475740+00:00",
+          "at": "2026-12-20T13:24:44.198624+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -33834,7 +33836,7 @@
         },
         "clean_rows": 189,
         "last_run": {
-          "at": "2026-12-18T18:17:59.896932+00:00",
+          "at": "2026-12-20T13:25:23.542675+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -33927,7 +33929,7 @@
         },
         "clean_rows": 476,
         "last_run": {
-          "at": "2026-12-18T18:18:15.494218+00:00",
+          "at": "2026-12-20T13:25:39.106963+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -34030,7 +34032,7 @@
         },
         "clean_rows": 84,
         "last_run": {
-          "at": "2026-12-18T18:18:17.792045+00:00",
+          "at": "2026-12-20T13:25:41.858105+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -34085,7 +34087,7 @@
         },
         "clean_rows": 94,
         "last_run": {
-          "at": "2026-12-18T18:18:20.404487+00:00",
+          "at": "2026-12-20T13:25:44.356130+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -34928,7 +34930,7 @@
         },
         "clean_rows": 4439,
         "last_run": {
-          "at": "2026-12-18T18:18:22.218004+00:00",
+          "at": "2026-12-20T13:25:45.901249+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -54048,7 +54050,7 @@
         },
         "clean_rows": 6075430,
         "last_run": {
-          "at": "2026-12-19T20:45:07.028659+00:00",
+          "at": "2026-12-20T12:51:23.201345+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -54318,7 +54320,7 @@
         },
         "clean_rows": 326096,
         "last_run": {
-          "at": "2026-12-19T20:51:26.730624+00:00",
+          "at": "2026-12-20T12:58:00.817446+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -54470,7 +54472,7 @@
         },
         "clean_rows": 1189877,
         "last_run": {
-          "at": "2026-12-19T20:52:05.713129+00:00",
+          "at": "2026-12-20T12:58:37.558624+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -54584,7 +54586,7 @@
         },
         "clean_rows": 3784837,
         "last_run": {
-          "at": "2026-12-19T20:52:11.199748+00:00",
+          "at": "2026-12-20T12:58:42.626671+00:00",
           "year": 2022,
           "status": "SUCCESS"
         },
@@ -54766,7 +54768,7 @@
         },
         "clean_rows": 393441,
         "last_run": {
-          "at": "2026-12-19T20:56:08.030038+00:00",
+          "at": "2026-12-20T13:02:37.914526+00:00",
           "year": 2011,
           "status": "SUCCESS"
         },
@@ -54927,7 +54929,7 @@
         },
         "clean_rows": 245528,
         "last_run": {
-          "at": "2026-12-19T20:54:12.613675+00:00",
+          "at": "2026-12-20T13:00:46.448459+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -55086,7 +55088,7 @@
         },
         "clean_rows": 1009965,
         "last_run": {
-          "at": "2026-12-19T20:55:26.893500+00:00",
+          "at": "2026-12-20T13:01:57.003653+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -55442,7 +55444,7 @@
         },
         "clean_rows": 7894,
         "last_run": {
-          "at": "2026-12-19T20:44:54.670624+00:00",
+          "at": "2026-12-20T13:02:40.344196+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -60682,6 +60684,7 @@
         },
         "registry_source": "open-pnrr",
         "published": false,
+        "description": "Avanzamento degli indicatori comuni europei del PNRR per misura/submisura e semestre: valori realizzati, stimati e non disponibili, 2021-2026.",
         "tags": [
           "finanza-pubblica",
           "pnrr",
@@ -60695,7 +60698,7 @@
         },
         "clean_rows": 6030,
         "last_run": {
-          "at": "2026-12-02T01:22:27.136136+00:00",
+          "at": "2026-12-20T13:38:27.747286+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -60838,6 +60841,7 @@
         },
         "registry_source": "open-pnrr",
         "published": true,
+        "description": "Gare del PNRR (ReGiS): procedure di aggiudicazione, CIG/CUP, importi e date, 2016-2026.",
         "tags": [
           "finanza-pubblica",
           "pnrr",
@@ -60846,11 +60850,11 @@
         ],
         "category": "finanza-pubblica",
         "partitions": {
-          "2026": 282655
+          "2026": 318759
         },
-        "clean_rows": 282655,
+        "clean_rows": 318759,
         "last_run": {
-          "at": "2026-12-02T01:22:32.990814+00:00",
+          "at": "2026-12-20T13:38:31.233157+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -60981,6 +60985,7 @@
         },
         "registry_source": "open-pnrr",
         "published": false,
+        "description": "Indicatori target dei progetti PNRR per CUP e codice locale progetto: valori realizzati e programmati per periodo, 2021-2026.",
         "tags": [
           "finanza-pubblica",
           "pnrr",
@@ -60993,7 +60998,7 @@
         },
         "clean_rows": 357183,
         "last_run": {
-          "at": "2026-12-02T01:22:46.940664+00:00",
+          "at": "2026-12-20T13:38:42.067958+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -61101,6 +61106,7 @@
         },
         "registry_source": "open-pnrr",
         "published": true,
+        "description": "Pagamenti dei progetti PNRR per CUP e submisura: finanziamenti, pagamenti per fonte e tasso di assorbimento, 2021-2026.",
         "tags": [
           "finanza-pubblica",
           "pnrr",
@@ -61109,11 +61115,11 @@
         ],
         "category": "finanza-pubblica",
         "partitions": {
-          "2026": 211901
+          "2026": 445914
         },
-        "clean_rows": 211901,
+        "clean_rows": 445914,
         "last_run": {
-          "at": "2026-12-02T01:23:00.811102+00:00",
+          "at": "2026-12-20T13:38:53.147820+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -61257,6 +61263,7 @@
         },
         "registry_source": "open-pnrr",
         "published": true,
+        "description": "Progetti del PNRR (ReGiS): classificazione, CUP, finanziamenti, tempi e stato di avanzamento, 2021-2026.",
         "tags": [
           "finanza-pubblica",
           "pnrr",
@@ -61268,7 +61275,7 @@
         },
         "clean_rows": 291398,
         "last_run": {
-          "at": "2026-12-02T01:23:12.081434+00:00",
+          "at": "2026-12-20T13:39:09.699376+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -61617,6 +61624,7 @@
         },
         "registry_source": "open-pnrr",
         "published": false,
+        "description": "Quadro finanziario di programmazione del PNRR: misure e submisure con importo totale (la release dicembre 2026 non espone pi\u00f9 la ripartizione in essere/nuovi), 2021-2026.",
         "tags": [
           "finanza-pubblica",
           "pnrr",
@@ -61625,11 +61633,11 @@
         ],
         "category": "finanza-pubblica",
         "partitions": {
-          "2026": 304
+          "2026": 302
         },
-        "clean_rows": 304,
+        "clean_rows": 302,
         "last_run": {
-          "at": "2026-12-02T01:23:43.336287+00:00",
+          "at": "2026-12-20T13:39:36.231641+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -61728,16 +61736,6 @@
             "name": "importo_totale",
             "type": "DOUBLE",
             "role": "metric"
-          },
-          {
-            "name": "importo_progetti_in_essere",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "importo_progetti_nuovi",
-            "type": "DOUBLE",
-            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -61756,6 +61754,7 @@
         },
         "registry_source": "open-pnrr",
         "published": false,
+        "description": "Tag clima e digitale delle submisure PNRR: campi di intervento, coefficienti e importi di contribuzione, 2021-2026.",
         "tags": [
           "finanza-pubblica",
           "pnrr",
@@ -61769,7 +61768,7 @@
         },
         "clean_rows": 375,
         "last_run": {
-          "at": "2026-12-02T01:23:48.172873+00:00",
+          "at": "2026-12-20T13:39:38.792212+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -61859,6 +61858,11 @@
           {
             "name": "importo_digitale",
             "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
             "role": "metric"
           }
         ],
@@ -69695,6 +69699,20 @@
         "multi_file": true
       }
     },
+    "anac_bandi_gara__mart_cig": {
+      "dataset": "anac_bandi_gara",
+      "layout": "glob",
+      "table": "mart_cig",
+      "primary_key": [
+        "cig",
+        "anno_pubblicazione"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/appalti_pubblici/anac_bandi_gara/*/mart_cig.parquet",
+        "multi_file": true
+      }
+    },
     "anac_bandi_gara__mart_esiti_per_procedura": {
       "dataset": "anac_bandi_gara",
       "layout": "glob",
@@ -69932,6 +69950,21 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/appalti_pubblici/anac_sospensioni/2026/mart_sospensioni.parquet",
+        "multi_file": false
+      }
+    },
+    "anac_stati_avanzamento__mart_cig_sal": {
+      "dataset": "anac_stati_avanzamento",
+      "layout": "year",
+      "table": "mart_cig_sal",
+      "primary_key": [
+        "cig",
+        "id_aggiudicazione",
+        "progressivo_sal"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/appalti_pubblici/anac_stati_avanzamento/2026/mart_cig_sal.parquet",
         "multi_file": false
       }
     },
@@ -83595,6 +83628,9 @@
       "dataset": "pinqua",
       "layout": "year",
       "table": "mart_pinqua_catena",
+      "primary_key": [
+        "cup"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-pnrr/pinqua/2026/mart_pinqua_catena.parquet",
@@ -83749,6 +83785,9 @@
       "dataset": "pnrr_pagamenti",
       "layout": "year",
       "table": "mart_sintesi",
+      "primary_key": [
+        "n_progetti_con_pagamenti"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-pnrr/pnrr_pagamenti/2026/mart_sintesi.parquet",
@@ -83815,6 +83854,9 @@
       "dataset": "pnrr_quadro_finanziario",
       "layout": "year",
       "table": "mart_sintesi",
+      "primary_key": [
+        "n_submisure"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-pnrr/pnrr_quadro_finanziario/2026/mart_sintesi.parquet",
@@ -83825,6 +83867,9 @@
       "dataset": "pnrr_tag_clima_digitale",
       "layout": "year",
       "table": "mart_sintesi",
+      "primary_key": [
+        "n_submisure"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-pnrr/pnrr_tag_clima_digitale/2026/mart_sintesi.parquet",
@@ -89761,6 +89806,254 @@
     ]
   },
   "checks": [
+    {
+      "id": "anac_aggiudicatari",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_aggiudicazioni",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_avvio_contratto",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_bandi_gara",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_collaudo",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_cup",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_fine_contratto",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_partecipanti",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_sospensioni",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_stati_avanzamento",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_subappalti",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_varianti",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
+      "rule": "missing_description",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_aggiudicatari",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_top_aggiudicatari",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_aggiudicazioni",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_annuale, mart_dettaglio",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_avvio_contratto",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_avvio_contratto",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_bandi_gara",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_annuale, mart_trend_pnrr, mart_top_stazioni, mart_esiti_per_procedura, mart_trend_settore, mart_sa_profilo, mart_cig",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_collaudo",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_collaudo",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_cross",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_panoramica, mart_imprese, mart_ritardi_per_sa, mart_competitivita, mart_esecuzione, mart_ritardi_contratto, mart_collaudo_ritardo, mart_sforamento, mart_chi_paga",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_cup",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_cup",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_fine_contratto",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_fine_contratto, mart_motivi_fine",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_fonti_finanziamento",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_fonti",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_partecipanti",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_top_partecipanti",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_quadro_economico",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_cig, mart_eventi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_sospensioni",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_sospensioni",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_stati_avanzamento",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_sal, mart_cig_sal",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_stazioni_appaltanti",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_natura, mart_territorio",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_subappalti",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_top_subappalti",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_varianti",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_varianti",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_cross",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
+      "rule": "missing_notes",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_fonti_finanziamento",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key",
+      "repo": "appalti-pubblici"
+    },
+    {
+      "id": "anac_partecipanti",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key",
+      "repo": "appalti-pubblici"
+    },
     {
       "id": "bdap_anagrafe_enti",
       "status": "warn",
@@ -100426,7 +100719,7 @@
         "milestones",
         "target"
       ],
-      "description": null
+      "description": "Avanzamento degli indicatori comuni europei del PNRR per misura/submisura e semestre: valori realizzati, stimati e non disponibili, 2021-2026."
     },
     "pnrr_gare": {
       "name": "Pnrr Gare",
@@ -100441,7 +100734,7 @@
         "appalti",
         "gare"
       ],
-      "description": null
+      "description": "Gare del PNRR (ReGiS): procedure di aggiudicazione, CIG/CUP, importi e date, 2016-2026."
     },
     "pnrr_indicatori_target": {
       "name": "Pnrr Indicatori Target",
@@ -100456,7 +100749,7 @@
         "indicatori",
         "target"
       ],
-      "description": null
+      "description": "Indicatori target dei progetti PNRR per CUP e codice locale progetto: valori realizzati e programmati per periodo, 2021-2026."
     },
     "pnrr_pagamenti": {
       "name": "Pnrr Pagamenti",
@@ -100471,7 +100764,7 @@
         "pagamenti",
         "rendicontazione"
       ],
-      "description": null
+      "description": "Pagamenti dei progetti PNRR per CUP e submisura: finanziamenti, pagamenti per fonte e tasso di assorbimento, 2021-2026."
     },
     "pnrr_progetti": {
       "name": "Pnrr Progetti",
@@ -100485,7 +100778,7 @@
         "pnrr",
         "progetti"
       ],
-      "description": null
+      "description": "Progetti del PNRR (ReGiS): classificazione, CUP, finanziamenti, tempi e stato di avanzamento, 2021-2026."
     },
     "pnrr_quadro_finanziario": {
       "name": "Pnrr Quadro Finanziario",
@@ -100500,7 +100793,7 @@
         "programmazione",
         "misure"
       ],
-      "description": null
+      "description": "Quadro finanziario di programmazione del PNRR: misure e submisure con importo totale (la release dicembre 2026 non espone pi\u00f9 la ripartizione in essere/nuovi), 2021-2026."
     },
     "pnrr_tag_clima_digitale": {
       "name": "Pnrr Tag Clima Digitale",
@@ -100516,7 +100809,7 @@
         "digitale",
         "tag"
       ],
-      "description": null
+      "description": "Tag clima e digitale delle submisure PNRR: campi di intervento, coefficienti e importi di contribuzione, 2021-2026."
     },
     "atti": {
       "name": "Atti",
