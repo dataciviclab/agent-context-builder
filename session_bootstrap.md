@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-20T16:56:11.704608
+**Generated**: 2026-12-20T21:10:05.762171
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -11,9 +11,9 @@ Radar: 45 fonti GREEN 42 · RED 1 · Registry: 44 repo · 568 dataset
 
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
-- [PR] costituzione-italiana#58: chore(raw): dichiara purpose e reason per i 5 script
 - [PR] data-explorer#387: docs(agenti-ai): allinea a 12 tool (join_suggestions, mart)
 - [PR] dataciviclab#468: docs(agenti-ai): allinea a 12 tool (join_suggestions, mart)
+- [PR] dataset-incubator#997: feat(candidates): mart comunali e fix alle fonti (posti letto + accoglienza)
 - [PR] 7 dependabot bump (skipped)
 - [Fonte] aci: missing_data → verify used items
 - [Fonte] adm_opendata: inventory change → review inventory changes

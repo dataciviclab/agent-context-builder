@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-20T16:56:11.704608",
+  "generated_at": "2026-12-20T21:10:05.762171",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -49,7 +49,7 @@
         "normattiva",
         "wikisource"
       ],
-      "updated_at": "2026-12-17"
+      "updated_at": "2026-12-20"
     },
     "data-explorer": {
       "description": "Esplora i dati del DataCivicLab \u2014 catalogo pubblico, query e visualizzazioni.",
@@ -350,7 +350,7 @@
       "sources": [
         "cnel_archivio"
       ],
-      "updated_at": "2026-12-08"
+      "updated_at": "2026-12-20"
     },
     "open-coesione": {
       "description": "346 miliardi di politiche di coesione, aperti e interrogabili",
@@ -2534,7 +2534,7 @@
         },
         "clean_rows": 2764,
         "last_run": {
-          "at": "2026-12-17T16:25:25.295573+00:00",
+          "at": "2026-12-20T16:59:02.511376+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -2708,10 +2708,145 @@
         ],
         "category": "sanita",
         "last_run": {
-          "at": "2026-11-29T21:32:05.568749+00:00",
+          "at": "2026-12-20T17:07:10.747076+00:00",
           "year": 2022,
           "status": "SUCCESS"
         },
+        "columns": [
+          {
+            "name": "anno",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "year"
+          },
+          {
+            "name": "codice_regione",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "region_code"
+          },
+          {
+            "name": "cod_territorio",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "regione",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "region_code"
+          },
+          {
+            "name": "territorio_istat",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "pop_residente",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "medici_mmg",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "pediatri",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "personale_ospedaliero",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "medici_ospedalieri",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "infermieri",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "posti_letto_previsti",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "posti_letto_utilizzati",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "decessi_regionali",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "pop_media_30plus",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "tasso_grezzo_10000_30plus",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "medici_mmg_per_100k",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "pediatri_per_100k",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "medici_osp_per_100k",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "infermieri_per_100k",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "personale_osp_per_100k",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "posti_letto_previsti_per_100k",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "posti_letto_utilizzati_per_100k",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "decessi_30plus_per_100k_pop_totale",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "join_c_ok",
+            "type": "BOOLEAN",
+            "role": "dimension"
+          },
+          {
+            "name": "join_d_ok",
+            "type": "BOOLEAN",
+            "role": "dimension"
+          }
+        ],
         "mart_refs": [
           "malasanita_compose__mart_compose_regioni_v1",
           "malasanita_compose__mart_compose_regioni_v2",
@@ -12402,7 +12537,7 @@
         },
         "clean_rows": 157,
         "last_run": {
-          "at": "2026-12-17T16:24:03.437314+00:00",
+          "at": "2026-12-20T16:58:00.289715+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12480,11 +12615,11 @@
         ],
         "category": "giustizia",
         "partitions": {
-          "2026": 933
+          "2026": 913
         },
-        "clean_rows": 933,
+        "clean_rows": 913,
         "last_run": {
-          "at": "2026-12-17T16:24:04.565496+00:00",
+          "at": "2026-12-20T16:58:01.182504+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12581,7 +12716,7 @@
         },
         "clean_rows": 137,
         "last_run": {
-          "at": "2026-12-17T16:24:08.757241+00:00",
+          "at": "2026-12-20T16:58:05.087967+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12662,11 +12797,11 @@
         ],
         "category": "giustizia",
         "partitions": {
-          "2026": 46731
+          "2026": 46745
         },
-        "clean_rows": 46731,
+        "clean_rows": 46745,
         "last_run": {
-          "at": "2026-12-17T16:24:10.530597+00:00",
+          "at": "2026-12-20T16:58:06.413974+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12777,11 +12912,11 @@
         ],
         "category": "giustizia",
         "partitions": {
-          "2026": 22453
+          "2026": 22458
         },
-        "clean_rows": 22453,
+        "clean_rows": 22458,
         "last_run": {
-          "at": "2026-12-17T16:24:32.958586+00:00",
+          "at": "2026-12-20T16:58:21.867773+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12886,11 +13021,11 @@
         ],
         "category": "giustizia",
         "partitions": {
-          "2026": 46788
+          "2026": 46803
         },
-        "clean_rows": 46788,
+        "clean_rows": 46803,
         "last_run": {
-          "at": "2026-12-17T16:25:42.081931+00:00",
+          "at": "2026-12-20T16:59:15.850402+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -13042,7 +13177,7 @@
         },
         "clean_rows": 10076,
         "last_run": {
-          "at": "2026-12-17T16:25:22.288949+00:00",
+          "at": "2026-12-20T16:58:58.920860+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -13116,7 +13251,7 @@
         },
         "clean_rows": 50,
         "last_run": {
-          "at": "2026-12-17T16:25:20.077763+00:00",
+          "at": "2026-12-20T16:58:56.328123+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -14231,7 +14366,7 @@
         },
         "clean_rows": 713,
         "last_run": {
-          "at": "2026-11-29T20:39:46.272652+00:00",
+          "at": "2026-12-20T16:18:22.777101+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -14332,7 +14467,7 @@
         },
         "clean_rows": 1721138,
         "last_run": {
-          "at": "2026-11-29T22:15:59.886888+00:00",
+          "at": "2026-12-20T16:22:14.662740+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -14446,6 +14581,11 @@
             "type": "DOUBLE",
             "role": "metric",
             "description": "Spesa convenzionata SSN (euro)"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -14482,7 +14622,7 @@
         },
         "clean_rows": 1542,
         "last_run": {
-          "at": "2026-11-29T21:35:38.789051+00:00",
+          "at": "2026-12-20T16:22:39.335995+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -14561,11 +14701,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 23885
+          "2026": 24307
         },
-        "clean_rows": 23885,
+        "clean_rows": 24307,
         "last_run": {
-          "at": "2026-11-29T20:55:19.821511+00:00",
+          "at": "2026-12-20T16:22:55.129097+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -14652,7 +14792,7 @@
         },
         "clean_rows": 176,
         "last_run": {
-          "at": "2026-11-26T12:26:51.403162+00:00",
+          "at": "2026-12-20T16:22:56.676896+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -14719,7 +14859,7 @@
         },
         "clean_rows": 47213,
         "last_run": {
-          "at": "2026-11-29T20:57:12.003145+00:00",
+          "at": "2026-12-20T16:27:25.075712+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -14908,6 +15048,11 @@
             "type": "VARCHAR",
             "role": "dimension",
             "description": "Tipologia di ospiti accolti (UOMINI, NUCLEI FAMILIARI, ecc.)"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -14937,7 +15082,7 @@
         },
         "clean_rows": 6103,
         "last_run": {
-          "at": "2026-11-29T21:03:53.918830+00:00",
+          "at": "2026-12-20T17:03:48.555353+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -15078,6 +15223,11 @@
             "type": "BIGINT",
             "role": "metric",
             "description": "Popolazione residente della regione"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -15107,7 +15257,7 @@
         },
         "clean_rows": 46299,
         "last_run": {
-          "at": "2026-11-29T21:03:58.894537+00:00",
+          "at": "2026-12-20T17:03:51.421152+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -15309,7 +15459,7 @@
         },
         "clean_rows": 7894,
         "last_run": {
-          "at": "2026-11-26T12:39:46.071003+00:00",
+          "at": "2026-12-20T17:07:03.776346+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -15585,7 +15735,7 @@
         },
         "clean_rows": 7894,
         "last_run": {
-          "at": "2026-11-26T12:40:26.434679+00:00",
+          "at": "2026-12-20T17:07:17.580503+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -15842,7 +15992,7 @@
         },
         "clean_rows": 59309,
         "last_run": {
-          "at": "2026-11-26T10:09:46.193764+00:00",
+          "at": "2026-12-20T16:36:10.981636+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -16020,7 +16170,7 @@
         },
         "clean_rows": 18756,
         "last_run": {
-          "at": "2026-11-29T21:04:03.317275+00:00",
+          "at": "2026-12-20T17:02:29.175776+00:00",
           "year": 2021,
           "status": "SUCCESS"
         },
@@ -16154,7 +16304,7 @@
         },
         "clean_rows": 46501,
         "last_run": {
-          "at": "2026-11-29T22:43:17.393788+00:00",
+          "at": "2026-12-20T17:03:28.606760+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -16335,7 +16485,7 @@
         },
         "clean_rows": 6989,
         "last_run": {
-          "at": "2026-11-29T22:43:33.662095+00:00",
+          "at": "2026-12-20T17:03:41.139214+00:00",
           "year": 2022,
           "status": "SUCCESS"
         },
@@ -16529,7 +16679,7 @@
         },
         "clean_rows": 106,
         "last_run": {
-          "at": "2026-11-29T21:29:58.039507+00:00",
+          "at": "2026-12-20T17:03:59.195804+00:00",
           "year": 2022,
           "status": "SUCCESS"
         },
@@ -16800,7 +16950,7 @@
         },
         "clean_rows": 508,
         "last_run": {
-          "at": "2026-11-29T21:31:02.026008+00:00",
+          "at": "2026-12-20T17:04:06.888030+00:00",
           "year": 2022,
           "status": "SUCCESS"
         },
@@ -17003,11 +17153,11 @@
           "2022": 10323,
           "2023": 8559,
           "2024": 6934,
-          "2025": 6764
+          "2025": 6970
         },
-        "clean_rows": 47187,
+        "clean_rows": 47393,
         "last_run": {
-          "at": "2026-11-26T11:51:11.396178+00:00",
+          "at": "2026-12-20T16:40:00.523080+00:00",
           "year": 2020,
           "status": "SUCCESS"
         },
@@ -17263,6 +17413,11 @@
             "name": "project_id",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -17300,7 +17455,7 @@
         },
         "clean_rows": 903,
         "last_run": {
-          "at": "2026-11-25T18:14:40.545904+00:00",
+          "at": "2026-12-20T16:40:44.222375+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -17406,7 +17561,7 @@
         },
         "clean_rows": 375046,
         "last_run": {
-          "at": "2026-11-29T20:47:58.773089+00:00",
+          "at": "2026-12-20T16:40:51.489805+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -17525,6 +17680,11 @@
             "name": "gestione",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -17559,7 +17719,7 @@
         },
         "clean_rows": 161561,
         "last_run": {
-          "at": "2026-12-16T13:26:52.910160+00:00",
+          "at": "2026-12-20T16:41:31.458156+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -19748,7 +19908,7 @@
         },
         "clean_rows": 96464,
         "last_run": {
-          "at": "2026-11-29T21:28:17.400654+00:00",
+          "at": "2026-12-20T16:42:47.101368+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -19836,7 +19996,7 @@
         },
         "clean_rows": 1558872,
         "last_run": {
-          "at": "2026-11-29T21:20:29.757294+00:00",
+          "at": "2026-12-20T16:43:58.042371+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -20014,7 +20174,7 @@
         },
         "clean_rows": 990,
         "last_run": {
-          "at": "2026-11-29T22:25:39.956477+00:00",
+          "at": "2026-12-20T16:52:27.496866+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -20202,7 +20362,7 @@
         },
         "clean_rows": 15118,
         "last_run": {
-          "at": "2026-11-29T20:40:07.872131+00:00",
+          "at": "2026-12-20T16:53:01.480053+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -20299,7 +20459,7 @@
         },
         "clean_rows": 665175,
         "last_run": {
-          "at": "2026-11-29T21:29:27.465500+00:00",
+          "at": "2026-12-20T16:55:40.192642+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -20359,7 +20519,7 @@
         },
         "clean_rows": 10584,
         "last_run": {
-          "at": "2026-11-29T22:23:39.258692+00:00",
+          "at": "2026-12-20T17:07:18.115795+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -20455,7 +20615,7 @@
         },
         "clean_rows": 29694,
         "last_run": {
-          "at": "2026-11-25T18:52:27.156161+00:00",
+          "at": "2026-12-20T16:55:49.953816+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -20608,7 +20768,7 @@
         },
         "clean_rows": 31522,
         "last_run": {
-          "at": "2026-11-29T21:28:07.196953+00:00",
+          "at": "2026-12-20T17:01:35.124765+00:00",
           "year": 2022,
           "status": "SUCCESS"
         },
@@ -20725,7 +20885,7 @@
         },
         "clean_rows": 5592572,
         "last_run": {
-          "at": "2026-11-29T22:29:47.565596+00:00",
+          "at": "2026-12-20T17:09:45.104736+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -22176,7 +22336,7 @@
         },
         "clean_rows": 413952,
         "last_run": {
-          "at": "2026-11-29T21:36:00.956735+00:00",
+          "at": "2026-12-20T16:57:02.769778+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -22245,7 +22405,7 @@
         },
         "clean_rows": 2304,
         "last_run": {
-          "at": "2026-11-29T21:36:26.068881+00:00",
+          "at": "2026-12-20T16:57:28.550284+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -22311,7 +22471,7 @@
         },
         "clean_rows": 7104,
         "last_run": {
-          "at": "2026-11-29T21:37:03.466567+00:00",
+          "at": "2026-12-20T16:57:52.837311+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -22382,7 +22542,7 @@
         },
         "clean_rows": 3984,
         "last_run": {
-          "at": "2026-11-29T21:37:40.111512+00:00",
+          "at": "2026-12-20T16:58:13.032807+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -22449,11 +22609,11 @@
         ],
         "category": "energia",
         "partitions": {
-          "2026": 2290
+          "2026": 2298
         },
-        "clean_rows": 2290,
+        "clean_rows": 2298,
         "last_run": {
-          "at": "2026-11-29T20:47:42.391125+00:00",
+          "at": "2026-12-20T16:58:32.754122+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -22541,11 +22701,11 @@
         ],
         "category": "energia",
         "partitions": {
-          "2026": 6944
+          "2026": 6960
         },
-        "clean_rows": 6944,
+        "clean_rows": 6960,
         "last_run": {
-          "at": "2026-12-01T17:49:17.482876+00:00",
+          "at": "2026-12-20T16:58:38.342617+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -22634,7 +22794,7 @@
         },
         "clean_rows": 2868,
         "last_run": {
-          "at": "2026-11-29T20:48:33.500257+00:00",
+          "at": "2026-12-20T16:58:41.441977+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -22697,6 +22857,11 @@
             "name": "valore",
             "type": "DOUBLE",
             "role": "metric"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -22731,7 +22896,7 @@
         },
         "clean_rows": 23598,
         "last_run": {
-          "at": "2026-11-29T20:49:40.259888+00:00",
+          "at": "2026-12-20T16:59:14.878325+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -22828,6 +22993,11 @@
           {
             "name": "valore",
             "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
             "role": "metric"
           }
         ],
@@ -23458,7 +23628,7 @@
         },
         "clean_rows": 56347,
         "last_run": {
-          "at": "2026-12-02T22:52:48.508865+00:00",
+          "at": "2026-12-20T17:02:24.821589+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -23610,7 +23780,7 @@
         },
         "clean_rows": 2465,
         "last_run": {
-          "at": "2026-11-29T21:04:02.722028+00:00",
+          "at": "2026-12-20T17:03:54.752775+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -23678,7 +23848,7 @@
         },
         "clean_rows": 172964,
         "last_run": {
-          "at": "2026-11-29T22:09:43.924988+00:00",
+          "at": "2026-12-20T17:06:19.691688+00:00",
           "year": 2020,
           "status": "SUCCESS"
         },
@@ -24072,6 +24242,11 @@
             "type": "BOOLEAN",
             "role": "dimension",
             "description": "Appalto ricorrente"
+          },
+          {
+            "name": "occorrenza",
+            "type": "BIGINT",
+            "role": "metric"
           }
         ],
         "mart_refs": [
@@ -47844,7 +48019,7 @@
         },
         "clean_rows": 95899,
         "last_run": {
-          "at": "2026-12-02T01:18:00.997809+00:00",
+          "at": "2026-12-20T18:29:22.019037+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -47956,7 +48131,7 @@
         },
         "clean_rows": 611,
         "last_run": {
-          "at": "2026-12-02T01:28:39.303126+00:00",
+          "at": "2026-12-20T18:39:13.809522+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -48044,11 +48219,11 @@
         ],
         "category": "welfare-lavoro",
         "partitions": {
-          "2026": 7806
+          "2026": 7818
         },
-        "clean_rows": 7806,
+        "clean_rows": 7818,
         "last_run": {
-          "at": "2026-12-02T01:28:41.813367+00:00",
+          "at": "2026-12-20T18:39:14.869847+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
