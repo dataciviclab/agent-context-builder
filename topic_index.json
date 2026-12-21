@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-20T21:10:05.762171",
+  "generated_at": "2026-12-21T04:17:22.799080",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -188,7 +188,7 @@
         "istat_sdmx",
         "rica_crea"
       ],
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-20"
     },
     "giustizia-amministrativa": {
       "description": "Contenzioso, sentenze e provvedimenti della Giustizia Amministrativa italiana \u2014 31 sedi, 2017-2026",
@@ -362,7 +362,7 @@
       "sources": [
         "opencoesione"
       ],
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-21"
     },
     "open-consip": {
       "description": "Come la PA italiana acquista beni e servizi via Consip, e con quali differenze territoriali?",
@@ -14366,7 +14366,7 @@
         },
         "clean_rows": 713,
         "last_run": {
-          "at": "2026-12-20T16:18:22.777101+00:00",
+          "at": "2026-12-20T22:30:48.981850+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -14622,7 +14622,7 @@
         },
         "clean_rows": 1542,
         "last_run": {
-          "at": "2026-12-20T16:22:39.335995+00:00",
+          "at": "2026-12-20T22:09:23.939110+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -14705,7 +14705,7 @@
         },
         "clean_rows": 24307,
         "last_run": {
-          "at": "2026-12-20T16:22:55.129097+00:00",
+          "at": "2026-12-20T22:09:46.265219+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -14792,7 +14792,7 @@
         },
         "clean_rows": 176,
         "last_run": {
-          "at": "2026-12-20T16:22:56.676896+00:00",
+          "at": "2026-12-20T22:30:53.197008+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -14859,7 +14859,7 @@
         },
         "clean_rows": 47213,
         "last_run": {
-          "at": "2026-12-20T16:27:25.075712+00:00",
+          "at": "2026-12-20T21:55:06.125456+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -14909,7 +14909,7 @@
           },
           {
             "name": "comune_codice_istat",
-            "type": "BIGINT",
+            "type": "VARCHAR",
             "role": "dimension",
             "semantic_type": "municipality_code",
             "description": "Codice ISTAT del comune (6 cifre, join con comuni_master)"
@@ -15056,7 +15056,8 @@
           }
         ],
         "mart_refs": [
-          "centri_accoglienza_italia__centri_regione"
+          "centri_accoglienza_italia__centri_regione",
+          "centri_accoglienza_italia__mart_comuni"
         ]
       },
       {
@@ -15082,7 +15083,7 @@
         },
         "clean_rows": 6103,
         "last_run": {
-          "at": "2026-12-20T17:03:48.555353+00:00",
+          "at": "2026-12-20T21:56:16.301838+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -15150,7 +15151,7 @@
           },
           {
             "name": "comune_codice_istat",
-            "type": "BIGINT",
+            "type": "VARCHAR",
             "role": "dimension",
             "semantic_type": "municipality_code",
             "description": "Codice ISTAT del comune (6 cifre, join con comuni_master)"
@@ -15231,7 +15232,8 @@
           }
         ],
         "mart_refs": [
-          "sai_progetti_italia__progetti_regione"
+          "sai_progetti_italia__progetti_regione",
+          "sai_progetti_italia__mart_comuni"
         ]
       },
       {
@@ -15257,7 +15259,7 @@
         },
         "clean_rows": 46299,
         "last_run": {
-          "at": "2026-12-20T17:03:51.421152+00:00",
+          "at": "2026-12-20T21:56:19.510359+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -15301,7 +15303,7 @@
           },
           {
             "name": "comune_codice_istat",
-            "type": "BIGINT",
+            "type": "VARCHAR",
             "role": "dimension",
             "semantic_type": "municipality_code",
             "description": "Codice ISTAT del comune (6 cifre, join con comuni_master)"
@@ -15407,7 +15409,7 @@
           },
           {
             "name": "data_fine",
-            "type": "VARCHAR",
+            "type": "DATE",
             "role": "dimension",
             "description": "Data di fine attivit\u00e0 (vuota se ancora attiva)"
           },
@@ -15431,7 +15433,8 @@
           }
         ],
         "mart_refs": [
-          "sai_strutture_italia__strutture_regione"
+          "sai_strutture_italia__strutture_regione",
+          "sai_strutture_italia__mart_comuni"
         ]
       }
     ],
@@ -15459,7 +15462,7 @@
         },
         "clean_rows": 7894,
         "last_run": {
-          "at": "2026-12-20T17:07:03.776346+00:00",
+          "at": "2026-12-20T22:30:58.288337+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -15858,11 +15861,11 @@
         ],
         "category": "finanza-pubblica",
         "partitions": {
-          "2026": 965
+          "2026": 1064
         },
-        "clean_rows": 965,
+        "clean_rows": 1064,
         "last_run": {
-          "at": "2026-11-26T11:47:50.624080+00:00",
+          "at": "2026-12-20T22:56:58.419402+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -15992,7 +15995,7 @@
         },
         "clean_rows": 59309,
         "last_run": {
-          "at": "2026-12-20T16:36:10.981636+00:00",
+          "at": "2026-12-20T22:09:59.352165+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -16170,7 +16173,7 @@
         },
         "clean_rows": 18756,
         "last_run": {
-          "at": "2026-12-20T17:02:29.175776+00:00",
+          "at": "2026-12-20T23:16:21.840792+00:00",
           "year": 2021,
           "status": "SUCCESS"
         },
@@ -16304,7 +16307,7 @@
         },
         "clean_rows": 46501,
         "last_run": {
-          "at": "2026-12-20T17:03:28.606760+00:00",
+          "at": "2026-12-20T21:56:07.216206+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -16372,7 +16375,7 @@
           },
           {
             "name": "codice_comune",
-            "type": "INTEGER",
+            "type": "VARCHAR",
             "role": "dimension",
             "semantic_type": "municipality_code",
             "description": "Codice ISTAT comune"
@@ -16459,7 +16462,8 @@
           }
         ],
         "mart_refs": [
-          "posti_letto_stabilimento__mart_regioni_disciplina"
+          "posti_letto_stabilimento__mart_regioni_disciplina",
+          "posti_letto_stabilimento__mart_comuni"
         ]
       },
       {
@@ -16485,7 +16489,7 @@
         },
         "clean_rows": 6989,
         "last_run": {
-          "at": "2026-12-20T17:03:41.139214+00:00",
+          "at": "2026-12-20T22:14:40.940530+00:00",
           "year": 2022,
           "status": "SUCCESS"
         },
@@ -16679,7 +16683,7 @@
         },
         "clean_rows": 106,
         "last_run": {
-          "at": "2026-12-20T17:03:59.195804+00:00",
+          "at": "2026-12-20T22:15:59.051178+00:00",
           "year": 2022,
           "status": "SUCCESS"
         },
@@ -16950,7 +16954,7 @@
         },
         "clean_rows": 508,
         "last_run": {
-          "at": "2026-12-20T17:04:06.888030+00:00",
+          "at": "2026-12-20T22:17:14.746559+00:00",
           "year": 2022,
           "status": "SUCCESS"
         },
@@ -17157,7 +17161,7 @@
         },
         "clean_rows": 47393,
         "last_run": {
-          "at": "2026-12-20T16:40:00.523080+00:00",
+          "at": "2026-12-20T23:01:05.515419+00:00",
           "year": 2020,
           "status": "SUCCESS"
         },
@@ -17561,7 +17565,7 @@
         },
         "clean_rows": 375046,
         "last_run": {
-          "at": "2026-12-20T16:40:51.489805+00:00",
+          "at": "2026-12-20T22:13:38.296847+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -17719,7 +17723,7 @@
         },
         "clean_rows": 161561,
         "last_run": {
-          "at": "2026-12-20T16:41:31.458156+00:00",
+          "at": "2026-12-20T22:10:11.263555+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -19632,7 +19636,7 @@
         },
         "clean_rows": 35,
         "last_run": {
-          "at": "2026-11-29T22:16:16.017628+00:00",
+          "at": "2026-12-20T23:01:45.482321+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -19996,7 +20000,7 @@
         },
         "clean_rows": 1558872,
         "last_run": {
-          "at": "2026-12-20T16:43:58.042371+00:00",
+          "at": "2026-12-20T23:01:47.676549+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -20768,7 +20772,7 @@
         },
         "clean_rows": 31522,
         "last_run": {
-          "at": "2026-12-20T17:01:35.124765+00:00",
+          "at": "2026-12-20T22:14:15.331064+00:00",
           "year": 2022,
           "status": "SUCCESS"
         },
@@ -22336,7 +22340,7 @@
         },
         "clean_rows": 413952,
         "last_run": {
-          "at": "2026-12-20T16:57:02.769778+00:00",
+          "at": "2026-12-20T23:10:42.851822+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -22405,7 +22409,7 @@
         },
         "clean_rows": 2304,
         "last_run": {
-          "at": "2026-12-20T16:57:28.550284+00:00",
+          "at": "2026-12-20T23:11:06.397697+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -22471,7 +22475,7 @@
         },
         "clean_rows": 7104,
         "last_run": {
-          "at": "2026-12-20T16:57:52.837311+00:00",
+          "at": "2026-12-20T23:11:37.919825+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -22542,7 +22546,7 @@
         },
         "clean_rows": 3984,
         "last_run": {
-          "at": "2026-12-20T16:58:13.032807+00:00",
+          "at": "2026-12-20T23:12:05.402651+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -22794,7 +22798,7 @@
         },
         "clean_rows": 2868,
         "last_run": {
-          "at": "2026-12-20T16:58:41.441977+00:00",
+          "at": "2026-12-20T23:12:26.189285+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -22896,7 +22900,7 @@
         },
         "clean_rows": 23598,
         "last_run": {
-          "at": "2026-12-20T16:59:14.878325+00:00",
+          "at": "2026-12-20T23:13:12.507888+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -23512,7 +23516,7 @@
         },
         "clean_rows": 3586,
         "last_run": {
-          "at": "2026-11-26T14:01:40.516825+00:00",
+          "at": "2026-12-20T23:15:09.424928+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -23628,7 +23632,7 @@
         },
         "clean_rows": 56347,
         "last_run": {
-          "at": "2026-12-20T17:02:24.821589+00:00",
+          "at": "2026-12-20T23:16:14.846618+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -23780,7 +23784,7 @@
         },
         "clean_rows": 2465,
         "last_run": {
-          "at": "2026-12-20T17:03:54.752775+00:00",
+          "at": "2026-12-20T22:15:45.846720+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -39699,7 +39703,7 @@
         },
         "clean_rows": 135,
         "last_run": {
-          "at": "2026-12-03T14:35:53.943352+00:00",
+          "at": "2026-12-20T21:30:26.505831+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -39816,7 +39820,7 @@
         },
         "clean_rows": 9673,
         "last_run": {
-          "at": "2026-12-03T14:36:07.452293+00:00",
+          "at": "2026-12-20T21:30:29.183984+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -48616,7 +48620,7 @@
         },
         "clean_rows": 4922602,
         "last_run": {
-          "at": "2026-12-18T17:49:24.930630+00:00",
+          "at": "2026-12-21T00:03:31.161574+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -48702,7 +48706,7 @@
         },
         "clean_rows": 2751345,
         "last_run": {
-          "at": "2026-12-18T17:49:33.466690+00:00",
+          "at": "2026-12-21T00:03:40.013719+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -48768,7 +48772,7 @@
         },
         "clean_rows": 3711947,
         "last_run": {
-          "at": "2026-12-18T17:49:38.691863+00:00",
+          "at": "2026-12-21T00:03:45.258846+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -48855,7 +48859,7 @@
         },
         "clean_rows": 2458097,
         "last_run": {
-          "at": "2026-12-18T17:49:43.324236+00:00",
+          "at": "2026-12-21T00:03:49.902539+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -48974,7 +48978,7 @@
         },
         "clean_rows": 5656051,
         "last_run": {
-          "at": "2026-12-18T17:49:53.748675+00:00",
+          "at": "2026-12-21T00:04:00.470740+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -49063,7 +49067,7 @@
         },
         "clean_rows": 2341583,
         "last_run": {
-          "at": "2026-12-18T17:50:03.379374+00:00",
+          "at": "2026-12-21T00:04:09.463679+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -49409,7 +49413,7 @@
         },
         "clean_rows": 131350,
         "last_run": {
-          "at": "2026-12-18T17:50:40.887055+00:00",
+          "at": "2026-12-21T00:04:26.496375+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -49848,7 +49852,7 @@
         },
         "clean_rows": 7234741,
         "last_run": {
-          "at": "2026-12-18T17:50:45.174195+00:00",
+          "at": "2026-12-21T00:04:29.628419+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -71547,6 +71551,20 @@
         "multi_file": false
       }
     },
+    "centri_accoglienza_italia__mart_comuni": {
+      "dataset": "centri_accoglienza_italia",
+      "layout": "year",
+      "table": "mart_comuni",
+      "primary_key": [
+        "anno",
+        "codice_istat_comune"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/centri_accoglienza_italia/2026/mart_comuni.parquet",
+        "multi_file": false
+      }
+    },
     "comuni_master__mart_comuni_master": {
       "dataset": "comuni_master",
       "layout": "year",
@@ -73059,6 +73077,20 @@
         "multi_file": true
       }
     },
+    "posti_letto_stabilimento__mart_comuni": {
+      "dataset": "posti_letto_stabilimento",
+      "layout": "glob",
+      "table": "mart_comuni",
+      "primary_key": [
+        "anno",
+        "codice_istat_comune"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/posti_letto_stabilimento/*/mart_comuni.parquet",
+        "multi_file": true
+      }
+    },
     "posti_letto_stabilimento__mart_regioni_disciplina": {
       "dataset": "posti_letto_stabilimento",
       "layout": "glob",
@@ -73107,6 +73139,20 @@
         "multi_file": false
       }
     },
+    "sai_progetti_italia__mart_comuni": {
+      "dataset": "sai_progetti_italia",
+      "layout": "year",
+      "table": "mart_comuni",
+      "primary_key": [
+        "anno",
+        "codice_istat_comune"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/sai_progetti_italia/2026/mart_comuni.parquet",
+        "multi_file": false
+      }
+    },
     "sai_progetti_italia__progetti_regione": {
       "dataset": "sai_progetti_italia",
       "layout": "year",
@@ -73120,6 +73166,20 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/sai_progetti_italia/2026/progetti_regione.parquet",
+        "multi_file": false
+      }
+    },
+    "sai_strutture_italia__mart_comuni": {
+      "dataset": "sai_strutture_italia",
+      "layout": "year",
+      "table": "mart_comuni",
+      "primary_key": [
+        "anno",
+        "codice_istat_comune"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/sai_strutture_italia/2026/mart_comuni.parquet",
         "multi_file": false
       }
     },
