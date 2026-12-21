@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T04:17:22.799080",
+  "generated_at": "2026-12-21T14:26:02.270187",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -54,7 +54,7 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 10,
+  "open_prs": 20,
   "prs": [
     {
       "number": 20,
@@ -68,6 +68,13 @@
       "title": "feat(anac-cross): codice IPA della stazione appaltante (#13)",
       "repo": "appalti-pubblici",
       "url": "https://github.com/dataciviclab/appalti-pubblici/pull/19",
+      "category": "other"
+    },
+    {
+      "number": 62,
+      "title": "chore(makefile): batch canonico, fasi e YEARS",
+      "repo": "bilancio-pubblico",
+      "url": "https://github.com/dataciviclab/bilancio-pubblico/pull/62",
       "category": "other"
     },
     {
@@ -85,6 +92,20 @@
       "category": "other"
     },
     {
+      "number": 71,
+      "title": "chore(post-catalog): aggiorna source catalog (schedule)",
+      "repo": "dichiarazioni-italia",
+      "url": "https://github.com/dataciviclab/dichiarazioni-italia/pull/71",
+      "category": "other"
+    },
+    {
+      "number": 190,
+      "title": "chore(post-catalog): aggiorna source catalog (schedule)",
+      "repo": "eurostat",
+      "url": "https://github.com/dataciviclab/eurostat/pull/190",
+      "category": "other"
+    },
+    {
       "number": 39,
       "title": "chore(post-catalog): aggiorna source catalog (schedule)",
       "repo": "giustizia-amministrativa",
@@ -99,6 +120,13 @@
       "category": "other"
     },
     {
+      "number": 30,
+      "title": "chore(post-catalog): aggiorna source catalog (schedule)",
+      "repo": "indice-pa",
+      "url": "https://github.com/dataciviclab/indice-pa/pull/30",
+      "category": "other"
+    },
+    {
       "number": 77,
       "title": "chore(post-merge): aggiorna registry (schedule)",
       "repo": "inpa-reclutamento",
@@ -106,10 +134,45 @@
       "category": "other"
     },
     {
-      "number": 21,
-      "title": "feat(compose): finanziamento universitario (SIOPE + BDAP)",
+      "number": 32,
+      "title": "chore(post-catalog): aggiorna source catalog (schedule)",
+      "repo": "oecd-benchmark",
+      "url": "https://github.com/dataciviclab/oecd-benchmark/pull/32",
+      "category": "other"
+    },
+    {
+      "number": 33,
+      "title": "chore(post-catalog): aggiorna source catalog (schedule)",
+      "repo": "open-consip",
+      "url": "https://github.com/dataciviclab/open-consip/pull/33",
+      "category": "other"
+    },
+    {
+      "number": 20,
+      "title": "feat(marts): standard mart v2, marts per schede DE e clean normalizzato",
+      "repo": "open-elezioni",
+      "url": "https://github.com/dataciviclab/open-elezioni/pull/20",
+      "category": "other"
+    },
+    {
+      "number": 13,
+      "title": "chore(makefile): batch canonico, fasi, YEARS e run-batch",
+      "repo": "open-mim",
+      "url": "https://github.com/dataciviclab/open-mim/pull/13",
+      "category": "other"
+    },
+    {
+      "number": 42,
+      "title": "chore(post-catalog): aggiorna source catalog (schedule)",
       "repo": "open-mur",
-      "url": "https://github.com/dataciviclab/open-mur/pull/21",
+      "url": "https://github.com/dataciviclab/open-mur/pull/42",
+      "category": "other"
+    },
+    {
+      "number": 28,
+      "title": "feat(mart): standard v2, fix semantici e clean pnrr-gare",
+      "repo": "open-pnrr",
+      "url": "https://github.com/dataciviclab/open-pnrr/pull/28",
       "category": "other"
     },
     {
@@ -117,6 +180,13 @@
       "title": "docs(findings): committenti e fornitori tra partecipate e acquisti pubblici",
       "repo": "partecipate-monitor",
       "url": "https://github.com/dataciviclab/partecipate-monitor/pull/28",
+      "category": "other"
+    },
+    {
+      "number": 31,
+      "title": "chore(post-catalog): aggiorna source catalog (schedule)",
+      "repo": "sistema-bancario",
+      "url": "https://github.com/dataciviclab/sistema-bancario/pull/31",
       "category": "other"
     },
     {
@@ -2532,12 +2602,12 @@
     }
   },
   "warnings": [
-    "Many open PRs: 17"
+    "Many open PRs: 27"
   ],
   "radar": {
     "available": true,
-    "generated_at": "2026-12-20T09:20:05.308836+00:00",
-    "probe_date": "2026-12-20",
+    "generated_at": "2026-12-21T10:26:48.506493+00:00",
+    "probe_date": "2026-12-21",
     "sources_total": 45,
     "green": 42,
     "yellow": 2,
@@ -2934,7 +3004,7 @@
   },
   "source_health": {
     "available": true,
-    "captured_at": "2026-12-14T19:40:39+00:00",
+    "captured_at": "2026-12-21T10:54:26+00:00",
     "sources_checked": 45,
     "unknown_signal_types": [],
     "regressions": [
@@ -2945,16 +3015,10 @@
         "suggested_action": "verify used items"
       },
       {
-        "source": "aifa",
-        "protocol": "html",
-        "detail": "verdict=UNREACHABLE; items=36; probed=28; reachable=3.6%",
-        "suggested_action": "verify used items"
-      },
-      {
-        "source": "anac",
+        "source": "adm_opendata",
         "protocol": "ckan",
-        "detail": "verdict=DOWN; items=70; probed=48; reachable=97.9%; readiness=8.4",
-        "suggested_action": "investigate downtime"
+        "detail": "verdict=STALE; items=33",
+        "suggested_action": "refresh inventory"
       },
       {
         "source": "dati_camera",
@@ -2965,8 +3029,8 @@
       {
         "source": "dati_senato",
         "protocol": "sparql",
-        "detail": "verdict=DOWN; items=100; probed=100; reachable=0.0%",
-        "suggested_action": "investigate downtime"
+        "detail": "verdict=STALE; items=100",
+        "suggested_action": "refresh inventory"
       },
       {
         "source": "lavoro_opendata",
@@ -2985,12 +3049,6 @@
         "protocol": "ckan",
         "detail": "verdict=STALE; items=3688",
         "suggested_action": "refresh inventory"
-      },
-      {
-        "source": "opencoesione",
-        "protocol": "html",
-        "detail": "verdict=DOWN; items=402; probed=145; reachable=1.4%; readiness=9.0",
-        "suggested_action": "investigate downtime"
       }
     ],
     "alerts": [
@@ -3005,10 +3063,10 @@
       {
         "source": "adm_opendata",
         "protocol": "ckan",
-        "signal_type": "inventory change",
-        "result": "inventory change",
-        "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.9",
-        "suggested_action": "review inventory changes"
+        "signal_type": "missing_data",
+        "result": "regressione",
+        "detail": "verdict=STALE; items=33",
+        "suggested_action": "refresh inventory"
       },
       {
         "source": "agcm",
@@ -3017,22 +3075,6 @@
         "result": "inventory change",
         "detail": "verdict=INVENTORY_CHANGED; items=1141; probed=1086; reachable=0.5%; readiness=9.8",
         "suggested_action": "review inventory changes"
-      },
-      {
-        "source": "aifa",
-        "protocol": "html",
-        "signal_type": "missing_data",
-        "result": "regressione",
-        "detail": "verdict=UNREACHABLE; items=36; probed=28; reachable=3.6%",
-        "suggested_action": "verify used items"
-      },
-      {
-        "source": "anac",
-        "protocol": "ckan",
-        "signal_type": "missing_data",
-        "result": "regressione",
-        "detail": "verdict=DOWN; items=70; probed=48; reachable=97.9%; readiness=8.4",
-        "suggested_action": "investigate downtime"
       },
       {
         "source": "covip",
@@ -3055,15 +3097,15 @@
         "protocol": "sparql",
         "signal_type": "missing_data",
         "result": "regressione",
-        "detail": "verdict=DOWN; items=100; probed=100; reachable=0.0%",
-        "suggested_action": "investigate downtime"
+        "detail": "verdict=STALE; items=100",
+        "suggested_action": "refresh inventory"
       },
       {
         "source": "istat_sdmx",
         "protocol": "sdmx",
         "signal_type": "inventory change",
         "result": "inventory change",
-        "detail": "verdict=INVENTORY_CHANGED; items=5097; probed=3701; reachable=0.0%",
+        "detail": "verdict=INVENTORY_CHANGED; items=5099; probed=3702; reachable=0.0%",
         "suggested_action": "review inventory changes"
       },
       {
@@ -3095,7 +3137,7 @@
         "protocol": "ckan",
         "signal_type": "inventory change",
         "result": "inventory change",
-        "detail": "verdict=INVENTORY_CHANGED; items=398; probed=43; reachable=0.0%",
+        "detail": "verdict=INVENTORY_CHANGED; items=396; probed=41; reachable=0.0%",
         "suggested_action": "review inventory changes"
       },
       {
@@ -3133,10 +3175,10 @@
       {
         "source": "opencoesione",
         "protocol": "html",
-        "signal_type": "missing_data",
-        "result": "regressione",
-        "detail": "verdict=DOWN; items=402; probed=145; reachable=1.4%; readiness=9.0",
-        "suggested_action": "investigate downtime"
+        "signal_type": "inventory change",
+        "result": "inventory change",
+        "detail": "verdict=INVENTORY_CHANGED; items=402; probed=145; reachable=1.4%; readiness=9.0",
+        "suggested_action": "review inventory changes"
       }
     ]
   },
@@ -3274,7 +3316,7 @@
       "repo": "energia-italia",
       "available": true,
       "source_repo": "dataciviclab/energia-italia",
-      "updated_at": "2026-12-19",
+      "updated_at": "2026-12-21",
       "datasets": 14,
       "marts": 28,
       "checks": 0,
@@ -3310,7 +3352,7 @@
       "repo": "giustizia-amministrativa",
       "available": true,
       "source_repo": "dataciviclab/giustizia-amministrativa",
-      "updated_at": "2026-12-20",
+      "updated_at": "2026-12-21",
       "datasets": 15,
       "marts": 35,
       "checks": 0,
@@ -3382,7 +3424,7 @@
       "repo": "italia-corpus",
       "available": true,
       "source_repo": "dataciviclab/italia-corpus",
-      "updated_at": "2026-12-17",
+      "updated_at": "2026-12-21",
       "datasets": 9,
       "marts": 23,
       "checks": 0,
@@ -3550,7 +3592,7 @@
       "repo": "open-mur",
       "available": true,
       "source_repo": "dataciviclab/open-mur",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-21",
       "datasets": 18,
       "marts": 23,
       "checks": 0,
