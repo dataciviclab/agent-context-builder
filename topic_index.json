@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-22T13:35:41.982586",
+  "generated_at": "2026-12-22T17:00:35.249884",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -85,7 +85,7 @@
         "dataciviclab_composite",
         "ec_ameco",
         "fts",
-        "gse_opendata",
+        "gse",
         "inail_opendata",
         "inps",
         "ispra",
@@ -103,7 +103,7 @@
         "sedia",
         "ted"
       ],
-      "updated_at": "2026-12-21"
+      "updated_at": "2026-12-22"
     },
     "dcl-bologna": {
       "description": "Bologna in dati \u2014 analisi e dataset aperti sul Comune di Bologna.",
@@ -183,7 +183,6 @@
       "sources": [
         "dataciviclab_composite",
         "eurostat",
-        "eurostat_sbs",
         "istat_dbnomics",
         "istat_sdmx",
         "rica_crea"
@@ -264,7 +263,7 @@
       "sources": [
         "inpa_reclutamento"
       ],
-      "updated_at": "2026-12-21"
+      "updated_at": "2026-12-22"
     },
     "italia-corpus": {
       "description": "La legislazione italiana a portata di ricerca \u2014 20.807 atti (22.409 espressioni) da Normattiva in formato aperto.",
@@ -399,7 +398,6 @@
       "n_published": 5,
       "sources": [
         "dait",
-        "dait_sut",
         "eligendo"
       ],
       "updated_at": "2026-12-20"
@@ -478,7 +476,7 @@
         "dataciviclab_composite",
         "italiadomani"
       ],
-      "updated_at": "2026-12-21"
+      "updated_at": "2026-12-22"
     },
     "open-politica": {
       "description": "La politica italiana in dati aperti: chi vota, come vota, cosa decide. Parlamento, elezioni e governo in parquet pronti per l'analisi.",
@@ -504,7 +502,7 @@
       "sources": [
         "siope"
       ],
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-22"
     },
     "opencivitas": {
       "description": "OpenCivitas Intelligence \u2014 FSC x servizi dei comuni italiani, aperti e interrogabili",
@@ -541,7 +539,7 @@
       "n_published": 1,
       "sources": [
         "dataciviclab_composite",
-        "mef_tesoro"
+        "mef_de"
       ],
       "updated_at": "2026-11-30"
     },
@@ -17433,12 +17431,12 @@
         ]
       }
     ],
-    "gse_opendata": [
+    "gse": [
       {
         "slug": "gse_cer_elenco",
         "url_slug": "gse-cer-elenco",
         "name": "Gse Cer Elenco",
-        "source_id": "gse_opendata",
+        "source_id": "gse",
         "period": {
           "start": 2025,
           "end": 2025
@@ -17459,7 +17457,7 @@
         },
         "clean_rows": 903,
         "last_run": {
-          "at": "2026-12-20T16:40:44.222375+00:00",
+          "at": "2026-12-22T16:57:33.986274+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -33665,6 +33663,120 @@
         ]
       },
       {
+        "slug": "eurostat_sbs_food_retail",
+        "url_slug": "eurostat-sbs-food-retail",
+        "name": "Eurostat Sbs Food Retail",
+        "source_id": "eurostat",
+        "period": {
+          "start": 2008,
+          "end": 2024
+        },
+        "registry_source": "filiere-agroalimentari",
+        "published": false,
+        "description": "Retail alimentare italiano: valore aggiunto, costo del lavoro, ore e imprese per NACE 4711, 4721-4725, 4729 e 4781. Fonti Eurostat SBS (sbs_na_dt_r2 2008-2020; sbs_ovw_act 2021-2024).",
+        "tags": [
+          "economia",
+          "agricoltura",
+          "filiera",
+          "retail",
+          "alimentare",
+          "sbs",
+          "eurostat"
+        ],
+        "category": "economia",
+        "partitions": {
+          "2024": 135
+        },
+        "clean_rows": 135,
+        "last_run": {
+          "at": "2026-12-20T21:30:26.505831+00:00",
+          "year": 2024,
+          "status": "SUCCESS"
+        },
+        "location": {
+          "type": "gcs",
+          "path": "gs://dataciviclab-clean/filiere-agroalimentari/eurostat_sbs_food_retail/2024/eurostat_sbs_food_retail_2024_clean.parquet",
+          "multi_file": false
+        },
+        "columns": [
+          {
+            "name": "anno",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "year"
+          },
+          {
+            "name": "nace_codice",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "nace",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "segmento",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "va_eur",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "costo_lavoro_eur",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "ore",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "imprese",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "quota_lavoro_pct",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "va_per_ora_eur",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "fonte",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "fonte_dataset",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "definizione_costo_lavoro",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "nota",
+            "type": "VARCHAR",
+            "role": "dimension"
+          }
+        ],
+        "mart_refs": [
+          "eurostat_sbs_food_retail__mart_retail_alimentare",
+          "eurostat_sbs_food_retail__mart_retail_alimentare_dettaglio"
+        ]
+      },
+      {
         "slug": "comext_oil",
         "url_slug": "comext-oil",
         "name": "Comext Oil",
@@ -34358,789 +34470,6 @@
         ],
         "mart_refs": [
           "mef_vita_media__mart_vita_media"
-        ]
-      },
-      {
-        "slug": "mef_adempimenti",
-        "url_slug": "mef-adempimenti",
-        "name": "Mef Adempimenti",
-        "source_id": "mef_tesoro",
-        "period": {
-          "start": 2020,
-          "end": 2023
-        },
-        "registry_source": "partecipate-monitor",
-        "published": false,
-        "tags": [
-          "finanza-pubblica",
-          "mef",
-          "adempimenti",
-          "compliance",
-          "tusp"
-        ],
-        "category": "finanza-pubblica",
-        "partitions": {
-          "2020": 13364,
-          "2021": 13246,
-          "2022": 13236,
-          "2023": 11365
-        },
-        "clean_rows": 51211,
-        "last_run": {
-          "at": "2026-11-30T19:36:12.732416+00:00",
-          "year": 2023,
-          "status": "SUCCESS"
-        },
-        "location": {
-          "type": "gcs",
-          "path": "gs://dataciviclab-clean/partecipate-pubbliche/mef_adempimenti/*/mef_adempimenti_*_clean.parquet",
-          "multi_file": true
-        },
-        "columns": [
-          {
-            "name": "anno",
-            "type": "INTEGER",
-            "role": "dimension",
-            "semantic_type": "year"
-          },
-          {
-            "name": "settore_istituzionale",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "macrocategoria",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "categoria",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "denominazione",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "cf",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "fiscal_code"
-          },
-          {
-            "name": "regione_sede",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "provincia_sede",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "comune_sede",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "partecipazioni_dichiarate",
-            "type": "INTEGER",
-            "role": "metric"
-          },
-          {
-            "name": "incarichi_dichiarati",
-            "type": "INTEGER",
-            "role": "metric"
-          },
-          {
-            "name": "negativa_partecipazioni_societarie",
-            "type": "BOOLEAN",
-            "role": "dimension"
-          },
-          {
-            "name": "negativa_partecipazioni_nonsocietarie",
-            "type": "BOOLEAN",
-            "role": "dimension"
-          },
-          {
-            "name": "negativa_incarichi",
-            "type": "BOOLEAN",
-            "role": "dimension"
-          },
-          {
-            "name": "adempiente",
-            "type": "BOOLEAN",
-            "role": "dimension"
-          }
-        ],
-        "mart_refs": [
-          "mef_adempimenti__mart_adempimenti"
-        ]
-      },
-      {
-        "slug": "mef_partecipazioni",
-        "url_slug": "mef-partecipazioni",
-        "name": "Mef Partecipazioni",
-        "source_id": "mef_tesoro",
-        "period": {
-          "start": 2020,
-          "end": 2023
-        },
-        "registry_source": "partecipate-monitor",
-        "published": true,
-        "tags": [
-          "finanza-pubblica",
-          "mef",
-          "partecipazioni",
-          "partecipate"
-        ],
-        "category": "finanza-pubblica",
-        "partitions": {
-          "2020": 51983,
-          "2021": 51956,
-          "2022": 52550,
-          "2023": 53656
-        },
-        "clean_rows": 210145,
-        "last_run": {
-          "at": "2026-11-30T19:37:22.420254+00:00",
-          "year": 2023,
-          "status": "SUCCESS"
-        },
-        "location": {
-          "type": "gcs",
-          "path": "gs://dataciviclab-clean/partecipate-pubbliche/mef_partecipazioni/*/mef_partecipazioni_*_clean.parquet",
-          "multi_file": true
-        },
-        "columns": [
-          {
-            "name": "anno",
-            "type": "INTEGER",
-            "role": "dimension",
-            "semantic_type": "year"
-          },
-          {
-            "name": "amministrazione_settore_istituzionale",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "amministrazione_macrocategoria",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "amministrazione_categoria",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "amministrazione_denominazione",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "amministrazione_codice_fiscale",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "fiscal_code"
-          },
-          {
-            "name": "appartenenza_perimetro_tusp",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "appartenenza_perimetro_revisione_periodica",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "amministrazione_regione_sede",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "region_code"
-          },
-          {
-            "name": "amministrazione_provincia_sede",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "amministrazione_comune_sede",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "partecipata_denominazione",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "partecipata_codice_fiscale",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "fiscal_code"
-          },
-          {
-            "name": "partecipata_anno_di_costituzione",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "partecipata_forma_giuridica",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "partecipata_stato_giuridico",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "partecipata_anno_inizio_procedura",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "partecipata_nazione",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "partecipata_regione_sede",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "partecipata_provincia_sede",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "partecipata_comune_sede",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "emittente_azioni_quotate",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "emittente_strumenti_quotati",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "societa_controllata_da_una_quotata",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "gal",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "partecipata_settore_attivita",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "partecipata_divisione_ateco",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "servizi_affidati",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "servizio_affidato_1",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "modalita_affidamento_servizio_1",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "ente_affidante_servizio_1",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "importo_impegnato_servizio_1",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "servizio_affidato_2",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "modalita_affidamento_servizio_2",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "ente_affidante_servizio_2",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "importo_impegnato_servizio_2",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "servizio_affidato_3",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "modalita_affidamento_servizio_3",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "ente_affidante_servizio_3",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "importo_impegnato_servizio_3",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "servizio_affidato_4",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "modalita_affidamento_servizio_4",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "ente_affidante_servizio_4",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "importo_impegnato_servizio_4",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "servizio_affidato_5",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "modalita_affidamento_servizio_5",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "ente_affidante_servizio_5",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "importo_impegnato_servizio_5",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "quota_partecipazione_diretta",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "partecipazione_indiretta",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "tipo_controllo",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "totale_oneri_importo_impegnato",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "totale_oneri_importo_pagato_c_residui",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "totale_oneri_importo_pagato_c_competenza",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "partecipata_tipo_contabilita",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "partecipata_tipo_bilancio",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "partecipata_bilancio_di_esercizio_approvato",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "partecipata_numero_di_addetti",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "partecipata_patrimonio_netto_co_e_p",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "partecipata_risultato_d_esercizio_co_e_p",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "partecipata_valore_della_produzione_co_e_p",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "partecipata_costo_della_produzione_co_e_p",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "partecipata_costo_del_personale_co_e_p",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "partecipata_patrimonio_netto_co_f",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "partecipata_totale_entrate_co_f",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "partecipata_totale_uscite_co_f",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "partecipata_spese_per_personale_co_f",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "nr_amministratori",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "nr_componenti_organo_di_controllo",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "partecipata_bilancio_di_esercizio_2020_approvato",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "risultato_d_esercizio_2020",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "partecipata_bilancio_di_esercizio_2019_approvato",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "risultato_d_esercizio_2019",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "partecipazione_ancora_detenuta_alla_data_di_adozione_del_provvedimento",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "societa_controllata_da_una_quotata_dichiarata",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "attivita_a_favore_amm",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "societa_all_a",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "attivita_svolta",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "quota_soggetto_privato",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "attivita_analoghe_art_20_c_2_lett_c",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "contenimento_dei_costi_art_20_c_2_lett_f",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "aggregazione_di_societa_art_20_c_2_lett_g",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "esito_della_ricognizione",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "modalita_razionalizzazione",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "termine_razionalizzazione",
-            "type": "VARCHAR",
-            "role": "dimension"
-          }
-        ],
-        "mart_refs": [
-          "mef_partecipazioni__mart_partecipate",
-          "mef_partecipazioni__mart_entity_panel",
-          "mef_partecipazioni__mart_participation_panel",
-          "mef_partecipazioni__mart_public_flows"
-        ]
-      },
-      {
-        "slug": "mef_rappresentanti_partecipate",
-        "url_slug": "mef-rappresentanti-partecipate",
-        "name": "Mef Rappresentanti Partecipate",
-        "source_id": "mef_tesoro",
-        "period": {
-          "start": 2018,
-          "end": 2023
-        },
-        "registry_source": "partecipate-monitor",
-        "published": false,
-        "tags": [
-          "finanza-pubblica",
-          "mef",
-          "rappresentanti",
-          "partecipate"
-        ],
-        "category": "finanza-pubblica",
-        "partitions": {
-          "2018": 16610,
-          "2019": 16930,
-          "2020": 16712,
-          "2021": 17192,
-          "2022": 17305,
-          "2023": 16785
-        },
-        "clean_rows": 101534,
-        "last_run": {
-          "at": "2026-11-30T19:38:17.176862+00:00",
-          "year": 2023,
-          "status": "SUCCESS"
-        },
-        "location": {
-          "type": "gcs",
-          "path": "gs://dataciviclab-clean/partecipate-pubbliche/mef_rappresentanti_partecipate/*/mef_rappresentanti_partecipate_*_clean.parquet",
-          "multi_file": true
-        },
-        "columns": [
-          {
-            "name": "anno",
-            "type": "INTEGER",
-            "role": "dimension",
-            "semantic_type": "year"
-          },
-          {
-            "name": "amministrazione",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "amm_settore",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "amm_macrocategoria",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "amm_categoria",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "amm_cf",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "fiscal_code"
-          },
-          {
-            "name": "amm_regione",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "amm_provincia",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "amm_comune",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "societa",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "societa_cf",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "fiscal_code"
-          },
-          {
-            "name": "societa_anno_costituzione",
-            "type": "INTEGER",
-            "role": "metric"
-          },
-          {
-            "name": "societa_forma_giuridica",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "societa_stato",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "societa_settore",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "societa_ateco",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "societa_regione",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "societa_provincia",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "societa_comune",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "rapp_id",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "rapp_cognome",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "rapp_nome",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "rapp_genere",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "incarico_tipo",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "incarico_data_inizio",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "incarico_data_fine",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "incarico_gratuito",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "incarico_importo_eur",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "incarico_riversato_eur",
-            "type": "DOUBLE",
-            "role": "metric"
-          }
-        ],
-        "mart_refs": [
-          "mef_rappresentanti_partecipate__mart_rappresentanti"
         ]
       }
     ],
@@ -39683,122 +39012,6 @@
         "mart_refs": [
           "terna_storage_accumuli__mart_storage_regione_fonte",
           "terna_storage_accumuli__mart_storage_configurazione"
-        ]
-      }
-    ],
-    "eurostat_sbs": [
-      {
-        "slug": "eurostat_sbs_food_retail",
-        "url_slug": "eurostat-sbs-food-retail",
-        "name": "Eurostat Sbs Food Retail",
-        "source_id": "eurostat_sbs",
-        "period": {
-          "start": 2008,
-          "end": 2024
-        },
-        "registry_source": "filiere-agroalimentari",
-        "published": false,
-        "description": "Retail alimentare italiano: valore aggiunto, costo del lavoro, ore e imprese per NACE 4711, 4721-4725, 4729 e 4781. Fonti Eurostat SBS (sbs_na_dt_r2 2008-2020; sbs_ovw_act 2021-2024).",
-        "tags": [
-          "economia",
-          "agricoltura",
-          "filiera",
-          "retail",
-          "alimentare",
-          "sbs",
-          "eurostat"
-        ],
-        "category": "economia",
-        "partitions": {
-          "2024": 135
-        },
-        "clean_rows": 135,
-        "last_run": {
-          "at": "2026-12-20T21:30:26.505831+00:00",
-          "year": 2024,
-          "status": "SUCCESS"
-        },
-        "location": {
-          "type": "gcs",
-          "path": "gs://dataciviclab-clean/filiere-agroalimentari/eurostat_sbs_food_retail/2024/eurostat_sbs_food_retail_2024_clean.parquet",
-          "multi_file": false
-        },
-        "columns": [
-          {
-            "name": "anno",
-            "type": "INTEGER",
-            "role": "dimension",
-            "semantic_type": "year"
-          },
-          {
-            "name": "nace_codice",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "nace",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "segmento",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "va_eur",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "costo_lavoro_eur",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "ore",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "imprese",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "quota_lavoro_pct",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "va_per_ora_eur",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "fonte",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "fonte_dataset",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "definizione_costo_lavoro",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "nota",
-            "type": "VARCHAR",
-            "role": "dimension"
-          }
-        ],
-        "mart_refs": [
-          "eurostat_sbs_food_retail__mart_retail_alimentare",
-          "eurostat_sbs_food_retail__mart_retail_alimentare_dettaglio"
         ]
       }
     ],
@@ -44616,11 +43829,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 1566
+          "2026": 1605
         },
-        "clean_rows": 1566,
+        "clean_rows": 1605,
         "last_run": {
-          "at": "2026-12-21T14:32:57.412597+00:00",
+          "at": "2026-12-22T13:40:34.705177+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44792,11 +44005,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 8134
+          "2026": 8176
         },
-        "clean_rows": 8134,
+        "clean_rows": 8176,
         "last_run": {
-          "at": "2026-12-21T14:33:13.258332+00:00",
+          "at": "2026-12-22T13:40:53.348209+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -54522,6 +53735,334 @@
           "dait_amministratori_storico__mart_genere_anno",
           "dait_amministratori_storico__mart_profilo_anno"
         ]
+      },
+      {
+        "slug": "sut_codici_comuni",
+        "url_slug": "sut-codici-comuni",
+        "name": "Sut Codici Comuni",
+        "source_id": "dait",
+        "period": {
+          "start": 2026,
+          "end": 2026
+        },
+        "registry_source": "open-elezioni",
+        "published": false,
+        "description": "Codici ISTAT, elettorali e Belfiore dei comuni italiani (SUT/DAIT).",
+        "tags": [
+          "support",
+          "territorio",
+          "comuni",
+          "codici",
+          "istat"
+        ],
+        "category": "support",
+        "partitions": {
+          "2026": 7894
+        },
+        "clean_rows": 7894,
+        "last_run": {
+          "at": "2026-12-19T20:44:45.847411+00:00",
+          "year": 2026,
+          "status": "SUCCESS"
+        },
+        "location": {
+          "type": "gcs",
+          "path": "gs://dataciviclab-clean/open-elezioni/sut_codici_comuni/2026/sut_codici_comuni_2026_clean.parquet",
+          "multi_file": false
+        },
+        "columns": [
+          {
+            "name": "nr",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "comune",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "municipality_name"
+          },
+          {
+            "name": "sigla",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "codice_elettorale",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "codice_istat",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "municipality_code"
+          },
+          {
+            "name": "codice_belfiore",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "cadastral_code"
+          }
+        ],
+        "mart_refs": [
+          "sut_codici_comuni__mart_comuni"
+        ]
+      },
+      {
+        "slug": "sut_collegi_camera_comuni",
+        "url_slug": "sut-collegi-camera-comuni",
+        "name": "Sut Collegi Camera Comuni",
+        "source_id": "dait",
+        "period": {
+          "start": 2026,
+          "end": 2026
+        },
+        "registry_source": "open-elezioni",
+        "published": false,
+        "description": "Mapping comune -> collegio plurinominale/uninominale Camera (SUT/DAIT).",
+        "tags": [
+          "support",
+          "territorio",
+          "collegi",
+          "camera",
+          "elezioni"
+        ],
+        "category": "support",
+        "partitions": {
+          "2026": 7906
+        },
+        "clean_rows": 7906,
+        "last_run": {
+          "at": "2026-12-19T20:44:49.821194+00:00",
+          "year": 2026,
+          "status": "SUCCESS"
+        },
+        "location": {
+          "type": "gcs",
+          "path": "gs://dataciviclab-clean/open-elezioni/sut_collegi_camera_comuni/2026/sut_collegi_camera_comuni_2026_clean.parquet",
+          "multi_file": false
+        },
+        "columns": [
+          {
+            "name": "circoscrizione",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "collegio_plurinominale",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "collegio_uninominale",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "comune",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "municipality_name"
+          },
+          {
+            "name": "sigla_provincia",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "province_code"
+          },
+          {
+            "name": "comune_norm",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "sigla_norm",
+            "type": "VARCHAR",
+            "role": "dimension"
+          }
+        ],
+        "mart_refs": [
+          "sut_collegi_camera_comuni__mart_collegi_comuni"
+        ]
+      },
+      {
+        "slug": "sut_collegi_senato_comuni",
+        "url_slug": "sut-collegi-senato-comuni",
+        "name": "Sut Collegi Senato Comuni",
+        "source_id": "dait",
+        "period": {
+          "start": 2026,
+          "end": 2026
+        },
+        "registry_source": "open-elezioni",
+        "published": false,
+        "description": "Mapping comune -> collegio plurinominale/uninominale Senato (SUT/DAIT).",
+        "tags": [
+          "support",
+          "territorio",
+          "collegi",
+          "senato",
+          "elezioni"
+        ],
+        "category": "support",
+        "partitions": {
+          "2026": 7898
+        },
+        "clean_rows": 7898,
+        "last_run": {
+          "at": "2026-12-19T20:44:53.411038+00:00",
+          "year": 2026,
+          "status": "SUCCESS"
+        },
+        "location": {
+          "type": "gcs",
+          "path": "gs://dataciviclab-clean/open-elezioni/sut_collegi_senato_comuni/2026/sut_collegi_senato_comuni_2026_clean.parquet",
+          "multi_file": false
+        },
+        "columns": [
+          {
+            "name": "circoscrizione_regionale",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "collegio_plurinominale",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "collegio_uninominale",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "comune",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "municipality_name"
+          },
+          {
+            "name": "sigla_provincia",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "province_code"
+          },
+          {
+            "name": "comune_norm",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "sigla_norm",
+            "type": "VARCHAR",
+            "role": "dimension"
+          }
+        ],
+        "mart_refs": [
+          "sut_collegi_senato_comuni__mart_collegi_comuni"
+        ]
+      },
+      {
+        "slug": "sut_comuni_bridge",
+        "url_slug": "sut-comuni-bridge",
+        "name": "Sut Comuni Bridge",
+        "source_id": "dait",
+        "period": {
+          "start": 2026,
+          "end": 2026
+        },
+        "registry_source": "open-elezioni",
+        "published": false,
+        "description": "Bridge comuni: codici ISTAT/Belfiore/elettorale + regione/provincia normalizzate (SUT).",
+        "tags": [
+          "support",
+          "territorio",
+          "comuni",
+          "codici",
+          "istat",
+          "bridge"
+        ],
+        "category": "support",
+        "partitions": {
+          "2026": 7894
+        },
+        "clean_rows": 7894,
+        "last_run": {
+          "at": "2026-12-20T13:02:40.344196+00:00",
+          "year": 2026,
+          "status": "SUCCESS"
+        },
+        "location": {
+          "type": "gcs",
+          "path": "gs://dataciviclab-clean/open-elezioni/sut_comuni_bridge/2026/sut_comuni_bridge_2026_clean.parquet",
+          "multi_file": false
+        },
+        "columns": [
+          {
+            "name": "comune",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "municipality_name"
+          },
+          {
+            "name": "sigla",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "regione",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "region_code"
+          },
+          {
+            "name": "provincia",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "province_code"
+          },
+          {
+            "name": "codice_istat",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "municipality_code"
+          },
+          {
+            "name": "codice_belfiore",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "cadastral_code"
+          },
+          {
+            "name": "codice_elettorale",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "comune_norm",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "provincia_norm",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "regione_norm",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "ambiguous",
+            "type": "BOOLEAN",
+            "role": "dimension"
+          }
+        ],
+        "mart_refs": [
+          "sut_comuni_bridge__mart_comuni"
+        ]
       }
     ],
     "eligendo": [
@@ -55455,336 +54996,6 @@
         "mart_refs": [
           "elezioni_regionali__mart_partecipazione",
           "elezioni_regionali__mart_voti_per_lista"
-        ]
-      }
-    ],
-    "dait_sut": [
-      {
-        "slug": "sut_codici_comuni",
-        "url_slug": "sut-codici-comuni",
-        "name": "Sut Codici Comuni",
-        "source_id": "dait_sut",
-        "period": {
-          "start": 2026,
-          "end": 2026
-        },
-        "registry_source": "open-elezioni",
-        "published": false,
-        "description": "Codici ISTAT, elettorali e Belfiore dei comuni italiani (SUT/DAIT).",
-        "tags": [
-          "support",
-          "territorio",
-          "comuni",
-          "codici",
-          "istat"
-        ],
-        "category": "support",
-        "partitions": {
-          "2026": 7894
-        },
-        "clean_rows": 7894,
-        "last_run": {
-          "at": "2026-12-19T20:44:45.847411+00:00",
-          "year": 2026,
-          "status": "SUCCESS"
-        },
-        "location": {
-          "type": "gcs",
-          "path": "gs://dataciviclab-clean/open-elezioni/sut_codici_comuni/2026/sut_codici_comuni_2026_clean.parquet",
-          "multi_file": false
-        },
-        "columns": [
-          {
-            "name": "nr",
-            "type": "BIGINT",
-            "role": "metric"
-          },
-          {
-            "name": "comune",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "municipality_name"
-          },
-          {
-            "name": "sigla",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "codice_elettorale",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "codice_istat",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "municipality_code"
-          },
-          {
-            "name": "codice_belfiore",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "cadastral_code"
-          }
-        ],
-        "mart_refs": [
-          "sut_codici_comuni__mart_comuni"
-        ]
-      },
-      {
-        "slug": "sut_collegi_camera_comuni",
-        "url_slug": "sut-collegi-camera-comuni",
-        "name": "Sut Collegi Camera Comuni",
-        "source_id": "dait_sut",
-        "period": {
-          "start": 2026,
-          "end": 2026
-        },
-        "registry_source": "open-elezioni",
-        "published": false,
-        "description": "Mapping comune -> collegio plurinominale/uninominale Camera (SUT/DAIT).",
-        "tags": [
-          "support",
-          "territorio",
-          "collegi",
-          "camera",
-          "elezioni"
-        ],
-        "category": "support",
-        "partitions": {
-          "2026": 7906
-        },
-        "clean_rows": 7906,
-        "last_run": {
-          "at": "2026-12-19T20:44:49.821194+00:00",
-          "year": 2026,
-          "status": "SUCCESS"
-        },
-        "location": {
-          "type": "gcs",
-          "path": "gs://dataciviclab-clean/open-elezioni/sut_collegi_camera_comuni/2026/sut_collegi_camera_comuni_2026_clean.parquet",
-          "multi_file": false
-        },
-        "columns": [
-          {
-            "name": "circoscrizione",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "collegio_plurinominale",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "collegio_uninominale",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "comune",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "municipality_name"
-          },
-          {
-            "name": "sigla_provincia",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "province_code"
-          },
-          {
-            "name": "comune_norm",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "sigla_norm",
-            "type": "VARCHAR",
-            "role": "dimension"
-          }
-        ],
-        "mart_refs": [
-          "sut_collegi_camera_comuni__mart_collegi_comuni"
-        ]
-      },
-      {
-        "slug": "sut_collegi_senato_comuni",
-        "url_slug": "sut-collegi-senato-comuni",
-        "name": "Sut Collegi Senato Comuni",
-        "source_id": "dait_sut",
-        "period": {
-          "start": 2026,
-          "end": 2026
-        },
-        "registry_source": "open-elezioni",
-        "published": false,
-        "description": "Mapping comune -> collegio plurinominale/uninominale Senato (SUT/DAIT).",
-        "tags": [
-          "support",
-          "territorio",
-          "collegi",
-          "senato",
-          "elezioni"
-        ],
-        "category": "support",
-        "partitions": {
-          "2026": 7898
-        },
-        "clean_rows": 7898,
-        "last_run": {
-          "at": "2026-12-19T20:44:53.411038+00:00",
-          "year": 2026,
-          "status": "SUCCESS"
-        },
-        "location": {
-          "type": "gcs",
-          "path": "gs://dataciviclab-clean/open-elezioni/sut_collegi_senato_comuni/2026/sut_collegi_senato_comuni_2026_clean.parquet",
-          "multi_file": false
-        },
-        "columns": [
-          {
-            "name": "circoscrizione_regionale",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "collegio_plurinominale",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "collegio_uninominale",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "comune",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "municipality_name"
-          },
-          {
-            "name": "sigla_provincia",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "province_code"
-          },
-          {
-            "name": "comune_norm",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "sigla_norm",
-            "type": "VARCHAR",
-            "role": "dimension"
-          }
-        ],
-        "mart_refs": [
-          "sut_collegi_senato_comuni__mart_collegi_comuni"
-        ]
-      },
-      {
-        "slug": "sut_comuni_bridge",
-        "url_slug": "sut-comuni-bridge",
-        "name": "Sut Comuni Bridge",
-        "source_id": "dait_sut",
-        "period": {
-          "start": 2026,
-          "end": 2026
-        },
-        "registry_source": "open-elezioni",
-        "published": false,
-        "description": "Bridge comuni: codici ISTAT/Belfiore/elettorale + regione/provincia normalizzate (SUT).",
-        "tags": [
-          "support",
-          "territorio",
-          "comuni",
-          "codici",
-          "istat",
-          "bridge"
-        ],
-        "category": "support",
-        "partitions": {
-          "2026": 7894
-        },
-        "clean_rows": 7894,
-        "last_run": {
-          "at": "2026-12-20T13:02:40.344196+00:00",
-          "year": 2026,
-          "status": "SUCCESS"
-        },
-        "location": {
-          "type": "gcs",
-          "path": "gs://dataciviclab-clean/open-elezioni/sut_comuni_bridge/2026/sut_comuni_bridge_2026_clean.parquet",
-          "multi_file": false
-        },
-        "columns": [
-          {
-            "name": "comune",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "municipality_name"
-          },
-          {
-            "name": "sigla",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "regione",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "region_code"
-          },
-          {
-            "name": "provincia",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "province_code"
-          },
-          {
-            "name": "codice_istat",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "municipality_code"
-          },
-          {
-            "name": "codice_belfiore",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "cadastral_code"
-          },
-          {
-            "name": "codice_elettorale",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "comune_norm",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "provincia_norm",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "regione_norm",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "ambiguous",
-            "type": "BOOLEAN",
-            "role": "dimension"
-          }
-        ],
-        "mart_refs": [
-          "sut_comuni_bridge__mart_comuni"
         ]
       }
     ],
@@ -61018,7 +60229,7 @@
         },
         "clean_rows": 6030,
         "last_run": {
-          "at": "2026-12-21T16:56:05.802105+00:00",
+          "at": "2026-12-22T14:55:02.687866+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -61174,7 +60385,7 @@
         },
         "clean_rows": 318759,
         "last_run": {
-          "at": "2026-12-21T16:56:09.359012+00:00",
+          "at": "2026-12-22T14:55:07.825018+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -61326,7 +60537,7 @@
         },
         "clean_rows": 357183,
         "last_run": {
-          "at": "2026-12-21T16:56:19.546968+00:00",
+          "at": "2026-12-22T14:55:22.353647+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -61448,7 +60659,7 @@
         },
         "clean_rows": 445914,
         "last_run": {
-          "at": "2026-12-21T16:56:29.292189+00:00",
+          "at": "2026-12-22T14:55:34.456567+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -61605,7 +60816,7 @@
         },
         "clean_rows": 291398,
         "last_run": {
-          "at": "2026-12-21T16:56:43.709617+00:00",
+          "at": "2026-12-22T14:55:49.779619+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -65080,7 +64291,7 @@
         },
         "clean_rows": 18090,
         "last_run": {
-          "at": "2026-12-16T13:14:18.733969+00:00",
+          "at": "2026-12-22T12:18:58.258014+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -65155,7 +64366,7 @@
         },
         "clean_rows": 21343,
         "last_run": {
-          "at": "2026-12-16T13:14:23.357835+00:00",
+          "at": "2026-12-22T12:19:03.030888+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -65234,7 +64445,7 @@
         },
         "clean_rows": 24,
         "last_run": {
-          "at": "2026-12-16T13:14:04.549154+00:00",
+          "at": "2026-12-22T12:19:08.078275+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -65283,7 +64494,7 @@
         },
         "clean_rows": 8222,
         "last_run": {
-          "at": "2026-12-16T13:14:32.410365+00:00",
+          "at": "2026-12-22T12:19:12.396080+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -65345,7 +64556,7 @@
         },
         "clean_rows": 18216,
         "last_run": {
-          "at": "2026-12-16T13:14:13.929849+00:00",
+          "at": "2026-12-22T12:19:15.901040+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -65440,7 +64651,7 @@
         },
         "clean_rows": 110,
         "last_run": {
-          "at": "2026-12-16T13:14:27.983916+00:00",
+          "at": "2026-12-22T12:19:19.840688+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -65508,7 +64719,7 @@
         },
         "clean_rows": 75,
         "last_run": {
-          "at": "2026-12-16T13:14:10.187722+00:00",
+          "at": "2026-12-22T12:19:23.190863+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -65561,13 +64772,13 @@
           "2021": 1247347,
           "2022": 1257281,
           "2023": 1212841,
-          "2024": 1317172,
-          "2025": 1343734,
-          "2026": 1327333
+          "2024": 1317174,
+          "2025": 1343742,
+          "2026": 1340542
         },
-        "clean_rows": 7705708,
+        "clean_rows": 7718927,
         "last_run": {
-          "at": "2026-12-16T13:37:38.031617+00:00",
+          "at": "2026-12-22T12:41:27.217804+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -65715,13 +64926,13 @@
           "2021": 4072951,
           "2022": 4060149,
           "2023": 3983152,
-          "2024": 4261540,
-          "2025": 4290774,
-          "2026": 4304823
+          "2024": 4261543,
+          "2025": 4290801,
+          "2026": 4314061
         },
-        "clean_rows": 24973389,
+        "clean_rows": 24982657,
         "last_run": {
-          "at": "2026-12-16T13:20:07.337542+00:00",
+          "at": "2026-12-22T12:24:45.526619+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -65868,13 +65079,13 @@
           "2021": 7980508,
           "2022": 8084463,
           "2023": 7855196,
-          "2024": 8507789,
-          "2025": 8714561,
-          "2026": 9017305
+          "2024": 8507792,
+          "2025": 8714593,
+          "2026": 9028522
         },
-        "clean_rows": 50159822,
+        "clean_rows": 50171074,
         "last_run": {
-          "at": "2026-12-16T13:32:16.376953+00:00",
+          "at": "2026-12-22T12:36:35.580438+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -67206,6 +66417,789 @@
       }
     ],
     "mef_de": [
+      {
+        "slug": "mef_adempimenti",
+        "url_slug": "mef-adempimenti",
+        "name": "Mef Adempimenti",
+        "source_id": "mef_de",
+        "period": {
+          "start": 2020,
+          "end": 2023
+        },
+        "registry_source": "partecipate-monitor",
+        "published": false,
+        "tags": [
+          "finanza-pubblica",
+          "mef",
+          "adempimenti",
+          "compliance",
+          "tusp"
+        ],
+        "category": "finanza-pubblica",
+        "partitions": {
+          "2020": 13364,
+          "2021": 13246,
+          "2022": 13236,
+          "2023": 11365
+        },
+        "clean_rows": 51211,
+        "last_run": {
+          "at": "2026-11-30T19:36:12.732416+00:00",
+          "year": 2023,
+          "status": "SUCCESS"
+        },
+        "location": {
+          "type": "gcs",
+          "path": "gs://dataciviclab-clean/partecipate-pubbliche/mef_adempimenti/*/mef_adempimenti_*_clean.parquet",
+          "multi_file": true
+        },
+        "columns": [
+          {
+            "name": "anno",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "year"
+          },
+          {
+            "name": "settore_istituzionale",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "macrocategoria",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "categoria",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "denominazione",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "cf",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "fiscal_code"
+          },
+          {
+            "name": "regione_sede",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "provincia_sede",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "comune_sede",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "partecipazioni_dichiarate",
+            "type": "INTEGER",
+            "role": "metric"
+          },
+          {
+            "name": "incarichi_dichiarati",
+            "type": "INTEGER",
+            "role": "metric"
+          },
+          {
+            "name": "negativa_partecipazioni_societarie",
+            "type": "BOOLEAN",
+            "role": "dimension"
+          },
+          {
+            "name": "negativa_partecipazioni_nonsocietarie",
+            "type": "BOOLEAN",
+            "role": "dimension"
+          },
+          {
+            "name": "negativa_incarichi",
+            "type": "BOOLEAN",
+            "role": "dimension"
+          },
+          {
+            "name": "adempiente",
+            "type": "BOOLEAN",
+            "role": "dimension"
+          }
+        ],
+        "mart_refs": [
+          "mef_adempimenti__mart_adempimenti"
+        ]
+      },
+      {
+        "slug": "mef_partecipazioni",
+        "url_slug": "mef-partecipazioni",
+        "name": "Mef Partecipazioni",
+        "source_id": "mef_de",
+        "period": {
+          "start": 2020,
+          "end": 2023
+        },
+        "registry_source": "partecipate-monitor",
+        "published": true,
+        "tags": [
+          "finanza-pubblica",
+          "mef",
+          "partecipazioni",
+          "partecipate"
+        ],
+        "category": "finanza-pubblica",
+        "partitions": {
+          "2020": 51983,
+          "2021": 51956,
+          "2022": 52550,
+          "2023": 53656
+        },
+        "clean_rows": 210145,
+        "last_run": {
+          "at": "2026-11-30T19:37:22.420254+00:00",
+          "year": 2023,
+          "status": "SUCCESS"
+        },
+        "location": {
+          "type": "gcs",
+          "path": "gs://dataciviclab-clean/partecipate-pubbliche/mef_partecipazioni/*/mef_partecipazioni_*_clean.parquet",
+          "multi_file": true
+        },
+        "columns": [
+          {
+            "name": "anno",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "year"
+          },
+          {
+            "name": "amministrazione_settore_istituzionale",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "amministrazione_macrocategoria",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "amministrazione_categoria",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "amministrazione_denominazione",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "amministrazione_codice_fiscale",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "fiscal_code"
+          },
+          {
+            "name": "appartenenza_perimetro_tusp",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "appartenenza_perimetro_revisione_periodica",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "amministrazione_regione_sede",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "region_code"
+          },
+          {
+            "name": "amministrazione_provincia_sede",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "amministrazione_comune_sede",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "partecipata_denominazione",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "partecipata_codice_fiscale",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "fiscal_code"
+          },
+          {
+            "name": "partecipata_anno_di_costituzione",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "partecipata_forma_giuridica",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "partecipata_stato_giuridico",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "partecipata_anno_inizio_procedura",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "partecipata_nazione",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "partecipata_regione_sede",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "partecipata_provincia_sede",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "partecipata_comune_sede",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "emittente_azioni_quotate",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "emittente_strumenti_quotati",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "societa_controllata_da_una_quotata",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "gal",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "partecipata_settore_attivita",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "partecipata_divisione_ateco",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "servizi_affidati",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "servizio_affidato_1",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "modalita_affidamento_servizio_1",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "ente_affidante_servizio_1",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "importo_impegnato_servizio_1",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "servizio_affidato_2",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "modalita_affidamento_servizio_2",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "ente_affidante_servizio_2",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "importo_impegnato_servizio_2",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "servizio_affidato_3",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "modalita_affidamento_servizio_3",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "ente_affidante_servizio_3",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "importo_impegnato_servizio_3",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "servizio_affidato_4",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "modalita_affidamento_servizio_4",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "ente_affidante_servizio_4",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "importo_impegnato_servizio_4",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "servizio_affidato_5",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "modalita_affidamento_servizio_5",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "ente_affidante_servizio_5",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "importo_impegnato_servizio_5",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "quota_partecipazione_diretta",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "partecipazione_indiretta",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "tipo_controllo",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "totale_oneri_importo_impegnato",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "totale_oneri_importo_pagato_c_residui",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "totale_oneri_importo_pagato_c_competenza",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "partecipata_tipo_contabilita",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "partecipata_tipo_bilancio",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "partecipata_bilancio_di_esercizio_approvato",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "partecipata_numero_di_addetti",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "partecipata_patrimonio_netto_co_e_p",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "partecipata_risultato_d_esercizio_co_e_p",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "partecipata_valore_della_produzione_co_e_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "partecipata_costo_della_produzione_co_e_p",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "partecipata_costo_del_personale_co_e_p",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "partecipata_patrimonio_netto_co_f",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "partecipata_totale_entrate_co_f",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "partecipata_totale_uscite_co_f",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "partecipata_spese_per_personale_co_f",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "nr_amministratori",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "nr_componenti_organo_di_controllo",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "partecipata_bilancio_di_esercizio_2020_approvato",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "risultato_d_esercizio_2020",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "partecipata_bilancio_di_esercizio_2019_approvato",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "risultato_d_esercizio_2019",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "partecipazione_ancora_detenuta_alla_data_di_adozione_del_provvedimento",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "societa_controllata_da_una_quotata_dichiarata",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "attivita_a_favore_amm",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "societa_all_a",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "attivita_svolta",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "quota_soggetto_privato",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "attivita_analoghe_art_20_c_2_lett_c",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "contenimento_dei_costi_art_20_c_2_lett_f",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "aggregazione_di_societa_art_20_c_2_lett_g",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "esito_della_ricognizione",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "modalita_razionalizzazione",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "termine_razionalizzazione",
+            "type": "VARCHAR",
+            "role": "dimension"
+          }
+        ],
+        "mart_refs": [
+          "mef_partecipazioni__mart_partecipate",
+          "mef_partecipazioni__mart_entity_panel",
+          "mef_partecipazioni__mart_participation_panel",
+          "mef_partecipazioni__mart_public_flows"
+        ]
+      },
+      {
+        "slug": "mef_rappresentanti_partecipate",
+        "url_slug": "mef-rappresentanti-partecipate",
+        "name": "Mef Rappresentanti Partecipate",
+        "source_id": "mef_de",
+        "period": {
+          "start": 2018,
+          "end": 2023
+        },
+        "registry_source": "partecipate-monitor",
+        "published": false,
+        "tags": [
+          "finanza-pubblica",
+          "mef",
+          "rappresentanti",
+          "partecipate"
+        ],
+        "category": "finanza-pubblica",
+        "partitions": {
+          "2018": 16610,
+          "2019": 16930,
+          "2020": 16712,
+          "2021": 17192,
+          "2022": 17305,
+          "2023": 16785
+        },
+        "clean_rows": 101534,
+        "last_run": {
+          "at": "2026-11-30T19:38:17.176862+00:00",
+          "year": 2023,
+          "status": "SUCCESS"
+        },
+        "location": {
+          "type": "gcs",
+          "path": "gs://dataciviclab-clean/partecipate-pubbliche/mef_rappresentanti_partecipate/*/mef_rappresentanti_partecipate_*_clean.parquet",
+          "multi_file": true
+        },
+        "columns": [
+          {
+            "name": "anno",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "year"
+          },
+          {
+            "name": "amministrazione",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "amm_settore",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "amm_macrocategoria",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "amm_categoria",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "amm_cf",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "fiscal_code"
+          },
+          {
+            "name": "amm_regione",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "amm_provincia",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "amm_comune",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "societa",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "societa_cf",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "fiscal_code"
+          },
+          {
+            "name": "societa_anno_costituzione",
+            "type": "INTEGER",
+            "role": "metric"
+          },
+          {
+            "name": "societa_forma_giuridica",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "societa_stato",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "societa_settore",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "societa_ateco",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "societa_regione",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "societa_provincia",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "societa_comune",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "rapp_id",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "rapp_cognome",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "rapp_nome",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "rapp_genere",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "incarico_tipo",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "incarico_data_inizio",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "incarico_data_fine",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "incarico_gratuito",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "incarico_importo_eur",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "incarico_riversato_eur",
+            "type": "DOUBLE",
+            "role": "metric"
+          }
+        ],
+        "mart_refs": [
+          "mef_rappresentanti_partecipate__mart_rappresentanti"
+        ]
+      },
       {
         "slug": "mef_patrimonio_detenzioni",
         "url_slug": "mef-patrimonio-detenzioni",
@@ -88593,14 +88587,9 @@
       "tracked": true
     },
     "dait": {
-      "n_datasets": 2,
+      "n_datasets": 6,
       "n_published": 0,
       "tracked": true
-    },
-    "dait_sut": {
-      "n_datasets": 4,
-      "n_published": 0,
-      "tracked": false
     },
     "dataciviclab_composite": {
       "n_datasets": 47,
@@ -88638,14 +88627,9 @@
       "tracked": true
     },
     "eurostat": {
-      "n_datasets": 58,
+      "n_datasets": 59,
       "n_published": 1,
       "tracked": true
-    },
-    "eurostat_sbs": {
-      "n_datasets": 1,
-      "n_published": 0,
-      "tracked": false
     },
     "faostat": {
       "n_datasets": 1,
@@ -88673,14 +88657,9 @@
       "tracked": false
     },
     "gse": {
-      "n_datasets": 0,
-      "n_published": 0,
-      "tracked": true
-    },
-    "gse_opendata": {
       "n_datasets": 1,
       "n_published": 0,
-      "tracked": false
+      "tracked": true
     },
     "inail_opendata": {
       "n_datasets": 1,
@@ -88763,8 +88742,8 @@
       "tracked": true
     },
     "mef_de": {
-      "n_datasets": 3,
-      "n_published": 0,
+      "n_datasets": 6,
+      "n_published": 1,
       "tracked": false
     },
     "mef_finanze": {
@@ -88773,8 +88752,8 @@
       "tracked": true
     },
     "mef_tesoro": {
-      "n_datasets": 8,
-      "n_published": 1,
+      "n_datasets": 5,
+      "n_published": 0,
       "tracked": true
     },
     "mim_opendata": {
@@ -93617,7 +93596,7 @@
     "gse_cer_elenco": {
       "name": "Gse Cer Elenco",
       "published": false,
-      "source_id": "gse_opendata",
+      "source_id": "gse",
       "registry_source": "dataset-incubator",
       "domain": "territorio-ambiente",
       "category": "energia",
@@ -96280,7 +96259,7 @@
     "eurostat_sbs_food_retail": {
       "name": "Eurostat Sbs Food Retail",
       "published": false,
-      "source_id": "eurostat_sbs",
+      "source_id": "eurostat",
       "registry_source": "filiere-agroalimentari",
       "domain": "finanza-pubblica",
       "category": "economia",
@@ -98802,7 +98781,7 @@
     "sut_codici_comuni": {
       "name": "Sut Codici Comuni",
       "published": false,
-      "source_id": "dait_sut",
+      "source_id": "dait",
       "registry_source": "open-elezioni",
       "domain": null,
       "category": "support",
@@ -98818,7 +98797,7 @@
     "sut_collegi_camera_comuni": {
       "name": "Sut Collegi Camera Comuni",
       "published": false,
-      "source_id": "dait_sut",
+      "source_id": "dait",
       "registry_source": "open-elezioni",
       "domain": null,
       "category": "support",
@@ -98834,7 +98813,7 @@
     "sut_collegi_senato_comuni": {
       "name": "Sut Collegi Senato Comuni",
       "published": false,
-      "source_id": "dait_sut",
+      "source_id": "dait",
       "registry_source": "open-elezioni",
       "domain": null,
       "category": "support",
@@ -98850,7 +98829,7 @@
     "sut_comuni_bridge": {
       "name": "Sut Comuni Bridge",
       "published": false,
-      "source_id": "dait_sut",
+      "source_id": "dait",
       "registry_source": "open-elezioni",
       "domain": null,
       "category": "support",
@@ -100932,7 +100911,7 @@
     "mef_adempimenti": {
       "name": "Mef Adempimenti",
       "published": false,
-      "source_id": "mef_tesoro",
+      "source_id": "mef_de",
       "registry_source": "partecipate-monitor",
       "domain": "finanza-pubblica",
       "category": "finanza-pubblica",
@@ -100948,7 +100927,7 @@
     "mef_partecipazioni": {
       "name": "Mef Partecipazioni",
       "published": true,
-      "source_id": "mef_tesoro",
+      "source_id": "mef_de",
       "registry_source": "partecipate-monitor",
       "domain": "finanza-pubblica",
       "category": "finanza-pubblica",
@@ -100963,7 +100942,7 @@
     "mef_rappresentanti_partecipate": {
       "name": "Mef Rappresentanti Partecipate",
       "published": false,
-      "source_id": "mef_tesoro",
+      "source_id": "mef_de",
       "registry_source": "partecipate-monitor",
       "domain": "finanza-pubblica",
       "category": "finanza-pubblica",
