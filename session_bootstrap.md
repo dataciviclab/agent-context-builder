@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-21T14:26:02.270187
+**Generated**: 2026-12-22T00:07:44.908466
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -11,10 +11,10 @@ Radar: 45 fonti GREEN 42 · RED 1 · Registry: 44 repo · 568 dataset
 
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
-- [PR] bilancio-pubblico#62: chore(makefile): batch canonico, fasi e YEARS
-- [PR] data-explorer#387: docs(agenti-ai): allinea a 12 tool (join_suggestions, mart)
-- [PR] dataciviclab#468: docs(agenti-ai): allinea a 12 tool (join_suggestions, mart)
-- [PR] 7 dependabot bump (skipped)
+- [PR] data-explorer#393: feat(i18n): Agenti AI e Setup locale in inglese, follow-up di #384 e nomi delle regioni scorrevoli (U-05 lotto 4B)
+- [PR] data-explorer#391: feat(loaders): PNRR pagamenti, gare e progetti leggono i mart
+- [PR] energia-italia#43: feat(mart): standard v2 e fix clean su energia-italia
+- [PR] 8 dependabot bump (skipped)
 - [Fonte] aci: missing_data → verify used items
 - [Fonte] adm_opendata: missing_data → refresh inventory
 - [Fonte] agcm: inventory change → review inventory changes
@@ -56,6 +56,12 @@ Radar: 45 fonti GREEN 42 · RED 1 · Registry: 44 repo · 568 dataset
 - [Pipeline] inpa-reclutamento/inpa_comunicazioni: warn — notes.md assente
 - [Pipeline] inpa-reclutamento/inpa_insight: warn — notes.md assente
 - [Pipeline] inpa-reclutamento/inpa_insight: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] open-pnrr/pinqua: warn — mart senza required_columns/primary_key: mart_pinqua_catena
+- [Pipeline] open-pnrr/pnrr_gare: warn — mart senza required_columns/primary_key: mart_sintesi
+- [Pipeline] open-pnrr/pnrr_pagamenti: warn — mart senza required_columns/primary_key: mart_sintesi
+- [Pipeline] open-pnrr/pnrr_progetti: warn — mart senza required_columns/primary_key: mart_sintesi
+- [Pipeline] open-pnrr/pnrr_quadro_finanziario: warn — mart senza required_columns/primary_key: mart_sintesi
+- [Pipeline] open-pnrr/pnrr_tag_clima_digitale: warn — mart senza required_columns/primary_key: mart_sintesi
 - [Pipeline] open-politica/camera_atti_dibattito: warn — clean.required_columns o clean.validate.not_null assenti
 - [Pipeline] open-politica/camera_firmatari: warn — clean.required_columns o clean.validate.not_null assenti
 - [Pipeline] open-politica/osservatorio_parlamento: warn — clean.required_columns o clean.validate.not_null assenti
