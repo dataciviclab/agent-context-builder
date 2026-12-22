@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-22T00:07:44.908466
+**Generated**: 2026-12-22T13:35:41.982586
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -11,9 +11,9 @@ Radar: 45 fonti GREEN 42 · RED 1 · Registry: 44 repo · 568 dataset
 
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
-- [PR] data-explorer#393: feat(i18n): Agenti AI e Setup locale in inglese, follow-up di #384 e nomi delle regioni scorrevoli (U-05 lotto 4B)
-- [PR] data-explorer#391: feat(loaders): PNRR pagamenti, gare e progetti leggono i mart
-- [PR] energia-italia#43: feat(mart): standard v2 e fix clean su energia-italia
+- [PR] data-explorer#399: feat(seo): U-06 PR B — titoli, description, Open Graph e JSON-LD (J2)
+- [PR] data-explorer#398: feat(cards): 18 schede a blocchi per dichiarazioni-italia (draft, attende mart nazionali)
+- [PR] gu-monitor#64: chore(post-merge): aggiorna registry (schedule)
 - [PR] 8 dependabot bump (skipped)
 - [Fonte] aci: missing_data → verify used items
 - [Fonte] adm_opendata: missing_data → refresh inventory
