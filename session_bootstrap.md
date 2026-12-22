@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-22T18:08:12.093562
+**Generated**: 2026-12-22T22:47:13.562718
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -11,9 +11,9 @@ Radar: 45 fonti GREEN 42 · RED 1 · Registry: 44 repo · 568 dataset
 
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
-- [PR] data-explorer#403: fix(dataset): quote al 100% in ANAC, RNA e Terna
 - [PR] data-explorer#402: fix(ui): follow-up di #400 su testo EN, link della giustizia civile e acorn
 - [PR] data-explorer#398: feat(cards): 18 schede a blocchi per dichiarazioni-italia (draft, attende mart nazionali)
+- [PR] gu-monitor#64: chore(post-merge): aggiorna registry (schedule)
 - [PR] 8 dependabot bump (skipped)
 - [Fonte] aci: missing_data → verify used items
 - [Fonte] adm_opendata: inventory change → review inventory changes
@@ -49,13 +49,8 @@ Radar: 45 fonti GREEN 42 · RED 1 · Registry: 44 repo · 568 dataset
 - [Pipeline] appalti-pubblici/anac_cross: warn — notes.md assente
 - [Pipeline] appalti-pubblici/anac_fonti_finanziamento: warn — clean.validate.primary_key assente: nessun controllo duplicati
 - [Pipeline] appalti-pubblici/anac_partecipanti: warn — clean.validate.primary_key assente: nessun controllo duplicati
-- [Pipeline] inpa-reclutamento/inpa_insight: warn — clean.required_columns o clean.validate.not_null assenti
-- [Pipeline] inpa-reclutamento/inpa_insight: warn — dataset.description assente
-- [Pipeline] inpa-reclutamento/inpa_bandi_closed: warn — notes.md assente
-- [Pipeline] inpa-reclutamento/inpa_bandi_open: warn — notes.md assente
-- [Pipeline] inpa-reclutamento/inpa_comunicazioni: warn — notes.md assente
-- [Pipeline] inpa-reclutamento/inpa_insight: warn — notes.md assente
-- [Pipeline] inpa-reclutamento/inpa_insight: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] inpa-reclutamento/inpa_comunicazioni: warn — mart senza required_columns/primary_key: mart_sintesi
+- [Pipeline] inpa-reclutamento/inpa_insight: warn — mart senza required_columns/primary_key: mart_sintesi
 - [Pipeline] open-pnrr/pinqua: warn — mart senza required_columns/primary_key: mart_pinqua_catena
 - [Pipeline] open-pnrr/pnrr_gare: warn — mart senza required_columns/primary_key: mart_sintesi
 - [Pipeline] open-pnrr/pnrr_pagamenti: warn — mart senza required_columns/primary_key: mart_sintesi

@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-22T18:08:12.093562",
+  "generated_at": "2026-12-22T22:47:13.562718",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -43658,11 +43658,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 78138
+          "2026": 80173
         },
-        "clean_rows": 78138,
+        "clean_rows": 80173,
         "last_run": {
-          "at": "2026-11-25T08:25:22.443223+00:00",
+          "at": "2026-12-22T19:32:11.698503+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43698,6 +43698,11 @@
             "role": "dimension"
           },
           {
+            "name": "descrizione_completa",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
             "name": "data_pubblicazione",
             "type": "DATE",
             "role": "dimension"
@@ -43714,6 +43719,11 @@
           },
           {
             "name": "tipo_procedura",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "tipi_procedure_gruppo",
             "type": "VARCHAR",
             "role": "dimension"
           },
@@ -43803,10 +43813,18 @@
             "name": "link_inpa",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "link_reindirizzamento",
+            "type": "VARCHAR",
+            "role": "dimension"
           }
         ],
         "mart_refs": [
-          "inpa_bandi_closed__mart_trend_anno"
+          "inpa_bandi_closed__mart_trend_anno",
+          "inpa_bandi_closed__mart_ranking_ente",
+          "inpa_bandi_closed__mart_ranking_regione",
+          "inpa_bandi_closed__mart_composizione_categoria"
         ]
       },
       {
@@ -43829,11 +43847,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 1605
+          "2026": 1634
         },
-        "clean_rows": 1605,
+        "clean_rows": 1634,
         "last_run": {
-          "at": "2026-12-22T13:40:34.705177+00:00",
+          "at": "2026-12-22T19:31:56.259936+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43869,6 +43887,11 @@
             "role": "dimension"
           },
           {
+            "name": "descrizione_completa",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
             "name": "data_pubblicazione",
             "type": "DATE",
             "role": "dimension"
@@ -43885,6 +43908,11 @@
           },
           {
             "name": "tipo_procedura",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "tipi_procedure_gruppo",
             "type": "VARCHAR",
             "role": "dimension"
           },
@@ -43974,9 +44002,15 @@
             "name": "link_inpa",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "link_reindirizzamento",
+            "type": "VARCHAR",
+            "role": "dimension"
           }
         ],
         "mart_refs": [
+          "inpa_bandi_open__mart_ranking_ente",
           "inpa_bandi_open__mart_trend_anno",
           "inpa_bandi_open__mart_scadenze_calendario",
           "inpa_bandi_open__mart_enti",
@@ -44005,11 +44039,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 8176
+          "2026": 8202
         },
-        "clean_rows": 8176,
+        "clean_rows": 8202,
         "last_run": {
-          "at": "2026-12-22T13:40:53.348209+00:00",
+          "at": "2026-12-22T19:37:58.205628+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44061,6 +44095,8 @@
           }
         ],
         "mart_refs": [
+          "inpa_comunicazioni__mart_sintesi",
+          "inpa_comunicazioni__mart_serie_anno",
           "inpa_comunicazioni__mart_esiti_per_categoria",
           "inpa_comunicazioni__mart_esiti_per_ente"
         ]
@@ -44076,6 +44112,7 @@
         },
         "registry_source": "inpa-reclutamento",
         "published": false,
+        "description": "Analisi cross-dataset inPA: quota di bandi chiusi con almeno una comunicazione osservata sul portale (non un giudizio sugli enti) e tempi bando \u2192 prima comunicazione; perimetro dal 2025-10-30, prima data coperta dalla fonte comunicazioni.",
         "tags": [
           "pa",
           "concorsi",
@@ -44085,11 +44122,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 78138
+          "2026": 80173
         },
-        "clean_rows": 78138,
+        "clean_rows": 80173,
         "last_run": {
-          "at": "2026-11-25T08:33:10.723009+00:00",
+          "at": "2026-12-22T19:39:28.725945+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44260,9 +44297,16 @@
             "name": "giorni_prima_comunicazione",
             "type": "BIGINT",
             "role": "metric"
+          },
+          {
+            "name": "prima_comunicazione_fonte",
+            "type": "DATE",
+            "role": "dimension"
           }
         ],
         "mart_refs": [
+          "inpa_insight__mart_sintesi",
+          "inpa_insight__mart_serie_anno",
           "inpa_insight__mart_tempi_per_ente",
           "inpa_insight__mart_trasparenza_ente",
           "inpa_insight__mart_tempi_per_procedura"
@@ -78816,6 +78860,48 @@
         "multi_file": false
       }
     },
+    "inpa_bandi_closed__mart_composizione_categoria": {
+      "dataset": "inpa_bandi_closed",
+      "layout": "year",
+      "table": "mart_composizione_categoria",
+      "primary_key": [
+        "anno",
+        "categoria"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/inpa-reclutamento/inpa_bandi_closed/2026/mart_composizione_categoria.parquet",
+        "multi_file": false
+      }
+    },
+    "inpa_bandi_closed__mart_ranking_ente": {
+      "dataset": "inpa_bandi_closed",
+      "layout": "year",
+      "table": "mart_ranking_ente",
+      "primary_key": [
+        "anno",
+        "ente"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/inpa-reclutamento/inpa_bandi_closed/2026/mart_ranking_ente.parquet",
+        "multi_file": false
+      }
+    },
+    "inpa_bandi_closed__mart_ranking_regione": {
+      "dataset": "inpa_bandi_closed",
+      "layout": "year",
+      "table": "mart_ranking_regione",
+      "primary_key": [
+        "anno",
+        "regione"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/inpa-reclutamento/inpa_bandi_closed/2026/mart_ranking_regione.parquet",
+        "multi_file": false
+      }
+    },
     "inpa_bandi_closed__mart_trend_anno": {
       "dataset": "inpa_bandi_closed",
       "layout": "year",
@@ -78865,6 +78951,20 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/inpa-reclutamento/inpa_bandi_open/2026/mart_profili_ricercati.parquet",
+        "multi_file": false
+      }
+    },
+    "inpa_bandi_open__mart_ranking_ente": {
+      "dataset": "inpa_bandi_open",
+      "layout": "year",
+      "table": "mart_ranking_ente",
+      "primary_key": [
+        "anno",
+        "ente"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/inpa-reclutamento/inpa_bandi_open/2026/mart_ranking_ente.parquet",
         "multi_file": false
       }
     },
@@ -78930,6 +79030,52 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/inpa-reclutamento/inpa_comunicazioni/2026/mart_esiti_per_ente.parquet",
+        "multi_file": false
+      }
+    },
+    "inpa_comunicazioni__mart_serie_anno": {
+      "dataset": "inpa_comunicazioni",
+      "layout": "year",
+      "table": "mart_serie_anno",
+      "primary_key": [
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/inpa-reclutamento/inpa_comunicazioni/2026/mart_serie_anno.parquet",
+        "multi_file": false
+      }
+    },
+    "inpa_comunicazioni__mart_sintesi": {
+      "dataset": "inpa_comunicazioni",
+      "layout": "year",
+      "table": "mart_sintesi",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/inpa-reclutamento/inpa_comunicazioni/2026/mart_sintesi.parquet",
+        "multi_file": false
+      }
+    },
+    "inpa_insight__mart_serie_anno": {
+      "dataset": "inpa_insight",
+      "layout": "year",
+      "table": "mart_serie_anno",
+      "primary_key": [
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/inpa-reclutamento/inpa_insight/2026/mart_serie_anno.parquet",
+        "multi_file": false
+      }
+    },
+    "inpa_insight__mart_sintesi": {
+      "dataset": "inpa_insight",
+      "layout": "year",
+      "table": "mart_sintesi",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/inpa-reclutamento/inpa_insight/2026/mart_sintesi.parquet",
         "multi_file": false
       }
     },
@@ -91027,59 +91173,19 @@
       "repo": "appalti-pubblici"
     },
     {
-      "id": "inpa_insight",
-      "status": "warn",
-      "detail": "clean.required_columns o clean.validate.not_null assenti",
-      "action": "dichiarare le colonne attese e i vincoli not_null",
-      "rule": "missing_clean_validation",
-      "repo": "inpa-reclutamento"
-    },
-    {
-      "id": "inpa_insight",
-      "status": "warn",
-      "detail": "dataset.description assente",
-      "action": "aggiungere una descrizione di perimetro e unit\u00e0 di analisi",
-      "rule": "missing_description",
-      "repo": "inpa-reclutamento"
-    },
-    {
-      "id": "inpa_bandi_closed",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "inpa-reclutamento"
-    },
-    {
-      "id": "inpa_bandi_open",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "inpa-reclutamento"
-    },
-    {
       "id": "inpa_comunicazioni",
       "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
+      "detail": "mart senza required_columns/primary_key: mart_sintesi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
       "repo": "inpa-reclutamento"
     },
     {
       "id": "inpa_insight",
       "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualit\u00e0 e quirk del dataset",
-      "rule": "missing_notes",
-      "repo": "inpa-reclutamento"
-    },
-    {
-      "id": "inpa_insight",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key",
+      "detail": "mart senza required_columns/primary_key: mart_sintesi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
       "repo": "inpa-reclutamento"
     },
     {
@@ -97302,7 +97408,7 @@
         "trasparenza",
         "compose"
       ],
-      "description": null
+      "description": "Analisi cross-dataset inPA: quota di bandi chiusi con almeno una comunicazione osservata sul portale (non un giudizio sugli enti) e tempi bando \u2192 prima comunicazione; perimetro dal 2025-10-30, prima data coperta dalla fonte comunicazioni."
     },
     "akn_act_meta": {
       "name": "Akn Act Meta",
