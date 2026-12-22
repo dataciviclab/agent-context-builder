@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T17:00:35.249884",
+  "generated_at": "2026-12-22T18:08:12.093562",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -54,7 +54,7 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 8,
+  "open_prs": 10,
   "prs": [
     {
       "number": 20,
@@ -68,6 +68,20 @@
       "title": "feat(anac-cross): codice IPA della stazione appaltante (#13)",
       "repo": "appalti-pubblici",
       "url": "https://github.com/dataciviclab/appalti-pubblici/pull/19",
+      "category": "other"
+    },
+    {
+      "number": 403,
+      "title": "fix(dataset): quote al 100% in ANAC, RNA e Terna",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/pull/403",
+      "category": "other"
+    },
+    {
+      "number": 402,
+      "title": "fix(ui): follow-up di #400 su testo EN, link della giustizia civile e acorn",
+      "repo": "data-explorer",
+      "url": "https://github.com/dataciviclab/data-explorer/pull/402",
       "category": "other"
     },
     {
@@ -2539,7 +2553,7 @@
     }
   },
   "warnings": [
-    "Many open PRs: 16"
+    "Many open PRs: 18"
   ],
   "radar": {
     "available": true,
@@ -2941,8 +2955,8 @@
   },
   "source_health": {
     "available": true,
-    "captured_at": "2026-12-21T10:54:26+00:00",
-    "sources_checked": 45,
+    "captured_at": "2026-12-22T17:42:15+00:00",
+    "sources_checked": 50,
     "unknown_signal_types": [],
     "regressions": [
       {
@@ -2950,12 +2964,6 @@
         "protocol": "ckan",
         "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
         "suggested_action": "verify used items"
-      },
-      {
-        "source": "adm_opendata",
-        "protocol": "ckan",
-        "detail": "verdict=STALE; items=33",
-        "suggested_action": "refresh inventory"
       },
       {
         "source": "dati_camera",
@@ -3000,10 +3008,10 @@
       {
         "source": "adm_opendata",
         "protocol": "ckan",
-        "signal_type": "missing_data",
-        "result": "regressione",
-        "detail": "verdict=STALE; items=33",
-        "suggested_action": "refresh inventory"
+        "signal_type": "inventory change",
+        "result": "inventory change",
+        "detail": "verdict=INVENTORY_CHANGED; items=45; probed=45; reachable=100.0%; readiness=9.7",
+        "suggested_action": "review inventory changes"
       },
       {
         "source": "agcm",
