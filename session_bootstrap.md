@@ -1,19 +1,19 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-23T04:59:36.583726
+**Generated**: 2026-12-23T13:12:35.962771
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
 
-Radar: 45 fonti GREEN 42 · RED 1 · Registry: 44 repo · 568 dataset
+Radar: 50 fonti GREEN 46 · RED 1 · Registry: 44 repo · 568 dataset
 
 ## Richiede attenzione
 
+- [PR] appalti-pubblici#48: feat(mart): standard v2, solidità importi e test CI
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
 - [PR] data-explorer#402: fix(ui): follow-up di #400 su testo EN, link della giustizia civile e acorn
 - [PR] data-explorer#398: feat(cards): 18 schede a blocchi per dichiarazioni-italia (draft, attende mart nazionali)
-- [PR] gu-monitor#64: chore(post-merge): aggiorna registry (schedule)
 - [PR] 8 dependabot bump (skipped)
 - [Fonte] aci: missing_data → verify used items
 - [Fonte] adm_opendata: inventory change → review inventory changes
