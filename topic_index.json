@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-22T22:47:13.562718",
+  "generated_at": "2026-12-23T04:59:36.583726",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -642,7 +642,7 @@
         "ministero_lavoro",
         "open_cooperazione"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-22"
     },
     "toolkit": {
       "description": "Motore di pipeline dati del DataCivicLab \u2014 da fonti pubbliche a dataset pronti per l'analisi.",
@@ -7659,11 +7659,11 @@
         ],
         "category": "terzo-settore",
         "partitions": {
-          "2026": 227719
+          "2026": 227552
         },
-        "clean_rows": 227719,
+        "clean_rows": 227552,
         "last_run": {
-          "at": "2026-12-02T00:49:59.391686+00:00",
+          "at": "2026-12-22T23:34:44.096518+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -7749,7 +7749,9 @@
           }
         ],
         "mart_refs": [
-          "ets_5xmille__ets_5xmille"
+          "ets_5xmille__ets_5xmille",
+          "ets_5xmille__ets_5xmille_serie",
+          "ets_5xmille__ets_5xmille_sezione"
         ]
       },
       {
@@ -7772,11 +7774,11 @@
         ],
         "category": "terzo-settore",
         "partitions": {
-          "2026": 238001
+          "2026": 189152
         },
-        "clean_rows": 238001,
+        "clean_rows": 189152,
         "last_run": {
-          "at": "2026-12-02T00:50:00.446929+00:00",
+          "at": "2026-12-22T23:34:45.582197+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -7809,11 +7811,6 @@
             "role": "metric"
           },
           {
-            "name": "oggetto_gara",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
             "name": "stazione_appaltante",
             "type": "VARCHAR",
             "role": "dimension"
@@ -7834,13 +7831,8 @@
             "role": "metric"
           },
           {
-            "name": "descrizione_cpv",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "settore",
-            "type": "VARCHAR",
+            "name": "appalto_multiplo",
+            "type": "BOOLEAN",
             "role": "dimension"
           },
           {
@@ -7849,7 +7841,22 @@
             "role": "metric"
           },
           {
-            "name": "appalto_multiplo",
+            "name": "procedura_id",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "n_cig_vinti",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "importo_aggiudicazione",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "multi_lotto",
             "type": "BOOLEAN",
             "role": "dimension"
           }
@@ -7857,7 +7864,10 @@
         "mart_refs": [
           "ets_anac__ets_anac_aggiudicazioni",
           "ets_anac__ets_anac_partecipazioni",
-          "ets_anac__ets_anac_subappalti"
+          "ets_anac__ets_anac_subappalti",
+          "ets_anac__ets_anac_procedure",
+          "ets_anac__ets_anac_serie",
+          "ets_anac__ets_anac_stazioni"
         ]
       },
       {
@@ -7879,11 +7889,11 @@
         ],
         "category": "terzo-settore",
         "partitions": {
-          "2026": 883
+          "2026": 887
         },
-        "clean_rows": 883,
+        "clean_rows": 887,
         "last_run": {
-          "at": "2026-12-02T00:56:02.116904+00:00",
+          "at": "2026-12-22T23:38:06.527410+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -7919,20 +7929,12 @@
             "name": "nome_programma",
             "type": "VARCHAR",
             "role": "dimension"
-          },
-          {
-            "name": "flag_no_profit",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "flag_ong",
-            "type": "VARCHAR",
-            "role": "dimension"
           }
         ],
         "mart_refs": [
-          "ets_fts__ets_fts"
+          "ets_fts__ets_fts",
+          "ets_fts__ets_fts_serie",
+          "ets_fts__ets_fts_programma"
         ]
       },
       {
@@ -7955,11 +7957,11 @@
         ],
         "category": "terzo-settore",
         "partitions": {
-          "2026": 6252
+          "2026": 6263
         },
-        "clean_rows": 6252,
+        "clean_rows": 6263,
         "last_run": {
-          "at": "2026-12-02T00:56:09.686206+00:00",
+          "at": "2026-12-22T23:38:10.240009+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -7992,18 +7994,14 @@
             "role": "metric"
           },
           {
-            "name": "finalita_pf",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
             "name": "tipologia_bene",
             "type": "VARCHAR",
             "role": "dimension"
           }
         ],
         "mart_refs": [
-          "ets_mef__ets_mef"
+          "ets_mef__ets_mef",
+          "ets_mef__ets_mef_tipologia"
         ]
       },
       {
@@ -8026,11 +8024,11 @@
         ],
         "category": "terzo-settore",
         "partitions": {
-          "2026": 155232
+          "2026": 156036
         },
-        "clean_rows": 155232,
+        "clean_rows": 156036,
         "last_run": {
-          "at": "2026-12-02T00:56:17.310004+00:00",
+          "at": "2026-12-22T23:38:13.685777+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -8111,7 +8109,9 @@
           }
         ],
         "mart_refs": [
-          "ets_opencoesione__ets_coesione"
+          "ets_opencoesione__ets_coesione",
+          "ets_opencoesione__ets_coesione_territorio",
+          "ets_opencoesione__ets_coesione_sezione"
         ]
       },
       {
@@ -8133,11 +8133,11 @@
         ],
         "category": "terzo-settore",
         "partitions": {
-          "2026": 9557
+          "2026": 9593
         },
-        "clean_rows": 9557,
+        "clean_rows": 9593,
         "last_run": {
-          "at": "2026-12-02T00:53:46.471407+00:00",
+          "at": "2026-12-22T23:36:59.147845+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -8189,7 +8189,8 @@
           }
         ],
         "mart_refs": [
-          "ets_pnrr__ets_pnrr"
+          "ets_pnrr__ets_pnrr",
+          "ets_pnrr__ets_pnrr_missione"
         ]
       },
       {
@@ -8212,11 +8213,11 @@
         ],
         "category": "terzo-settore",
         "partitions": {
-          "2026": 290475
+          "2026": 290736
         },
-        "clean_rows": 290475,
+        "clean_rows": 290736,
         "last_run": {
-          "at": "2026-12-02T00:53:50.919475+00:00",
+          "at": "2026-12-22T23:37:01.309465+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -8257,15 +8258,13 @@
             "name": "procedimento",
             "type": "VARCHAR",
             "role": "dimension"
-          },
-          {
-            "name": "titolo_misura",
-            "type": "VARCHAR",
-            "role": "dimension"
           }
         ],
         "mart_refs": [
-          "ets_rna__ets_rna"
+          "ets_rna__ets_rna",
+          "ets_rna__ets_rna_serie",
+          "ets_rna__ets_rna_concedenti",
+          "ets_rna__ets_rna_procedimenti"
         ]
       },
       {
@@ -8289,11 +8288,11 @@
         ],
         "category": "terzo-settore",
         "partitions": {
-          "2026": 772887
+          "2026": 724183
         },
-        "clean_rows": 772887,
+        "clean_rows": 724183,
         "last_run": {
-          "at": "2026-12-02T00:56:53.508406+00:00",
+          "at": "2026-12-22T23:38:35.333019+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -8328,7 +8327,9 @@
         ],
         "mart_refs": [
           "ets_unified__ets_unified",
-          "ets_unified__ets_comuni"
+          "ets_unified__ets_comuni",
+          "ets_unified__ets_unified_capacita",
+          "ets_unified__ets_unified_territorio"
         ]
       }
     ],
@@ -69351,6 +69352,7 @@
         },
         "registry_source": "terzo-settore",
         "published": true,
+        "description": "Destinatari del 5x1000 dell'Agenzia delle Entrate: enti beneficiari, flag categoria e importi erogabili per anno (2022-2025).",
         "tags": [
           "terzo-settore",
           "ade",
@@ -69360,14 +69362,14 @@
         ],
         "category": "terzo-settore",
         "partitions": {
-          "2022": 71521,
-          "2023": 80597,
-          "2024": 90611,
-          "2025": 95977
+          "2022": 71520,
+          "2023": 80601,
+          "2024": 90615,
+          "2025": 95980
         },
-        "clean_rows": 338706,
+        "clean_rows": 338716,
         "last_run": {
-          "at": "2026-12-02T00:49:40.182438+00:00",
+          "at": "2026-12-22T23:34:26.605333+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -69508,11 +69510,11 @@
         ],
         "category": "terzo-settore",
         "partitions": {
-          "2023": 521
+          "2023": 485
         },
-        "clean_rows": 521,
+        "clean_rows": 485,
         "last_run": {
-          "at": "2026-12-02T00:49:52.431356+00:00",
+          "at": "2026-12-22T23:34:36.616124+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -69599,7 +69601,7 @@
         },
         "clean_rows": 1722,
         "last_run": {
-          "at": "2026-12-02T00:49:53.198052+00:00",
+          "at": "2026-12-22T23:34:37.097465+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -69919,7 +69921,11 @@
         ],
         "mart_refs": [
           "open_cooperazione__open_cooperazione",
-          "open_cooperazione__open_cooperazione_profilo"
+          "open_cooperazione__open_cooperazione_profilo",
+          "open_cooperazione__open_cooperazione_serie",
+          "open_cooperazione__open_cooperazione_provincia",
+          "open_cooperazione__open_cooperazione_forma",
+          "open_cooperazione__open_cooperazione_fondi"
         ]
       }
     ],
@@ -69944,11 +69950,11 @@
         ],
         "category": "terzo-settore",
         "partitions": {
-          "2026": 155232
+          "2026": 156036
         },
-        "clean_rows": 155232,
+        "clean_rows": 156036,
         "last_run": {
-          "at": "2026-12-02T00:48:12.858393+00:00",
+          "at": "2026-12-22T23:33:12.397894+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -70013,7 +70019,10 @@
           }
         ],
         "mart_refs": [
-          "runts__runts_sezione"
+          "runts__runts_sezione",
+          "runts__runts_province",
+          "runts__runts_regioni",
+          "runts__runts_serie_iscrizioni"
         ]
       }
     ]
@@ -87521,6 +87530,10 @@
       "dataset": "ade_cinque_per_mille",
       "layout": "glob",
       "table": "ade_cinque_per_mille",
+      "primary_key": [
+        "anno",
+        "regione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/ade_cinque_per_mille/*/ade_cinque_per_mille.parquet",
@@ -87531,6 +87544,10 @@
       "dataset": "ade_cinque_per_mille",
       "layout": "glob",
       "table": "five_per_mille_per_categoria",
+      "primary_key": [
+        "anno",
+        "categoria"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/ade_cinque_per_mille/*/five_per_mille_per_categoria.parquet",
@@ -87541,6 +87558,12 @@
       "dataset": "ade_cinque_per_mille",
       "layout": "glob",
       "table": "five_per_mille_per_provincia",
+      "primary_key": [
+        "anno",
+        "regione",
+        "sigla_provincia",
+        "comune"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/ade_cinque_per_mille/*/five_per_mille_per_provincia.parquet",
@@ -87551,6 +87574,10 @@
       "dataset": "ade_cinque_per_mille",
       "layout": "glob",
       "table": "five_per_mille_top_enti",
+      "primary_key": [
+        "anno",
+        "codice_fiscale"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/ade_cinque_per_mille/*/five_per_mille_top_enti.parquet",
@@ -87561,6 +87588,9 @@
       "dataset": "ade_cinque_per_mille",
       "layout": "glob",
       "table": "five_per_mille_trend",
+      "primary_key": [
+        "anno"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/ade_cinque_per_mille/*/five_per_mille_trend.parquet",
@@ -87571,9 +87601,39 @@
       "dataset": "ets_5xmille",
       "layout": "year",
       "table": "ets_5xmille",
+      "primary_key": [
+        "codice_fiscale"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/ets_5xmille/2026/ets_5xmille.parquet",
+        "multi_file": false
+      }
+    },
+    "ets_5xmille__ets_5xmille_serie": {
+      "dataset": "ets_5xmille",
+      "layout": "year",
+      "table": "ets_5xmille_serie",
+      "primary_key": [
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/ets_5xmille/2026/ets_5xmille_serie.parquet",
+        "multi_file": false
+      }
+    },
+    "ets_5xmille__ets_5xmille_sezione": {
+      "dataset": "ets_5xmille",
+      "layout": "year",
+      "table": "ets_5xmille_sezione",
+      "primary_key": [
+        "anno",
+        "sezione"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/ets_5xmille/2026/ets_5xmille_sezione.parquet",
         "multi_file": false
       }
     },
@@ -87581,6 +87641,9 @@
       "dataset": "ets_anac",
       "layout": "year",
       "table": "ets_anac_aggiudicazioni",
+      "primary_key": [
+        "codice_fiscale"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/ets_anac/2026/ets_anac_aggiudicazioni.parquet",
@@ -87591,9 +87654,51 @@
       "dataset": "ets_anac",
       "layout": "year",
       "table": "ets_anac_partecipazioni",
+      "primary_key": [
+        "codice_fiscale"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/ets_anac/2026/ets_anac_partecipazioni.parquet",
+        "multi_file": false
+      }
+    },
+    "ets_anac__ets_anac_procedure": {
+      "dataset": "ets_anac",
+      "layout": "year",
+      "table": "ets_anac_procedure",
+      "primary_key": [
+        "procedura_id"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/ets_anac/2026/ets_anac_procedure.parquet",
+        "multi_file": false
+      }
+    },
+    "ets_anac__ets_anac_serie": {
+      "dataset": "ets_anac",
+      "layout": "year",
+      "table": "ets_anac_serie",
+      "primary_key": [
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/ets_anac/2026/ets_anac_serie.parquet",
+        "multi_file": false
+      }
+    },
+    "ets_anac__ets_anac_stazioni": {
+      "dataset": "ets_anac",
+      "layout": "year",
+      "table": "ets_anac_stazioni",
+      "primary_key": [
+        "stazione_appaltante"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/ets_anac/2026/ets_anac_stazioni.parquet",
         "multi_file": false
       }
     },
@@ -87601,6 +87706,9 @@
       "dataset": "ets_anac",
       "layout": "year",
       "table": "ets_anac_subappalti",
+      "primary_key": [
+        "codice_fiscale"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/ets_anac/2026/ets_anac_subappalti.parquet",
@@ -87611,9 +87719,39 @@
       "dataset": "ets_fts",
       "layout": "year",
       "table": "ets_fts",
+      "primary_key": [
+        "codice_fiscale"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/ets_fts/2026/ets_fts.parquet",
+        "multi_file": false
+      }
+    },
+    "ets_fts__ets_fts_programma": {
+      "dataset": "ets_fts",
+      "layout": "year",
+      "table": "ets_fts_programma",
+      "primary_key": [
+        "anno",
+        "nome_programma"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/ets_fts/2026/ets_fts_programma.parquet",
+        "multi_file": false
+      }
+    },
+    "ets_fts__ets_fts_serie": {
+      "dataset": "ets_fts",
+      "layout": "year",
+      "table": "ets_fts_serie",
+      "primary_key": [
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/ets_fts/2026/ets_fts_serie.parquet",
         "multi_file": false
       }
     },
@@ -87621,9 +87759,26 @@
       "dataset": "ets_mef",
       "layout": "year",
       "table": "ets_mef",
+      "primary_key": [
+        "codice_fiscale"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/ets_mef/2026/ets_mef.parquet",
+        "multi_file": false
+      }
+    },
+    "ets_mef__ets_mef_tipologia": {
+      "dataset": "ets_mef",
+      "layout": "year",
+      "table": "ets_mef_tipologia",
+      "primary_key": [
+        "anno",
+        "tipologia_bene"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/ets_mef/2026/ets_mef_tipologia.parquet",
         "multi_file": false
       }
     },
@@ -87631,9 +87786,40 @@
       "dataset": "ets_opencoesione",
       "layout": "year",
       "table": "ets_coesione",
+      "primary_key": [
+        "codice_fiscale"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/ets_opencoesione/2026/ets_coesione.parquet",
+        "multi_file": false
+      }
+    },
+    "ets_opencoesione__ets_coesione_sezione": {
+      "dataset": "ets_opencoesione",
+      "layout": "year",
+      "table": "ets_coesione_sezione",
+      "primary_key": [
+        "sezione"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/ets_opencoesione/2026/ets_coesione_sezione.parquet",
+        "multi_file": false
+      }
+    },
+    "ets_opencoesione__ets_coesione_territorio": {
+      "dataset": "ets_opencoesione",
+      "layout": "year",
+      "table": "ets_coesione_territorio",
+      "primary_key": [
+        "livello",
+        "regione",
+        "provincia"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/ets_opencoesione/2026/ets_coesione_territorio.parquet",
         "multi_file": false
       }
     },
@@ -87641,9 +87827,27 @@
       "dataset": "ets_pnrr",
       "layout": "year",
       "table": "ets_pnrr",
+      "primary_key": [
+        "codice_fiscale"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/ets_pnrr/2026/ets_pnrr.parquet",
+        "multi_file": false
+      }
+    },
+    "ets_pnrr__ets_pnrr_missione": {
+      "dataset": "ets_pnrr",
+      "layout": "year",
+      "table": "ets_pnrr_missione",
+      "primary_key": [
+        "anno",
+        "missione",
+        "programma"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/ets_pnrr/2026/ets_pnrr_missione.parquet",
         "multi_file": false
       }
     },
@@ -87651,9 +87855,53 @@
       "dataset": "ets_rna",
       "layout": "year",
       "table": "ets_rna",
+      "primary_key": [
+        "codice_fiscale"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/ets_rna/2026/ets_rna.parquet",
+        "multi_file": false
+      }
+    },
+    "ets_rna__ets_rna_concedenti": {
+      "dataset": "ets_rna",
+      "layout": "year",
+      "table": "ets_rna_concedenti",
+      "primary_key": [
+        "anno",
+        "soggetto_concedente"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/ets_rna/2026/ets_rna_concedenti.parquet",
+        "multi_file": false
+      }
+    },
+    "ets_rna__ets_rna_procedimenti": {
+      "dataset": "ets_rna",
+      "layout": "year",
+      "table": "ets_rna_procedimenti",
+      "primary_key": [
+        "anno",
+        "procedimento"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/ets_rna/2026/ets_rna_procedimenti.parquet",
+        "multi_file": false
+      }
+    },
+    "ets_rna__ets_rna_serie": {
+      "dataset": "ets_rna",
+      "layout": "year",
+      "table": "ets_rna_serie",
+      "primary_key": [
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/ets_rna/2026/ets_rna_serie.parquet",
         "multi_file": false
       }
     },
@@ -87675,9 +87923,40 @@
       "dataset": "ets_unified",
       "layout": "year",
       "table": "ets_unified",
+      "primary_key": [
+        "codice_fiscale"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/ets_unified/2026/ets_unified.parquet",
+        "multi_file": false
+      }
+    },
+    "ets_unified__ets_unified_capacita": {
+      "dataset": "ets_unified",
+      "layout": "year",
+      "table": "ets_unified_capacita",
+      "primary_key": [
+        "capacita_progettuale"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/ets_unified/2026/ets_unified_capacita.parquet",
+        "multi_file": false
+      }
+    },
+    "ets_unified__ets_unified_territorio": {
+      "dataset": "ets_unified",
+      "layout": "year",
+      "table": "ets_unified_territorio",
+      "primary_key": [
+        "livello",
+        "regione",
+        "provincia"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/ets_unified/2026/ets_unified_territorio.parquet",
         "multi_file": false
       }
     },
@@ -87685,6 +87964,9 @@
       "dataset": "istat_non_profit_2023",
       "layout": "year",
       "table": "nonprofit_by_provincia",
+      "primary_key": [
+        "codice_provincia"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/istat_non_profit_2023/2023/nonprofit_by_provincia.parquet",
@@ -87695,6 +87977,9 @@
       "dataset": "istat_non_profit_2023",
       "layout": "year",
       "table": "nonprofit_by_regione",
+      "primary_key": [
+        "regione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/istat_non_profit_2023/2023/nonprofit_by_regione.parquet",
@@ -87705,6 +87990,10 @@
       "dataset": "istat_non_profit_2023",
       "layout": "year",
       "table": "nonprofit_by_settore",
+      "primary_key": [
+        "regione",
+        "settore"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/istat_non_profit_2023/2023/nonprofit_by_settore.parquet",
@@ -87715,9 +88004,41 @@
       "dataset": "open_cooperazione",
       "layout": "year",
       "table": "open_cooperazione",
+      "primary_key": [
+        "nome_organizzazione",
+        "anno_dati"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/open_cooperazione/2026/open_cooperazione.parquet",
+        "multi_file": false
+      }
+    },
+    "open_cooperazione__open_cooperazione_fondi": {
+      "dataset": "open_cooperazione",
+      "layout": "year",
+      "table": "open_cooperazione_fondi",
+      "primary_key": [
+        "anno",
+        "fonte"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/open_cooperazione/2026/open_cooperazione_fondi.parquet",
+        "multi_file": false
+      }
+    },
+    "open_cooperazione__open_cooperazione_forma": {
+      "dataset": "open_cooperazione",
+      "layout": "year",
+      "table": "open_cooperazione_forma",
+      "primary_key": [
+        "anno",
+        "forma_giuridica"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/open_cooperazione/2026/open_cooperazione_forma.parquet",
         "multi_file": false
       }
     },
@@ -87725,9 +88046,78 @@
       "dataset": "open_cooperazione",
       "layout": "year",
       "table": "open_cooperazione_profilo",
+      "primary_key": [
+        "ente_key"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/terzo_settore/open_cooperazione/2026/open_cooperazione_profilo.parquet",
+        "multi_file": false
+      }
+    },
+    "open_cooperazione__open_cooperazione_provincia": {
+      "dataset": "open_cooperazione",
+      "layout": "year",
+      "table": "open_cooperazione_provincia",
+      "primary_key": [
+        "anno",
+        "provincia"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/open_cooperazione/2026/open_cooperazione_provincia.parquet",
+        "multi_file": false
+      }
+    },
+    "open_cooperazione__open_cooperazione_serie": {
+      "dataset": "open_cooperazione",
+      "layout": "year",
+      "table": "open_cooperazione_serie",
+      "primary_key": [
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/open_cooperazione/2026/open_cooperazione_serie.parquet",
+        "multi_file": false
+      }
+    },
+    "runts__runts_province": {
+      "dataset": "runts",
+      "layout": "year",
+      "table": "runts_province",
+      "primary_key": [
+        "provincia"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/runts/2026/runts_province.parquet",
+        "multi_file": false
+      }
+    },
+    "runts__runts_regioni": {
+      "dataset": "runts",
+      "layout": "year",
+      "table": "runts_regioni",
+      "primary_key": [
+        "regione"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/runts/2026/runts_regioni.parquet",
+        "multi_file": false
+      }
+    },
+    "runts__runts_serie_iscrizioni": {
+      "dataset": "runts",
+      "layout": "year",
+      "table": "runts_serie_iscrizioni",
+      "primary_key": [
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/terzo_settore/runts/2026/runts_serie_iscrizioni.parquet",
         "multi_file": false
       }
     },
@@ -91699,6 +92089,54 @@
       "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
       "rule": "missing_primary_key",
       "repo": "open-politica"
+    },
+    {
+      "id": "ets_anac",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key",
+      "repo": "terzo-settore"
+    },
+    {
+      "id": "ets_fts",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key",
+      "repo": "terzo-settore"
+    },
+    {
+      "id": "ets_mef",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key",
+      "repo": "terzo-settore"
+    },
+    {
+      "id": "ets_pnrr",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key",
+      "repo": "terzo-settore"
+    },
+    {
+      "id": "ets_rna",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key",
+      "repo": "terzo-settore"
+    },
+    {
+      "id": "ets_unified",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key",
+      "repo": "terzo-settore"
     }
   ],
   "by_repo": {
@@ -101735,7 +102173,7 @@
         "per",
         "mille"
       ],
-      "description": null
+      "description": "Destinatari del 5x1000 dell'Agenzia delle Entrate: enti beneficiari, flag categoria e importi erogabili per anno (2022-2025)."
     },
     "ets_5xmille": {
       "name": "Ets 5Xmille",
