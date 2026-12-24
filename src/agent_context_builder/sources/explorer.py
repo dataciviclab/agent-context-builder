@@ -1,24 +1,14 @@
-"""Data-explorer fetcher — public dataset pages + editorial themes.
+"""Data-explorer fetcher — public dataset pages, dataset sheets and themes.
 
-The public analysis/dataset pages live in ``data-explorer``:
+Fonte unica: ``catalog/editorial-manifest.json`` di ``data-explorer``, il
+contratto editoriale versionato (pagine, schede e temi) generato da
+``scripts/build_editorial_manifest.py``. Una sola fetch sostituisce le letture
+dei file legacy di data-explorer.
 
-- ``catalog/editorial-manifest.json`` — contratto editoriale versionato
-  (pagine, schede, temi) generato da ``scripts/build_editorial_manifest.py``.
-  Una sola fetch sostituisce le 51 letture dei file sotto.
-- ``src/dataset/*.md`` — dataset pages with YAML frontmatter
-  (``title``, ``description``, ``dataset_slug``, ``source``, ``period``,
-  ``data_driven``). Discovered via file listing (no manual registry).
-- ``catalog/cards/*.yml`` — schede dataset: una pagina pubblica per dataset
-  (``/schede/{slug}``). Ogni card dichiara ``dataset:`` come prima chiave.
-- ``catalog/themes.json`` — editorial themes mapping ``categories[]`` to
-  domain slugs. Single source of truth for the Lab navigation domains.
-
-Il manifest è la via primaria; i file restano come fallback finché data-explorer
-non lo pubblica su ``main`` (fase 2 di dataciviclab/data-explorer#338). Se il
-manifest manca o non è valido, il fetcher usa i file e registra un warning in
-``manifest_warning()``, che il renderer mette in ``checks``.
-
-Replaces the removed ``dataciviclab/analisi/`` directory.
+Il manifest è obbligatorio: se manca o non è valido il fetcher solleva
+``ExplorerManifestError`` con il motivo, e la build fallisce invece di
+degradare in silenzio. Un secondo tentativo copre gli errori di rete
+transitori (il backoff HTTP resta in ``lab-connectors``).
 """
 
 from __future__ import annotations
@@ -33,16 +23,13 @@ from ..signals import Analysis
 _EXPLORER_REPO = "data-explorer"
 _MANIFEST_PATH = "catalog/editorial-manifest.json"
 _MANIFEST_SCHEMA_VERSION = 1
-_DATASET_DIR = "src/dataset"
-_CARDS_DIR = "catalog/cards"
-_THEMES_PATH = "catalog/themes.json"
-_PAGE_SUFFIX = ".md"
-_CARD_SUFFIX = ".yml"
+# Un retry per errori di rete transitori: 2 tentativi totali.
+_MANIFEST_FETCH_ATTEMPTS = 2
 
 
 @dataclass
 class ExplorerTheme:
-    """Editorial theme from data-explorer catalog/themes.json."""
+    """Editorial theme from the data-explorer editorial manifest."""
 
     slug: str
     name: str
@@ -51,8 +38,12 @@ class ExplorerTheme:
     categories: list[str] = field(default_factory=list)
 
 
+class ExplorerManifestError(RuntimeError):
+    """Manifest editoriale di data-explorer assente o non valido."""
+
+
 class ExplorerFetcher:
-    """Fetch data-explorer pages and themes via GitHub raw/contents."""
+    """Fetch data-explorer pages, sheets and themes from the editorial manifest."""
 
     def __init__(self, collector: GitHubCollector):
         self.collector = collector
@@ -60,149 +51,84 @@ class ExplorerFetcher:
         self._themes: list[ExplorerTheme] | None = None
         self._schede: set[str] | None = None
         self._manifest: dict[str, Any] | None = None
-        self._manifest_checked = False
-        self._manifest_warning: str | None = None
+        self._manifest_error: str | None = None
 
-    def manifest_warning(self) -> str | None:
-        """Warning sul contratto editoriale, o ``None`` se il manifest è usato.
-
-        Il renderer lo aggiunge a ``checks``: un artifact vecchio o assente non
-        deve degradare in silenzio la navigazione.
-        """
-        self._load_manifest()
-        return self._manifest_warning
-
-    def _load_manifest(self) -> dict[str, Any] | None:
+    def _load_manifest(self) -> dict[str, Any]:
         """Carica ``catalog/editorial-manifest.json`` (una sola fetch).
 
-        Ritorna ``None`` se assente o non valido: i metodi ``fetch_*`` cadono
-        allora sui file, e ``manifest_warning()`` spiega perché.
+        Solleva ``ExplorerManifestError`` se il manifest è assente o non valido:
+        non esiste una lettura alternativa dei file.
         """
-        if self._manifest_checked:
+        if self._manifest is not None:
             return self._manifest
-        self._manifest_checked = True
+        if self._manifest_error is not None:
+            raise ExplorerManifestError(self._manifest_error)
 
-        raw = self.collector.get_raw_file(_EXPLORER_REPO, _MANIFEST_PATH)
-        if not isinstance(raw, str):
-            self._manifest_warning = (
-                "editorial-manifest assente in data-explorer: fallback su "
-                "src/dataset/, catalog/cards/ e catalog/themes.json"
+        key = f"{_EXPLORER_REPO}:{_MANIFEST_PATH}"
+        raw: str | None = None
+        for attempt in range(_MANIFEST_FETCH_ATTEMPTS):
+            raw = self.collector.get_raw_file(_EXPLORER_REPO, _MANIFEST_PATH)
+            if raw is not None:
+                if attempt:
+                    errors = getattr(self.collector, "fetch_errors", None)
+                    if isinstance(errors, dict):
+                        errors.pop(key, None)
+                break
+
+        if raw is None:
+            errors = getattr(self.collector, "fetch_errors", None)
+            detail = errors.get(key) if isinstance(errors, dict) else None
+            message = (
+                f"editorial-manifest assente in {_EXPLORER_REPO}: "
+                f"{_MANIFEST_PATH} non leggibile" + (f" ({detail})" if detail else "")
             )
-            return None
+            self._manifest_error = message
+            raise ExplorerManifestError(message)
+
         try:
             data = json.loads(raw)
-        except json.JSONDecodeError:
-            self._manifest_warning = "editorial-manifest non è JSON valido: fallback sui file"
-            return None
+        except json.JSONDecodeError as exc:
+            message = (
+                f"editorial-manifest non è JSON valido in {_EXPLORER_REPO} "
+                f"({_MANIFEST_PATH}): {exc.msg} (riga {exc.lineno})"
+            )
+            self._manifest_error = message
+            raise ExplorerManifestError(message) from exc
 
         problem = _manifest_problem(data)
         if problem:
-            self._manifest_warning = f"editorial-manifest non valido ({problem}): fallback sui file"
-            return None
+            message = (
+                f"editorial-manifest non valido in {_EXPLORER_REPO} ({_MANIFEST_PATH}): {problem}"
+            )
+            self._manifest_error = message
+            raise ExplorerManifestError(message)
 
         self._manifest = data
         return data
 
     def fetch_analyses(self) -> list[Analysis]:
-        """Parse dataset pages from ``data-explorer/src/dataset/*.md``.
-
-        Each page becomes an :class:`Analysis` linked to its dataset via
-        frontmatter ``dataset_slug``. Pages without a slug are skipped.
-        """
+        """Pagine pubbliche dal manifest editoriale (lista ``pages``)."""
         if self._analyses is not None:
             return self._analyses
-
         manifest = self._load_manifest()
-        if manifest is not None:
-            self._analyses = [_analysis_from_page(page) for page in manifest["pages"]]
-            return self._analyses
-
-        files = self.collector.list_files(_EXPLORER_REPO, _DATASET_DIR, suffix=_PAGE_SUFFIX)
-        analyses: list[Analysis] = []
-        if files:
-            for filename in files:
-                if filename.startswith("TEMPLATE"):
-                    continue
-                slug = (
-                    filename[: -len(_PAGE_SUFFIX)] if filename.endswith(_PAGE_SUFFIX) else filename
-                )
-                raw = self.collector.get_raw_file(_EXPLORER_REPO, f"{_DATASET_DIR}/{filename}")
-                if raw is None:
-                    analyses.append(
-                        Analysis(
-                            slug=slug,
-                            name=slug,
-                            datasets=[slug.replace("-", "_")],
-                            path=f"{_DATASET_DIR}/{filename}",
-                            status="published",
-                        )
-                    )
-                    continue
-
-                frontmatter = _parse_frontmatter(raw)
-                datasets = _resolve_datasets(frontmatter, slug)
-                if not datasets:
-                    continue
-                name = frontmatter.get("title") or slug
-                status = _resolve_status(frontmatter)
-                analyses.append(
-                    Analysis(
-                        slug=slug,
-                        name=name,
-                        datasets=datasets,
-                        path=f"{_DATASET_DIR}/{filename}",
-                        status=status,
-                        description=frontmatter.get("description", ""),
-                        source=frontmatter.get("source", ""),
-                        period=frontmatter.get("period"),
-                    )
-                )
-
-        self._analyses = analyses
-        return analyses
+        self._analyses = [_analysis_from_page(page) for page in manifest["pages"]]
+        return self._analyses
 
     def fetch_schede(self) -> set[str]:
-        """Slug dei dataset con una scheda pubblica (``catalog/cards/*.yml``).
-
-        Le schede sono la seconda superficie pubblica di data-explorer
-        (``/schede/{slug}``): un dataset può essere pubblicato senza una
-        pagina ``src/dataset/`` (es. ``istat_pil_territoriale``). Il contratto
-        letto qui è la chiave ``dataset:`` della card.
-        """
+        """Slug dei dataset con una scheda pubblica (lista ``cards`` del manifest)."""
         if self._schede is not None:
             return self._schede
-
         manifest = self._load_manifest()
-        if manifest is not None:
-            self._schede = {str(card["dataset"]) for card in manifest["cards"]}
-            return self._schede
-
-        files = self.collector.list_files(_EXPLORER_REPO, _CARDS_DIR, suffix=_CARD_SUFFIX)
-        schede: set[str] = set()
-        for filename in files or []:
-            raw = self.collector.get_raw_file(_EXPLORER_REPO, f"{_CARDS_DIR}/{filename}")
-            if not raw:
-                continue
-            slug = _card_dataset(raw)
-            if slug:
-                schede.add(slug)
-        self._schede = schede
-        return schede
+        self._schede = {str(card["dataset"]) for card in manifest["cards"]}
+        return self._schede
 
     def fetch_themes(self) -> list[ExplorerTheme]:
-        """Parse ``catalog/themes.json`` from data-explorer."""
+        """Temi editoriali dal manifest editoriale (lista ``themes``)."""
         if self._themes is not None:
             return self._themes
-
         manifest = self._load_manifest()
-        if manifest is not None:
-            self._themes = _themes_from_items(manifest["themes"])
-            return self._themes
-
-        raw = self.collector.get_raw_file(_EXPLORER_REPO, _THEMES_PATH)
-        themes = _parse_themes(raw) if raw else []
-        self._themes = themes
-        return themes
+        self._themes = _themes_from_items(manifest["themes"])
+        return self._themes
 
 
 def _manifest_problem(data: Any) -> str | None:
@@ -241,7 +167,7 @@ def _analysis_from_page(page: dict[str, Any]) -> Analysis:
         slug=slug,
         name=str(page.get("title") or slug),
         datasets=[str(ds) for ds in page["datasets"]],
-        path=f"{_DATASET_DIR}/{url_slug}{_PAGE_SUFFIX}" if url_slug else "",
+        path=f"src/dataset/{url_slug}.md" if url_slug else "",
         status=str(page.get("status") or "active"),
         description=str(page.get("description") or ""),
         source=str(page.get("source") or ""),
@@ -250,7 +176,7 @@ def _analysis_from_page(page: dict[str, Any]) -> Analysis:
 
 
 def _themes_from_items(items: list[Any]) -> list[ExplorerTheme]:
-    """``ExplorerTheme`` da una lista di dict (manifest o ``themes.json``)."""
+    """``ExplorerTheme`` da una lista di dict (manifest editoriale)."""
     themes: list[ExplorerTheme] = []
     for item in items:
         if not isinstance(item, dict) or not item.get("slug"):
@@ -265,69 +191,3 @@ def _themes_from_items(items: list[Any]) -> list[ExplorerTheme]:
             )
         )
     return themes
-
-
-def _card_dataset(raw: str) -> str:
-    """Slug del dataset da una card: ``dataset:`` a livello top (dovunque).
-
-    Il produttore (``build_cards.py``) e il validatore dell'Explorer leggono il
-    file con ``yaml.safe_load``: la posizione della chiave non conta. Qui si
-    accetta ``dataset:`` su qualunque riga non indentata (le chiavi annidate
-    sotto ``blocks:`` sono indentate), così una card con ``title:`` prima di
-    ``dataset:`` non diventa invisibile.
-    """
-    for line in raw.splitlines():
-        if line.startswith("dataset:"):
-            key, _, value = line.partition(":")
-            if key.strip() == "dataset":
-                return _strip_yaml_quotes(value.strip())
-    return ""
-
-
-def _parse_frontmatter(raw: str) -> dict[str, Any]:
-    """Parse simple YAML-like frontmatter (key: value per line)."""
-    result: dict[str, Any] = {}
-    lines = raw.splitlines()
-    in_frontmatter = False
-    for line in lines:
-        stripped = line.strip()
-        if stripped == "---":
-            if not in_frontmatter:
-                in_frontmatter = True
-                continue
-            break
-        if not in_frontmatter or ":" not in stripped:
-            continue
-        key, _, value = stripped.partition(":")
-        result[key.strip()] = _strip_yaml_quotes(value.strip())
-    return result
-
-
-def _strip_yaml_quotes(value: str) -> str:
-    if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
-        return value[1:-1]
-    return value
-
-
-def _resolve_datasets(frontmatter: dict[str, Any], slug: str) -> list[str]:
-    explicit = frontmatter.get("dataset_slug")
-    if explicit:
-        return [str(explicit)]
-    return [slug.replace("-", "_")]
-
-
-def _resolve_status(frontmatter: dict[str, Any]) -> str:
-    status = frontmatter.get("status")
-    if status:
-        return str(status)
-    data_driven = str(frontmatter.get("data_driven", "")).lower()
-    return "published" if data_driven == "true" else "active"
-
-
-def _parse_themes(raw: str) -> list[ExplorerTheme]:
-    try:
-        data = json.loads(raw)
-    except json.JSONDecodeError:
-        return []
-    themes_raw = data.get("temi") or data.get("themes") or []
-    return _themes_from_items(themes_raw)

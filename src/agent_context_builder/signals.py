@@ -210,7 +210,7 @@ class SourcesDashboard:
 
 @dataclass
 class Analysis:
-    """Public analysis / dataset page (data-explorer ``src/dataset/*.md``)."""
+    """Public analysis / dataset page from the data-explorer editorial manifest."""
 
     slug: str
     name: str

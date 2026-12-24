@@ -283,7 +283,7 @@ class Renderer:
         """Render topic_index.json (schema v8 — navigation index).
 
         Novità v8 (registry v2): niente ``stage`` (``published`` = il dataset ha
-        una pagina Explorer — ``src/dataset/`` o una scheda ``catalog/cards/``),
+        una pagina o una scheda nel manifest editoriale di data-explorer),
         ``partitions``
         e ``last_run`` per dataset, ``clean_rows`` = somma delle partizioni,
         ``checks`` a livello root.
@@ -294,7 +294,7 @@ class Renderer:
             - domains: editorial themes with linked repos/datasets
             - explorer_themes: compact themes for lab-dashboard Grafo
             - operational_topics: YAML-defined topics for agent navigation
-            - analyses: public pages from data-explorer src/dataset/
+            - analyses: public pages from the data-explorer editorial manifest
             - analyses_by_dataset: reverse lookup dataset → analyses
             - checks: anomalie di struttura (vuoto = tutto a posto)
             - by_repo / by_domain / by_slug: precomputed reverse indexes
@@ -481,19 +481,6 @@ class Renderer:
 
         # Uso per fonte: aggregato ACB, non riletto dal dashboard SO.
         usage = build_usage(datasets_by_source, set(sources_status))
-
-        # Contratto editoriale (dataciviclab/data-explorer#338): se data-explorer
-        # non pubblica il manifest, il fetcher usa i file. L'anomalia viaggia in
-        # `checks`, non silenziosa: `published`/`analyses` dipendono da lì.
-        editorial_warning = self._explorer_fetcher.manifest_warning()
-        if editorial_warning:
-            checks.append(
-                {
-                    "id": "editorial_manifest",
-                    "status": "warn",
-                    "detail": editorial_warning,
-                }
-            )
 
         result: dict[str, Any] = {
             "schema_version": TOPIC_INDEX_SCHEMA_VERSION,

@@ -15,6 +15,7 @@ from agent_context_builder.github import PR, RepoInfo
 from agent_context_builder.render import Renderer
 from tests.conftest import (
     _UNAVAILABLE,
+    DEFAULT_EDITORIAL_MANIFEST,
     make_git_mock,
     make_github_mock,
     sample_di_registry_json,
@@ -24,6 +25,18 @@ from tests.conftest import (
 )
 
 pytestmark = pytest.mark.contract
+_MANIFEST_PATH = "catalog/editorial-manifest.json"
+
+
+def _with_manifest(side_effect):
+    """Aggiunge il manifest editoriale di default alle risposte raw dei test."""
+
+    def _raw(repo, path, ref="main"):
+        if path == _MANIFEST_PATH:
+            return DEFAULT_EDITORIAL_MANIFEST
+        return side_effect(repo, path, ref)
+
+    return _raw
 
 
 def _r(config, gh=None, git_state=None, disc=None):
@@ -315,20 +328,20 @@ def test_render_signals_cached_across_bootstrap_and_triage():
             return sample_di_registry_json()
         return None
 
-    gh.get_raw_file.side_effect = _raw_file_side_effect
+    gh.get_raw_file.side_effect = _with_manifest(_raw_file_side_effect)
     renderer = _r(_cfg(), gh=gh)
 
     renderer.render_session_bootstrap()
     renderer.render_workspace_triage()
 
-    # Explorer analyses discovery uses list_files (data-explorer/src/dataset),
-    # not directory listing (removed hub analisi/ path).
-    assert gh.list_files.call_count == 1
+    # Nessun listing legacy: analyses, schede e temi vengono dal manifest.
+    gh.list_files.assert_not_called()
     fetched = [(c.args[0], c.args[1]) for c in gh.get_raw_file.call_args_list]
     paths = {p for _, p in fetched}
     assert "data/radar/radar_summary.json" in paths
     assert "data/catalog/catalog_signals.json" in paths
     assert "registry/registry.json" in paths
+    assert _MANIFEST_PATH in paths
     # Each (repo, path) fetched once — caching works across bootstrap + triage
     assert len(fetched) == len(set(fetched))
     # Known fetches: radar + signals + repo1 registry + dataset-incubator registry
@@ -337,6 +350,7 @@ def test_render_signals_cached_across_bootstrap_and_triage():
         ("source-observatory", "data/catalog/catalog_signals.json"),
         ("repo1", "registry/registry.json"),
         ("dataset-incubator", "registry/registry.json"),
+        ("data-explorer", _MANIFEST_PATH),
     }
 
 
@@ -374,7 +388,7 @@ def test_render_topic_index():
             return sample_di_registry_json()
         return None
 
-    gh.get_raw_file.side_effect = _raw_file_side_effect
+    gh.get_raw_file.side_effect = _with_manifest(_raw_file_side_effect)
     result = _r(config, gh=gh).render_topic_index()
 
     assert "repos" in result
@@ -385,6 +399,15 @@ def test_render_topic_index():
     )
     assert "operational_topics" in result
     assert result["operational_topics"]["toolkit"]["summary"] == "Pipeline engine"
+
+
+def test_render_topic_index_fails_without_manifest():
+    """Senza manifest editoriale la build fallisce, non degrada i dati."""
+    from agent_context_builder.sources.explorer import ExplorerManifestError
+
+    gh = make_github_mock(manifest=None)
+    with pytest.raises(ExplorerManifestError, match="editorial-manifest assente in data-explorer"):
+        _r(_cfg(), gh=gh).render_topic_index()
 
 
 # ── Registry summary (cross-repo) ──────────────────────────────────────────
@@ -458,7 +481,7 @@ def test_render_bootstrap_registry_section():
             return sample_di_registry_json()
         return None
 
-    gh.get_raw_file.side_effect = _raw_file_side_effect
+    gh.get_raw_file.side_effect = _with_manifest(_raw_file_side_effect)
     bootstrap = _r(_cfg(repos=["repo1"]), gh=gh).render_session_bootstrap()
 
     assert "Stato" in bootstrap
@@ -476,52 +499,49 @@ def test_render_bootstrap_registry_section_hidden_when_unavailable():
 # ── Topic index v3: analyses ───────────────────────────────────────────────
 
 
-def _sample_dataset_page(slug: str) -> str:
-    """Simulate a data-explorer dataset page with frontmatter."""
-    pages = {
-        "irpef-comunale": """---
-title: IRPEF Comunale 2019-2023
-description: Analisi IRPEF
-dataset_slug: irpef_comunale
-source: MEF
-period: "2019-2023"
-data_driven: true
----
-# IRPEF Comunale
-Content...
-""",
-        "aifa-spesa-consumo": """---
-title: AIFA Spesa farmaceutica 2018-2024
-description: Spesa farmaci
-dataset_slug: aifa_spesa_consumo
-data_driven: true
----
-# AIFA Spesa
-Content...
-""",
-    }
-    return pages.get(slug, "")
-
-
-def _themes_json() -> str:
-    return """{
-  "schema_version": 1,
-  "temi": [
-    {
-      "slug": "finanza-pubblica",
-      "name": "Finanza pubblica",
-      "icon": "$",
-      "description": "Conti pubblici",
-      "categories": ["finanza-pubblica", "economia"]
-    },
-    {
-      "slug": "sanita",
-      "name": "Sanita",
-      "categories": ["sanita"]
-    }
-  ]
-}
-"""
+def _nav_manifest_json() -> str:
+    return json.dumps(
+        {
+            "schema_version": 1,
+            "themes": [
+                {
+                    "slug": "finanza-pubblica",
+                    "name": "Finanza pubblica",
+                    "icon": "$",
+                    "description": "Conti pubblici",
+                    "categories": ["finanza-pubblica", "economia"],
+                },
+                {
+                    "slug": "sanita",
+                    "name": "Sanita",
+                    "categories": ["sanita"],
+                },
+            ],
+            "cards": [],
+            "pages": [
+                {
+                    "slug": "irpef-comunale",
+                    "url_slug": "irpef-comunale",
+                    "title": "IRPEF Comunale 2019-2023",
+                    "description": "Analisi IRPEF",
+                    "datasets": ["irpef_comunale"],
+                    "status": "published",
+                    "source": "MEF",
+                    "period": "2019-2023",
+                },
+                {
+                    "slug": "aifa-spesa-consumo",
+                    "url_slug": "aifa-spesa-consumo",
+                    "title": "AIFA Spesa farmaceutica 2018-2024",
+                    "description": "Spesa farmaci",
+                    "datasets": ["aifa_spesa_consumo"],
+                    "status": "published",
+                    "period": "2018-2024",
+                },
+            ],
+            "provenance": [],
+        }
+    )
 
 
 def _nav_registry_json() -> str:
@@ -555,23 +575,19 @@ def _nav_registry_json() -> str:
 
 
 def test_render_topic_index_v7_with_analyses():
-    """Topic index v8: analyses from data-explorer + navigation sections."""
+    """Topic index v8: analyses, schede e temi dal manifest editoriale."""
     config = _cfg(repos=["repo1", "data-explorer"])
-    gh = make_github_mock(
-        list_files=["irpef-comunale.md", "aifa-spesa-consumo.md", "TEMPLATE-x.md"]
-    )
+    gh = make_github_mock()
 
     def _raw_file_side_effect(repo, path, ref="main"):
         if repo == "repo1" and path == "registry/registry.json":
             return _nav_registry_json()
-        if repo == "data-explorer" and path.startswith("src/dataset/"):
-            slug = path.split("/")[-1].removesuffix(".md")
-            return _sample_dataset_page(slug)
-        if repo == "data-explorer" and path == "catalog/themes.json":
-            return _themes_json()
+        if path == _MANIFEST_PATH:
+            return _nav_manifest_json()
         return None
 
     gh.get_raw_file.side_effect = _raw_file_side_effect
+    gh.list_files.assert_not_called()
     result = _r(config, gh=gh).render_topic_index()
 
     assert result["schema_version"] == 8
@@ -621,7 +637,7 @@ def test_render_topic_index_v7_without_analyses_still_navigation():
             return sample_di_registry_json()
         return None
 
-    gh.get_raw_file.side_effect = _raw_file_side_effect
+    gh.get_raw_file.side_effect = _with_manifest(_raw_file_side_effect)
     result = _r(config, gh=gh).render_topic_index()
 
     assert result["schema_version"] == 8
@@ -647,10 +663,10 @@ def test_render_topic_index_consumer_contract_keys():
             return sample_di_registry_json()
         return None
 
-    gh.get_raw_file.side_effect = _raw_file_side_effect
+    gh.get_raw_file.side_effect = _with_manifest(_raw_file_side_effect)
     result = _r(config, gh=gh).render_topic_index()
 
-    # data-explorer _registry.py expects datasets dict + registry_source + location
+    # il manifest non è più nei file del repo: il consumer contracts resta
     assert isinstance(result["datasets"], dict)
     flat = next(iter(result["datasets"].values()))
     assert "registry_source" in flat[0]
@@ -683,7 +699,7 @@ def test_topic_index_last_run_from_v1_compose_signal():
             return json.dumps(registry)
         return None
 
-    gh.get_raw_file.side_effect = _raw_file_side_effect
+    gh.get_raw_file.side_effect = _with_manifest(_raw_file_side_effect)
     result = _r(config, gh=gh).render_topic_index()
     ds = next(d for v in result["datasets"].values() for d in v if d["slug"] == "irpef_comunale")
     assert ds["last_run"] == {
@@ -694,7 +710,7 @@ def test_topic_index_last_run_from_v1_compose_signal():
 
 
 def test_topic_index_published_includes_schede():
-    """`published` = pagina dataset OR scheda (`/schede/{slug}`)."""
+    """`published` = pagina dataset OR scheda (`/schede/{slug}`), dal manifest."""
     config = _cfg(repos=["repo1"])
     gh = make_github_mock()
 
@@ -711,20 +727,21 @@ def test_topic_index_published_includes_schede():
         ],
         "marts": [],
     }
-
-    def _list_files(repo, path, ref="main", suffix=""):
-        if path == "catalog/cards":
-            return ["istat-pil-territoriale.yml"]
-        return []
+    manifest = {
+        "schema_version": 1,
+        "themes": [],
+        "cards": [{"slug": "istat-pil-territoriale", "dataset": "istat_pil_territoriale"}],
+        "pages": [],
+        "provenance": [],
+    }
 
     def _raw_file(repo, path, ref="main"):
         if path == "registry/registry.json":
             return json.dumps(registry)
-        if path == "catalog/cards/istat-pil-territoriale.yml":
-            return "dataset: istat_pil_territoriale\n"
+        if path == _MANIFEST_PATH:
+            return json.dumps(manifest)
         return None
 
-    gh.list_files.side_effect = _list_files
     gh.get_raw_file.side_effect = _raw_file
 
     result = _r(config, gh=gh).render_topic_index()
@@ -824,7 +841,7 @@ def test_topic_index_usage_is_local_not_from_so():
         return None
 
     gh = make_github_mock()
-    gh.get_raw_file.side_effect = _raw
+    gh.get_raw_file.side_effect = _with_manifest(_raw)
     topic = _r(_cfg(repos=["repo1"]), gh=gh).render_topic_index()
 
     # il dashboard SO dichiara anac=15: usage non lo usa
@@ -966,7 +983,7 @@ def test_topic_index_flags_duplicate_slug() -> None:
         )
 
     gh = make_github_mock()
-    gh.get_raw_file.side_effect = _raw
+    gh.get_raw_file.side_effect = _with_manifest(_raw)
 
     topic = _r(config, gh=gh).render_topic_index()
 
