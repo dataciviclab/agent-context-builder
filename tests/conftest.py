@@ -113,6 +113,13 @@ def mock_git_collector():
 # ------------------------------------------------------------------
 
 
+_EDITORIAL_MANIFEST_PATH = "catalog/editorial-manifest.json"
+DEFAULT_EDITORIAL_MANIFEST = json.dumps(
+    {"schema_version": 1, "themes": [], "cards": [], "pages": [], "provenance": []}
+)
+_UNSET = object()
+
+
 def make_github_mock(
     prs=None,
     issues=None,
@@ -121,19 +128,30 @@ def make_github_mock(
     repos_info=None,
     list_files=None,
     raw_files=None,
+    manifest=_UNSET,
 ):
     """Build a ``MagicMock(spec=GitHubCollector)`` with configured returns.
 
     Handles ``collector_warning`` derivation from *fetch_errors*.
+    Per default risponde con un manifest editoriale valido e vuoto a
+    ``data-explorer`` (obbligatorio dal 24/12); *manifest=None* lo lascia
+    mancare, *manifest=<json>* lo sostituisce.
     """
     m = MagicMock(spec=GitHubCollector)
     m.get_prs.return_value = prs or []
     m.get_issues.return_value = issues or []
     m.fetch_errors = fetch_errors or {}
-    if raw_files is not None:
-        m.get_raw_file.side_effect = lambda repo, path, ref="main": raw_files.get(path, raw_file)
-    else:
-        m.get_raw_file.return_value = raw_file
+    table = dict(raw_files) if raw_files is not None else {}
+    effective_manifest = DEFAULT_EDITORIAL_MANIFEST if manifest is _UNSET else manifest
+    if effective_manifest is not None and _EDITORIAL_MANIFEST_PATH not in table:
+        table[_EDITORIAL_MANIFEST_PATH] = effective_manifest
+
+    def _get_raw_file(repo, path, ref="main"):
+        if path in table:
+            return table[path]
+        return raw_file
+
+    m.get_raw_file.side_effect = _get_raw_file
     m.get_repos_info.return_value = repos_info or {}
     m.list_files.return_value = list_files if list_files is not None else []
     errors = fetch_errors or {}

@@ -270,7 +270,7 @@ vecchio; `{}` significa nessun mart noto.
 ## Gerarchia di navigazione
 
 ```
-domain (tema editoriale da data-explorer/catalog/themes.json)
+domain (tema editoriale dal manifest editoriale di data-explorer)
   └── repo (unità ownership — registry_source)
         └── source (fonte esterna — source_id)
               └── dataset (artefatto)
@@ -289,7 +289,7 @@ domain (tema editoriale da data-explorer/catalog/themes.json)
 | `repos.*.sources` | list[string] | source_id distinti |
 | `domains[]` | list | Temi editoriali con repos/datasets collegati |
 | `explorer_themes[]` | list | Temi compatti per lab-dashboard Grafo (`slug`, `name`, `datasets`) |
-| `analyses[]` | list | Pagine pubbliche da `data-explorer/src/dataset/*.md` |
+| `analyses[]` | list | Pagine pubbliche da `data-explorer/catalog/editorial-manifest.json` |
 | `by_repo` | object | slug repo → dataset slugs |
 | `by_domain` | object | slug domain → dataset slugs |
 | `by_slug` | object | dataset slug → card di navigazione |
@@ -317,6 +317,5 @@ domain (tema editoriale da data-explorer/catalog/themes.json)
 | Sezione | Fonte |
 |---|---|
 | `datasets`, `repos` (base) | `registry/registry.json` di ogni repo config |
-| `domains`, `explorer_themes` | `data-explorer/catalog/themes.json` |
-| `analyses` | `data-explorer/src/dataset/*.md` (frontmatter YAML) |
+| `domains`, `explorer_themes`, `analyses` | `data-explorer/catalog/editorial-manifest.json` |
 | `role` repo | mapping statico in `navigation.py` (AGENTS.md §2) |
