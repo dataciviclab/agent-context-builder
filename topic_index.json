@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-24T05:06:00.494219",
+  "generated_at": "2026-12-24T13:21:40.252033",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -514,7 +514,7 @@
       "sources": [
         "opencivitas"
       ],
-      "updated_at": "2026-12-05"
+      "updated_at": "2026-12-24"
     },
     "opere-pubbliche": {
       "description": "Dove vanno i soldi delle opere pubbliche in Italia - 11,8 milioni di CUP interrogabili",
@@ -65297,7 +65297,7 @@
         },
         "clean_rows": 39659,
         "last_run": {
-          "at": "2026-12-05T15:20:37.422935+00:00",
+          "at": "2026-12-24T00:01:14.569792+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -65318,6 +65318,11 @@
             "type": "VARCHAR",
             "role": "dimension",
             "semantic_type": "sogei_code"
+          },
+          {
+            "name": "username_fonte",
+            "type": "VARCHAR",
+            "role": "dimension"
           },
           {
             "name": "comune",
@@ -65342,6 +65347,29 @@
             "type": "INTEGER",
             "role": "dimension",
             "semantic_type": "region_code"
+          },
+          {
+            "name": "codice_istat",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "municipality_code"
+          },
+          {
+            "name": "codice_catastale",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "cadastral_code"
+          },
+          {
+            "name": "sigla_provincia",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "province_code"
+          },
+          {
+            "name": "join_comuni_master_ok",
+            "type": "BOOLEAN",
+            "role": "dimension"
           },
           {
             "name": "spesa_standard",
@@ -65490,7 +65518,9 @@
           }
         ],
         "mart_refs": [
-          "opencivitas_determinanti__mart_determinanti"
+          "opencivitas_determinanti__mart_determinanti",
+          "opencivitas_determinanti__mart_determinanti_serie",
+          "opencivitas_determinanti__mart_determinanti_regioni"
         ]
       },
       {
@@ -65504,6 +65534,7 @@
         },
         "registry_source": "opencivitas",
         "published": false,
+        "description": "Riparto del Fondo di perequazione per province, citt\u00e0 metropolitane e province montane delle Regioni a Statuto Ordinario, 2022-2026.",
         "tags": [
           "finanza-pubblica",
           "opencivitas",
@@ -65520,7 +65551,7 @@
         },
         "clean_rows": 430,
         "last_run": {
-          "at": "2026-12-05T15:22:21.231549+00:00",
+          "at": "2026-12-24T00:09:09.349033+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -65607,7 +65638,9 @@
           }
         ],
         "mart_refs": [
-          "opencivitas_fprcm__mart_compose_province"
+          "opencivitas_fprcm__mart_compose_province",
+          "opencivitas_fprcm__mart_fprcm_serie",
+          "opencivitas_fprcm__mart_fprcm_regioni"
         ]
       },
       {
@@ -65621,6 +65654,7 @@
         },
         "registry_source": "opencivitas",
         "published": false,
+        "description": "Anagrafica enti FPRCM 2026: province, citt\u00e0 metropolitane e province montane delle Regioni a Statuto Ordinario.",
         "tags": [
           "finanza-pubblica",
           "opencivitas",
@@ -65634,7 +65668,7 @@
         },
         "clean_rows": 86,
         "last_run": {
-          "at": "2026-12-05T15:18:24.388730+00:00",
+          "at": "2026-12-23T23:58:33.524044+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -65712,7 +65746,7 @@
         },
         "clean_rows": 6573,
         "last_run": {
-          "at": "2026-12-05T15:18:20.932458+00:00",
+          "at": "2026-12-23T23:58:36.021943+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -65750,6 +65784,34 @@
             "type": "INTEGER",
             "role": "dimension",
             "semantic_type": "region_code"
+          },
+          {
+            "name": "codice_istat",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "municipality_code"
+          },
+          {
+            "name": "codice_catastale",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "cadastral_code"
+          },
+          {
+            "name": "sigla_provincia",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "province_code"
+          },
+          {
+            "name": "join_comuni_master_ok",
+            "type": "BOOLEAN",
+            "role": "dimension"
+          },
+          {
+            "name": "match_comuni_master",
+            "type": "VARCHAR",
+            "role": "dimension"
           }
         ],
         "mart_refs": [
@@ -65787,7 +65849,7 @@
         },
         "clean_rows": 59206,
         "last_run": {
-          "at": "2026-12-05T15:22:05.932153+00:00",
+          "at": "2026-12-24T00:04:31.166545+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -65834,6 +65896,29 @@
             "semantic_type": "region_code"
           },
           {
+            "name": "codice_istat",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "municipality_code"
+          },
+          {
+            "name": "codice_catastale",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "cadastral_code"
+          },
+          {
+            "name": "sigla_provincia",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "province_code"
+          },
+          {
+            "name": "join_comuni_master_ok",
+            "type": "BOOLEAN",
+            "role": "dimension"
+          },
+          {
             "name": "popolazione",
             "type": "DOUBLE",
             "role": "metric"
@@ -65875,7 +65960,9 @@
           }
         ],
         "mart_refs": [
-          "opencivitas_fsc_rso__mart_compose_comuni"
+          "opencivitas_fsc_rso__mart_compose_comuni",
+          "opencivitas_fsc_rso__mart_fsc_serie",
+          "opencivitas_fsc_rso__mart_fsc_regioni"
         ]
       },
       {
@@ -65898,15 +65985,15 @@
         "category": "finanza-pubblica",
         "partitions": {
           "2017": 625,
-          "2018": 524,
+          "2018": 638,
           "2019": 626,
           "2021": 602,
           "2022": 582,
           "2023": 578
         },
-        "clean_rows": 3537,
+        "clean_rows": 3651,
         "last_run": {
-          "at": "2026-12-05T15:18:48.743411+00:00",
+          "at": "2026-12-23T23:59:12.634949+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -65991,7 +66078,7 @@
         },
         "clean_rows": 16746706,
         "last_run": {
-          "at": "2026-12-05T15:36:00.851144+00:00",
+          "at": "2026-12-24T00:25:24.534701+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -66073,6 +66160,29 @@
             "semantic_type": "region_code"
           },
           {
+            "name": "codice_istat",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "municipality_code"
+          },
+          {
+            "name": "codice_catastale",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "cadastral_code"
+          },
+          {
+            "name": "sigla_provincia",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "province_code"
+          },
+          {
+            "name": "join_comuni_master_ok",
+            "type": "BOOLEAN",
+            "role": "dimension"
+          },
+          {
             "name": "livello_territoriale",
             "type": "VARCHAR",
             "role": "dimension"
@@ -66090,7 +66200,9 @@
         ],
         "mart_refs": [
           "opencivitas_indicatori__mart_indicatori",
-          "opencivitas_indicatori__mart_comuni"
+          "opencivitas_indicatori__mart_comuni",
+          "opencivitas_indicatori__mart_indicatori_core_serie",
+          "opencivitas_indicatori__mart_indicatori_core_regioni"
         ]
       }
     ],
@@ -86186,9 +86298,40 @@
       "dataset": "opencivitas_determinanti",
       "layout": "glob",
       "table": "mart_determinanti",
+      "primary_key": [
+        "username",
+        "anno"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/opencivitas/opencivitas_determinanti/*/mart_determinanti.parquet",
+        "multi_file": true
+      }
+    },
+    "opencivitas_determinanti__mart_determinanti_regioni": {
+      "dataset": "opencivitas_determinanti",
+      "layout": "glob",
+      "table": "mart_determinanti_regioni",
+      "primary_key": [
+        "anno",
+        "regione"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/opencivitas/opencivitas_determinanti/*/mart_determinanti_regioni.parquet",
+        "multi_file": true
+      }
+    },
+    "opencivitas_determinanti__mart_determinanti_serie": {
+      "dataset": "opencivitas_determinanti",
+      "layout": "glob",
+      "table": "mart_determinanti_serie",
+      "primary_key": [
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/opencivitas/opencivitas_determinanti/*/mart_determinanti_serie.parquet",
         "multi_file": true
       }
     },
@@ -86203,6 +86346,33 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/opencivitas/opencivitas_fprcm/*/mart_compose_province.parquet",
+        "multi_file": true
+      }
+    },
+    "opencivitas_fprcm__mart_fprcm_regioni": {
+      "dataset": "opencivitas_fprcm",
+      "layout": "glob",
+      "table": "mart_fprcm_regioni",
+      "primary_key": [
+        "anno",
+        "regione"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/opencivitas/opencivitas_fprcm/*/mart_fprcm_regioni.parquet",
+        "multi_file": true
+      }
+    },
+    "opencivitas_fprcm__mart_fprcm_serie": {
+      "dataset": "opencivitas_fprcm",
+      "layout": "glob",
+      "table": "mart_fprcm_serie",
+      "primary_key": [
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/opencivitas/opencivitas_fprcm/*/mart_fprcm_serie.parquet",
         "multi_file": true
       }
     },
@@ -86246,10 +86416,42 @@
         "multi_file": true
       }
     },
+    "opencivitas_fsc_rso__mart_fsc_regioni": {
+      "dataset": "opencivitas_fsc_rso",
+      "layout": "glob",
+      "table": "mart_fsc_regioni",
+      "primary_key": [
+        "anno",
+        "regione"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/opencivitas/opencivitas_fsc_rso/*/mart_fsc_regioni.parquet",
+        "multi_file": true
+      }
+    },
+    "opencivitas_fsc_rso__mart_fsc_serie": {
+      "dataset": "opencivitas_fsc_rso",
+      "layout": "glob",
+      "table": "mart_fsc_serie",
+      "primary_key": [
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/opencivitas/opencivitas_fsc_rso/*/mart_fsc_serie.parquet",
+        "multi_file": true
+      }
+    },
     "opencivitas_glossario__mart_metadati": {
       "dataset": "opencivitas_glossario",
       "layout": "glob",
       "table": "mart_metadati",
+      "primary_key": [
+        "codice_indicatore",
+        "anno",
+        "ambito"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/opencivitas/opencivitas_glossario/*/mart_metadati.parquet",
@@ -86260,6 +86462,10 @@
       "dataset": "opencivitas_indicatori",
       "layout": "glob",
       "table": "mart_comuni",
+      "primary_key": [
+        "username",
+        "anno"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/opencivitas/opencivitas_indicatori/*/mart_comuni.parquet",
@@ -86270,9 +86476,43 @@
       "dataset": "opencivitas_indicatori",
       "layout": "glob",
       "table": "mart_indicatori",
+      "primary_key": [
+        "anno",
+        "ambito",
+        "indicatore"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/opencivitas/opencivitas_indicatori/*/mart_indicatori.parquet",
+        "multi_file": true
+      }
+    },
+    "opencivitas_indicatori__mart_indicatori_core_regioni": {
+      "dataset": "opencivitas_indicatori",
+      "layout": "glob",
+      "table": "mart_indicatori_core_regioni",
+      "primary_key": [
+        "anno",
+        "regione",
+        "indicatore"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/opencivitas/opencivitas_indicatori/*/mart_indicatori_core_regioni.parquet",
+        "multi_file": true
+      }
+    },
+    "opencivitas_indicatori__mart_indicatori_core_serie": {
+      "dataset": "opencivitas_indicatori",
+      "layout": "glob",
+      "table": "mart_indicatori_core_serie",
+      "primary_key": [
+        "anno",
+        "indicatore"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/opencivitas/opencivitas_indicatori/*/mart_indicatori_core_serie.parquet",
         "multi_file": true
       }
     },
@@ -101473,7 +101713,7 @@
         "fprcm",
         "province"
       ],
-      "description": null
+      "description": "Riparto del Fondo di perequazione per province, citt\u00e0 metropolitane e province montane delle Regioni a Statuto Ordinario, 2022-2026."
     },
     "opencivitas_fprcm_enti": {
       "name": "Opencivitas Fprcm Enti",
@@ -101489,7 +101729,7 @@
         "enti",
         "province"
       ],
-      "description": null
+      "description": "Anagrafica enti FPRCM 2026: province, citt\u00e0 metropolitane e province montane delle Regioni a Statuto Ordinario."
     },
     "opencivitas_fsc_enti_rso": {
       "name": "Opencivitas Fsc Enti Rso",
