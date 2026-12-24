@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-24T16:36:38.602279",
+  "generated_at": "2026-12-24T22:32:42.141978",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -65297,7 +65297,7 @@
         },
         "clean_rows": 39659,
         "last_run": {
-          "at": "2026-12-24T00:01:14.569792+00:00",
+          "at": "2026-12-24T21:01:23.841511+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -65515,6 +65515,521 @@
             "name": "join_enti_ok",
             "type": "BOOLEAN",
             "role": "dimension"
+          },
+          {
+            "name": "anno_fine",
+            "type": "INTEGER",
+            "role": "metric"
+          },
+          {
+            "name": "anno_inizio",
+            "type": "INTEGER",
+            "role": "metric"
+          },
+          {
+            "name": "codice_ministero_interno",
+            "type": "BIGINT",
+            "role": "metric"
+          },
+          {
+            "name": "comune_catasto_cod_fonte",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "comune_istat_cod_fonte",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "d03",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "descr_non_valutabile_out_tot",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "descr_non_valutabile_spesa_tot",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "ente_fonte",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "f_a00501_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_a01001_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_abit_disp_mean_c",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_abit_loc_e_altri_util_mean_c",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_addetti_r_i_2016_n_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_addetti_r_i_2018_n_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_addetti_r_i_2019_n_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_alunni_handicap_mean",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_asilo_nido",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_costo_lav_scost_amm",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_costo_lav_scost_ist",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_costo_lav_scost_pol",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_costo_lav_scost_terr",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_costo_lav_scost_viab",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_differenziata",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_diseconomia_scala",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_distanza",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_dummy_armato",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_dummy_m76",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_dummy_m77",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_dummy_strutture",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_fascia_son",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_gestione",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_immobili_totali_all_cat_n_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_ind_incidenza_pop_anz",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_infrastrutture",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_intercept_imm_vet",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_intercept_pop_3_14",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_intercept_tonn_rif",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_istat_comune_litoraneo_sn",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_istat_dens_2017_kmq",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_istat_dens_2018_kmq",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_istat_dens_2019_kmq",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_istat_gener_strade_inter_km_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_istat_gener_strade_km_mean",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_istat_superf_totale_kmq_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_istat_visitatori_musei_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m85_tot_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m89_tot_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m_al_comunali_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m_al_comunali_p_mean",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m_al_disabili_comu_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m_al_disabili_comu_p_mean",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m_al_private_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m_incidenti_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m_pasti_tot_p_mean",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m_prepost_estivi_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m_querele_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m_refezione_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m_scuole_stat_com_n_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m_spazi_tot_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m_trasp_disabili_p_mean",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m_trasporto_disabili_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_m_trasporto_utenti_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_mercati_p_mean",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_omi_affitto_mq_2017_euro_scost",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_omi_affitto_mq_2018_euro_scost",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_omi_affitto_mq_2019_euro_scost",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_output_altri_esogeni_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_output_st_con_p_luce_c",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_p4_p3_q",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_pop_spline_60000",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_presenze_comune_2017_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_presenze_comune_2018_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_presenze_comune_2019_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_presenze_comune_mean",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_prezzo_informatico_scost",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_prezzo_veic_fin_polizia_scost",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_prezzo_veic_finale_pol_scost",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_quota_cl_40_su_cl_prim",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_quota_cltp_primsec1",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_quota_cltp_su_clto_sec1",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_retribuzioni_2017_euro_scost",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_retribuzioni_2018_euro_scost",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_scuole_p",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_sismico_rischio_alto",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_stalli_p_mean",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_tipraccolta",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_valore_benchmark_ore",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "f_valore_benchmark_ut",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "fl_dif_output_mag_0",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "fl_dif_output_min_0",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "fl_dif_spesa_mag_0",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "fl_dif_spesa_min_0",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "fl_no_confronto_out",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "fl_no_confronto_spesa",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "provincia_fonte_des",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "provincia_istat_cod_fonte",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "regione_fonte_des",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "regione_istat_cod_fonte",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "serv_no_valut_out_tot",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "serv_no_valut_spesa_tot",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "t21",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "tipologia_ente_fonte",
+            "type": "VARCHAR",
+            "role": "dimension"
           }
         ],
         "mart_refs": [
@@ -65543,15 +66058,15 @@
         ],
         "category": "finanza-pubblica",
         "partitions": {
-          "2022": 86,
-          "2023": 86,
-          "2024": 86,
-          "2025": 86,
-          "2026": 86
+          "2022": 88,
+          "2023": 88,
+          "2024": 88,
+          "2025": 88,
+          "2026": 88
         },
-        "clean_rows": 430,
+        "clean_rows": 440,
         "last_run": {
-          "at": "2026-12-24T00:09:09.349033+00:00",
+          "at": "2026-12-24T19:44:20.167830+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -65580,6 +66095,11 @@
           },
           {
             "name": "tipologia_ente",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "livello_ente",
             "type": "VARCHAR",
             "role": "dimension"
           },
@@ -65632,6 +66152,76 @@
             "role": "metric"
           },
           {
+            "name": "compensazione_ipt",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "concorso_comma_418",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "concorso_finpubbl_2021",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "concorso_netto_finpubbl_2021",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "concorso_netto_finpubbl_resid",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "concorso_netto_finpubbl_riassegn",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "concorso_netto_finpubbl_standard",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "concorso_netto_finpubbl_storico",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "contributo_comma_439",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "contributo_comma_754",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "contributo_comma_838",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "fondo_sper_riequilibrio_2018",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "riduzione_69milioni",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "risorse_aggiuntive",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
             "name": "join_enti_ok",
             "type": "BOOLEAN",
             "role": "dimension"
@@ -65664,11 +66254,11 @@
         ],
         "category": "finanza-pubblica",
         "partitions": {
-          "2026": 86
+          "2026": 88
         },
-        "clean_rows": 86,
+        "clean_rows": 88,
         "last_run": {
-          "at": "2026-12-23T23:58:33.524044+00:00",
+          "at": "2026-12-24T21:59:13.051720+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -65678,6 +66268,11 @@
           "multi_file": false
         },
         "columns": [
+          {
+            "name": "codice_ministero_interno",
+            "type": "BIGINT",
+            "role": "metric"
+          },
           {
             "name": "username",
             "type": "VARCHAR",
@@ -65695,16 +66290,36 @@
             "role": "dimension"
           },
           {
+            "name": "regione",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "region_code"
+          },
+          {
             "name": "provincia",
             "type": "VARCHAR",
             "role": "dimension",
             "semantic_type": "province_code"
           },
           {
-            "name": "regione",
+            "name": "comune_istat_cod",
             "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "region_code"
+            "role": "dimension"
+          },
+          {
+            "name": "comune_catasto_cod",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "anno_inizio",
+            "type": "INTEGER",
+            "role": "metric"
+          },
+          {
+            "name": "anno_fine",
+            "type": "INTEGER",
+            "role": "metric"
           },
           {
             "name": "provincia_istat_cod",
@@ -65716,6 +66331,16 @@
             "type": "INTEGER",
             "role": "dimension",
             "semantic_type": "region_code"
+          },
+          {
+            "name": "denominazione_prov",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "livello_ente",
+            "type": "VARCHAR",
+            "role": "dimension"
           }
         ],
         "mart_refs": [
@@ -65746,7 +66371,7 @@
         },
         "clean_rows": 6573,
         "last_run": {
-          "at": "2026-12-23T23:58:36.021943+00:00",
+          "at": "2026-12-24T21:01:05.772124+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -65849,7 +66474,7 @@
         },
         "clean_rows": 59206,
         "last_run": {
-          "at": "2026-12-24T00:04:31.166545+00:00",
+          "at": "2026-12-24T19:38:07.959472+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -65949,6 +66574,136 @@
             "role": "metric"
           },
           {
+            "name": "dotazione_netta_fsc",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "fabbisogno_standard",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "fondo_fsc_standard",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "fondo_fsc_storico",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "fondo_storico",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "percentuale_standard",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "quota_di_alimentazione",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "accantonamento_finale",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "contributo_piccoli_comuni",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "correttivo_449dbis",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "correttivo_450",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "effetto_perequazione",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "imu_standard",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "tasi_standard",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "ristoro_imu_tasi",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "totale_riduzioni_rettifiche",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "risorse_aggiuntive",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "risorse_asili_nido",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "risorse_asili_nido_fels",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "risorse_servizi_sociali",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "risorse_servizi_sociali_fels",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "risorse_trasporto_stud_disabili",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "risorse_trasp_stud_disabili_fels",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "risorse_storiche_di_riferimento",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "variazione_annuale_fsc",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "variazione_annuale_fsc_perc",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
             "name": "livello_territoriale",
             "type": "VARCHAR",
             "role": "dimension"
@@ -65993,7 +66748,7 @@
         },
         "clean_rows": 3651,
         "last_run": {
-          "at": "2026-12-23T23:59:12.634949+00:00",
+          "at": "2026-12-24T21:27:38.353351+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -66069,16 +66824,16 @@
         ],
         "category": "finanza-pubblica",
         "partitions": {
-          "2017": 2866682,
-          "2018": 2897045,
-          "2019": 2907288,
-          "2021": 2726971,
-          "2022": 2670752,
-          "2023": 2677968
+          "2017": 3148761,
+          "2018": 3311364,
+          "2019": 3258918,
+          "2021": 3099650,
+          "2022": 2964150,
+          "2023": 2964150
         },
-        "clean_rows": 16746706,
+        "clean_rows": 18746993,
         "last_run": {
-          "at": "2026-12-24T00:25:24.534701+00:00",
+          "at": "2026-12-24T22:12:57.658823+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -66112,9 +66867,19 @@
             "semantic_type": "indicatore_code"
           },
           {
+            "name": "valore_raw",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
             "name": "valore_num",
             "type": "DOUBLE",
             "role": "metric"
+          },
+          {
+            "name": "stato_valore",
+            "type": "VARCHAR",
+            "role": "dimension"
           },
           {
             "name": "descrizione_indicatore",
@@ -66201,8 +66966,9 @@
         "mart_refs": [
           "opencivitas_indicatori__mart_indicatori",
           "opencivitas_indicatori__mart_comuni",
-          "opencivitas_indicatori__mart_indicatori_core_serie",
-          "opencivitas_indicatori__mart_indicatori_core_regioni"
+          "opencivitas_indicatori__mart_benchmark_comuni",
+          "opencivitas_indicatori__mart_indicatori_regioni",
+          "opencivitas_indicatori__mart_comune_anno"
         ]
       }
     ],
@@ -86458,6 +87224,35 @@
         "multi_file": true
       }
     },
+    "opencivitas_indicatori__mart_benchmark_comuni": {
+      "dataset": "opencivitas_indicatori",
+      "layout": "glob",
+      "table": "mart_benchmark_comuni",
+      "primary_key": [
+        "anno",
+        "username",
+        "indicatore"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/opencivitas/opencivitas_indicatori/*/mart_benchmark_comuni.parquet",
+        "multi_file": true
+      }
+    },
+    "opencivitas_indicatori__mart_comune_anno": {
+      "dataset": "opencivitas_indicatori",
+      "layout": "glob",
+      "table": "mart_comune_anno",
+      "primary_key": [
+        "username",
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/opencivitas/opencivitas_indicatori/*/mart_comune_anno.parquet",
+        "multi_file": true
+      }
+    },
     "opencivitas_indicatori__mart_comuni": {
       "dataset": "opencivitas_indicatori",
       "layout": "glob",
@@ -86487,32 +87282,19 @@
         "multi_file": true
       }
     },
-    "opencivitas_indicatori__mart_indicatori_core_regioni": {
+    "opencivitas_indicatori__mart_indicatori_regioni": {
       "dataset": "opencivitas_indicatori",
       "layout": "glob",
-      "table": "mart_indicatori_core_regioni",
+      "table": "mart_indicatori_regioni",
       "primary_key": [
         "anno",
         "regione",
+        "ambito",
         "indicatore"
       ],
       "location": {
         "type": "gcs",
-        "path": "gs://dataciviclab-mart/opencivitas/opencivitas_indicatori/*/mart_indicatori_core_regioni.parquet",
-        "multi_file": true
-      }
-    },
-    "opencivitas_indicatori__mart_indicatori_core_serie": {
-      "dataset": "opencivitas_indicatori",
-      "layout": "glob",
-      "table": "mart_indicatori_core_serie",
-      "primary_key": [
-        "anno",
-        "indicatore"
-      ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/opencivitas/opencivitas_indicatori/*/mart_indicatori_core_serie.parquet",
+        "path": "gs://dataciviclab-mart/opencivitas/opencivitas_indicatori/*/mart_indicatori_regioni.parquet",
         "multi_file": true
       }
     },
