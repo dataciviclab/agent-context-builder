@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-25T04:53:08.385222",
+  "generated_at": "2026-12-25T13:10:21.849073",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -78,6 +78,13 @@
       "category": "other"
     },
     {
+      "number": 1012,
+      "title": "docs(skills): regenerate RAW profile explicitly in inspect diagnostics",
+      "repo": "dataset-incubator",
+      "url": "https://github.com/dataciviclab/dataset-incubator/pull/1012",
+      "category": "other"
+    },
+    {
       "number": 65,
       "title": "chore(post-merge): aggiorna registry (schedule)",
       "repo": "gu-monitor",
@@ -89,20 +96,6 @@
       "title": "chore(post-merge): aggiorna registry (schedule)",
       "repo": "inpa-reclutamento",
       "url": "https://github.com/dataciviclab/inpa-reclutamento/pull/81",
-      "category": "other"
-    },
-    {
-      "number": 126,
-      "title": "fix(gcs/http): distingue 403/404 in object_exists e redige URL firmati",
-      "repo": "lab-connectors",
-      "url": "https://github.com/dataciviclab/lab-connectors/pull/126",
-      "category": "other"
-    },
-    {
-      "number": 125,
-      "title": "feat(gcs): signed_url/clean_url e expand_glob(auth=) per bucket privati",
-      "repo": "lab-connectors",
-      "url": "https://github.com/dataciviclab/lab-connectors/pull/125",
       "category": "other"
     },
     {
@@ -131,6 +124,13 @@
       "title": "feat(so): probe centralizzato URL referenziati da ACB",
       "repo": "source-observatory",
       "url": "https://github.com/dataciviclab/source-observatory/pull/479",
+      "category": "other"
+    },
+    {
+      "number": 614,
+      "title": "feat(toolkit): reliable inspect state, universal profiling and profile CLI",
+      "repo": "toolkit",
+      "url": "https://github.com/dataciviclab/toolkit/pull/614",
       "category": "other"
     },
     {
@@ -2571,12 +2571,12 @@
   ],
   "radar": {
     "available": true,
-    "generated_at": "2026-12-24T10:12:21.705521+00:00",
-    "probe_date": "2026-12-24",
+    "generated_at": "2026-12-25T10:21:34.400671+00:00",
+    "probe_date": "2026-12-25",
     "sources_total": 50,
-    "green": 46,
+    "green": 45,
     "yellow": 3,
-    "red": 1,
+    "red": 2,
     "persistent_red": 1,
     "sources": [
       {
@@ -2653,9 +2653,9 @@
       },
       {
         "id": "consip_open_data",
-        "status": "GREEN",
+        "status": "RED",
         "protocol": "ckan",
-        "http_code": "200",
+        "http_code": "503",
         "note": null,
         "red_streak": 0
       },
@@ -2996,6 +2996,14 @@
         "http_code": "503",
         "note": null,
         "red_streak": 14
+      },
+      {
+        "id": "consip_open_data",
+        "status": "RED",
+        "protocol": "ckan",
+        "http_code": "503",
+        "note": null,
+        "red_streak": 0
       },
       {
         "id": "gse",
