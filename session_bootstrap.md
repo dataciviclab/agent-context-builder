@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-26T04:50:15.975944
+**Generated**: 2026-12-26T12:32:52.156728
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -13,7 +13,7 @@ Radar: 50 fonti GREEN 45 · RED 2 · Registry: 44 repo · 568 dataset
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
 - [PR] data-explorer#398: feat(cards): 18 schede a blocchi per dichiarazioni-italia (draft, attende mart nazionali)
 - [PR] dataset-incubator#1012: docs(skills): regenerate RAW profile explicitly in inspect diagnostics
-- [PR] open-elezioni#20: feat(marts): standard mart v2, marts per schede DE e clean normalizzato
+- [PR] dichiarazioni-italia#77: chore(dashboard): rimuove wrapper CLEAN morti da sources.py
 - [PR] 8 dependabot bump (skipped)
 - [Fonte] aci: missing_data → verify used items
 - [Fonte] adm_opendata: inventory change → review inventory changes
