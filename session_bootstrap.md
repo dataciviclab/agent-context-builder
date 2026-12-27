@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-27T04:38:41.703213
+**Generated**: 2026-12-27T12:45:21.805899
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -11,9 +11,9 @@ Radar: 50 fonti GREEN 45 · RED 2 · Registry: 44 repo · 568 dataset
 
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
+- [PR] data-explorer#409: feat(catalogo): pagina unificata dei dataset, a interruttore spento
 - [PR] data-explorer#398: feat(cards): 17 schede dichiarazioni-italia in catalog/cards/dichiarazioni-italia
 - [PR] dataset-incubator#1012: docs(skills): regenerate RAW profile explicitly in inspect diagnostics
-- [PR] gu-monitor#66: chore(post-merge): aggiorna registry (schedule)
 - [PR] 8 dependabot bump (skipped)
 - [Fonte] aci: missing_data → verify used items
 - [Fonte] adm_opendata: inventory change → review inventory changes
