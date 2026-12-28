@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-28T15:43:35.549050",
+  "generated_at": "2026-12-28T19:47:51.250278",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -88,7 +88,7 @@
         "gse",
         "inail_opendata",
         "inps",
-        "ispra",
+        "ispra_indicatori",
         "istat_dbnomics",
         "istat_demo",
         "istat_sdmx",
@@ -225,7 +225,7 @@
       "sources": [
         "gazzetta_ufficiale"
       ],
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     },
     "imprese-italia": {
       "description": "Demografia d'impresa italiana: stock, flussi, variazioni e specializzazione territoriale dal Registro delle Imprese",
@@ -263,7 +263,7 @@
       "sources": [
         "inpa_reclutamento"
       ],
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     },
     "italia-corpus": {
       "description": "La legislazione italiana a portata di ricerca \u2014 20.807 atti (22.409 espressioni) da Normattiva in formato aperto.",
@@ -312,7 +312,7 @@
       "sources": [
         "dataciviclab_composite"
       ],
-      "updated_at": "2026-12-21"
+      "updated_at": "2026-12-28"
     },
     "oecd-benchmark": {
       "description": "Dataset OECD per benchmark internazionale: emissioni, PIL, salute, istruzione, lavoro, fisco",
@@ -325,7 +325,7 @@
         "dataciviclab_composite",
         "oecd"
       ],
-      "updated_at": "2026-12-19"
+      "updated_at": "2026-12-28"
     },
     "open-aci": {
       "description": "Parco auto italiano aperto: immatricolazioni, radiazioni, stock e usato ACI.",
@@ -423,8 +423,9 @@
       "n_datasets": 8,
       "n_published": 0,
       "sources": [
-        "ispra",
-        "ispra_linked_data"
+        "ispra_idrogeo",
+        "ispra_linked_data",
+        "ispra_snpa"
       ],
       "updated_at": "2026-12-20"
     },
@@ -4439,7 +4440,7 @@
         ],
         "category": "normativa",
         "last_run": {
-          "at": "2026-12-21T14:45:14.525435+00:00",
+          "at": "2026-12-28T16:00:50.916130+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -4627,7 +4628,7 @@
         ],
         "category": "normativa",
         "last_run": {
-          "at": "2026-12-21T14:46:18.530277+00:00",
+          "at": "2026-12-28T16:01:43.551861+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -4674,7 +4675,7 @@
         ],
         "category": "normativa",
         "last_run": {
-          "at": "2026-12-21T14:46:05.628458+00:00",
+          "at": "2026-12-28T16:01:33.792570+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -4736,7 +4737,7 @@
         ],
         "category": "economia",
         "last_run": {
-          "at": "2026-12-19T13:35:59.366878+00:00",
+          "at": "2026-12-28T18:50:27.012909+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -19610,12 +19611,12 @@
         ]
       }
     ],
-    "ispra": [
+    "ispra_indicatori": [
       {
         "slug": "ispra_emissioni_ghg",
         "url_slug": "ispra-emissioni-ghg",
         "name": "ISPRA \u2014 Emissioni GHG da processi energetici per settore (1990-2024)",
-        "source_id": "ispra",
+        "source_id": "ispra_indicatori",
         "period": {
           "start": 1990,
           "end": 2024
@@ -19686,201 +19687,6 @@
         "mart_refs": [
           "ispra_emissioni_ghg__mart_settori_anno",
           "ispra_emissioni_ghg__mart_trend_settori"
-        ]
-      },
-      {
-        "slug": "ispra_consumo_suolo",
-        "url_slug": "ispra-consumo-suolo",
-        "name": "Ispra Consumo Suolo",
-        "source_id": "ispra",
-        "period": {
-          "start": 2006,
-          "end": 2025
-        },
-        "registry_source": "open-ispra",
-        "published": false,
-        "description": "Consumo di suolo in Italia per comune (2006-2025). Serie per periodo da ISPRA/SNPA: incrementi netti/lordi, ripristini e stock di suolo consumato.",
-        "tags": [
-          "ambiente",
-          "ispra",
-          "consumo",
-          "suolo"
-        ],
-        "category": "ambiente",
-        "partitions": {
-          "2025": 94752
-        },
-        "clean_rows": 94752,
-        "last_run": {
-          "at": "2026-12-20T16:48:51.393334+00:00",
-          "year": 2025,
-          "status": "SUCCESS"
-        },
-        "location": {
-          "type": "gcs",
-          "path": "gs://dataciviclab-clean/open-ispra/ispra_consumo_suolo/2025/ispra_consumo_suolo_2025_clean.parquet",
-          "multi_file": false
-        },
-        "columns": [
-          {
-            "name": "pro_com",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "municipality_code"
-          },
-          {
-            "name": "comune",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "municipality_name"
-          },
-          {
-            "name": "provincia",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "province_code"
-          },
-          {
-            "name": "regione",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "region_code"
-          },
-          {
-            "name": "periodo",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "month"
-          },
-          {
-            "name": "anno",
-            "type": "INTEGER",
-            "role": "dimension",
-            "semantic_type": "year"
-          },
-          {
-            "name": "incremento_netto_ha",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "incremento_lordo_ha",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "ripristino_ha",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "stock_ha",
-            "type": "DOUBLE",
-            "role": "metric"
-          },
-          {
-            "name": "stock_pct",
-            "type": "DOUBLE",
-            "role": "metric"
-          }
-        ],
-        "mart_refs": [
-          "ispra_consumo_suolo__mart_comuni",
-          "ispra_consumo_suolo__mart_sintesi"
-        ]
-      },
-      {
-        "slug": "ispra_iffi",
-        "url_slug": "ispra-iffi",
-        "name": "Ispra Iffi",
-        "source_id": "ispra",
-        "period": {
-          "start": 2024,
-          "end": 2024
-        },
-        "registry_source": "open-ispra",
-        "published": false,
-        "description": "Inventario dei Fenomeni Franosi in Italia (IFFI). Statistiche frane per regione e provincia da IdroGEO API.",
-        "tags": [
-          "ambiente",
-          "ispra",
-          "frane",
-          "dissesto",
-          "idrogeologico",
-          "monitoraggio"
-        ],
-        "category": "ambiente",
-        "partitions": {
-          "2024": 5571
-        },
-        "clean_rows": 5571,
-        "last_run": {
-          "at": "2026-12-20T16:48:57.840721+00:00",
-          "year": 2024,
-          "status": "SUCCESS"
-        },
-        "location": {
-          "type": "gcs",
-          "path": "gs://dataciviclab-clean/open-ispra/ispra_iffi/2024/ispra_iffi_2024_clean.parquet",
-          "multi_file": false
-        },
-        "columns": [
-          {
-            "name": "livello",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "uid",
-            "type": "INTEGER",
-            "role": "metric"
-          },
-          {
-            "name": "cod_reg",
-            "type": "INTEGER",
-            "role": "dimension",
-            "semantic_type": "region_code"
-          },
-          {
-            "name": "regione",
-            "type": "VARCHAR",
-            "role": "dimension",
-            "semantic_type": "region_code"
-          },
-          {
-            "name": "cod_prov",
-            "type": "INTEGER",
-            "role": "dimension",
-            "semantic_type": "province_code"
-          },
-          {
-            "name": "nome",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "metrica",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "chiave",
-            "type": "VARCHAR",
-            "role": "dimension"
-          },
-          {
-            "name": "valore",
-            "type": "BIGINT",
-            "role": "metric"
-          }
-        ],
-        "mart_refs": [
-          "ispra_iffi__mart_italia",
-          "ispra_iffi__mart_regioni",
-          "ispra_iffi__mart_province",
-          "ispra_iffi__mart_frane_tipo",
-          "ispra_iffi__mart_eventi_anno",
-          "ispra_iffi__mart_siti_monitoraggio"
         ]
       }
     ],
@@ -41915,7 +41721,7 @@
         },
         "clean_rows": 101574,
         "last_run": {
-          "at": "2026-12-27T12:36:26.903429+00:00",
+          "at": "2026-12-28T15:29:03.389437+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43855,11 +43661,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 1678
+          "2026": 1663
         },
-        "clean_rows": 1678,
+        "clean_rows": 1663,
         "last_run": {
-          "at": "2026-12-27T12:50:03.896451+00:00",
+          "at": "2026-12-28T15:50:27.430168+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44047,11 +43853,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 8298
+          "2026": 8326
         },
-        "clean_rows": 8298,
+        "clean_rows": 8326,
         "last_run": {
-          "at": "2026-12-27T12:50:18.718859+00:00",
+          "at": "2026-12-28T15:50:37.324381+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44687,7 +44493,7 @@
         },
         "clean_rows": 193058,
         "last_run": {
-          "at": "2026-12-19T13:26:35.636515+00:00",
+          "at": "2026-12-28T18:00:38.541558+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44777,7 +44583,7 @@
         },
         "clean_rows": 328485,
         "last_run": {
-          "at": "2026-12-19T13:25:11.362898+00:00",
+          "at": "2026-12-28T17:54:12.873431+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44919,7 +44725,7 @@
         },
         "clean_rows": 4285,
         "last_run": {
-          "at": "2026-12-19T13:26:45.747319+00:00",
+          "at": "2026-12-28T18:00:46.003242+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45008,7 +44814,7 @@
         },
         "clean_rows": 57331,
         "last_run": {
-          "at": "2026-12-19T13:26:50.674225+00:00",
+          "at": "2026-12-28T18:00:51.874576+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45106,7 +44912,7 @@
         },
         "clean_rows": 1592640,
         "last_run": {
-          "at": "2026-12-19T13:26:55.975832+00:00",
+          "at": "2026-12-28T18:00:57.890296+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45202,7 +45008,7 @@
         },
         "clean_rows": 46264,
         "last_run": {
-          "at": "2026-12-19T13:26:47.582416+00:00",
+          "at": "2026-12-28T18:00:48.036062+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45288,7 +45094,7 @@
         },
         "clean_rows": 2466028,
         "last_run": {
-          "at": "2026-12-19T13:28:02.657795+00:00",
+          "at": "2026-12-28T18:10:00.624805+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45460,7 +45266,7 @@
         },
         "clean_rows": 966741,
         "last_run": {
-          "at": "2026-12-19T13:31:54.686803+00:00",
+          "at": "2026-12-28T18:26:22.158610+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45585,7 +45391,7 @@
         },
         "clean_rows": 4675,
         "last_run": {
-          "at": "2026-12-19T13:32:39.494691+00:00",
+          "at": "2026-12-28T18:31:54.597896+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45684,7 +45490,7 @@
         },
         "clean_rows": 1496211,
         "last_run": {
-          "at": "2026-12-19T13:32:41.558455+00:00",
+          "at": "2026-12-28T18:31:56.705263+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45801,7 +45607,7 @@
         },
         "clean_rows": 123968,
         "last_run": {
-          "at": "2026-12-19T13:35:23.552313+00:00",
+          "at": "2026-12-28T18:49:26.115056+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45928,11 +45734,11 @@
         ],
         "category": "economia",
         "partitions": {
-          "2026": 324403
+          "2026": 324457
         },
-        "clean_rows": 324403,
+        "clean_rows": 324457,
         "last_run": {
-          "at": "2026-12-19T13:35:30.101484+00:00",
+          "at": "2026-12-28T18:50:10.614704+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -57157,6 +56963,205 @@
         ],
         "mart_refs": [
           "ispra_ru_import__mart_import"
+        ]
+      }
+    ],
+    "ispra_snpa": [
+      {
+        "slug": "ispra_consumo_suolo",
+        "url_slug": "ispra-consumo-suolo",
+        "name": "Ispra Consumo Suolo",
+        "source_id": "ispra_snpa",
+        "period": {
+          "start": 2006,
+          "end": 2025
+        },
+        "registry_source": "open-ispra",
+        "published": false,
+        "description": "Consumo di suolo in Italia per comune (2006-2025). Serie per periodo da ISPRA/SNPA: incrementi netti/lordi, ripristini e stock di suolo consumato.",
+        "tags": [
+          "ambiente",
+          "ispra",
+          "consumo",
+          "suolo"
+        ],
+        "category": "ambiente",
+        "partitions": {
+          "2025": 94752
+        },
+        "clean_rows": 94752,
+        "last_run": {
+          "at": "2026-12-20T16:48:51.393334+00:00",
+          "year": 2025,
+          "status": "SUCCESS"
+        },
+        "location": {
+          "type": "gcs",
+          "path": "gs://dataciviclab-clean/open-ispra/ispra_consumo_suolo/2025/ispra_consumo_suolo_2025_clean.parquet",
+          "multi_file": false
+        },
+        "columns": [
+          {
+            "name": "pro_com",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "municipality_code"
+          },
+          {
+            "name": "comune",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "municipality_name"
+          },
+          {
+            "name": "provincia",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "province_code"
+          },
+          {
+            "name": "regione",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "region_code"
+          },
+          {
+            "name": "periodo",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "month"
+          },
+          {
+            "name": "anno",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "year"
+          },
+          {
+            "name": "incremento_netto_ha",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "incremento_lordo_ha",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "ripristino_ha",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "stock_ha",
+            "type": "DOUBLE",
+            "role": "metric"
+          },
+          {
+            "name": "stock_pct",
+            "type": "DOUBLE",
+            "role": "metric"
+          }
+        ],
+        "mart_refs": [
+          "ispra_consumo_suolo__mart_comuni",
+          "ispra_consumo_suolo__mart_sintesi"
+        ]
+      }
+    ],
+    "ispra_idrogeo": [
+      {
+        "slug": "ispra_iffi",
+        "url_slug": "ispra-iffi",
+        "name": "Ispra Iffi",
+        "source_id": "ispra_idrogeo",
+        "period": {
+          "start": 2024,
+          "end": 2024
+        },
+        "registry_source": "open-ispra",
+        "published": false,
+        "description": "Inventario dei Fenomeni Franosi in Italia (IFFI). Statistiche frane per regione e provincia da IdroGEO API.",
+        "tags": [
+          "ambiente",
+          "ispra",
+          "frane",
+          "dissesto",
+          "idrogeologico",
+          "monitoraggio"
+        ],
+        "category": "ambiente",
+        "partitions": {
+          "2024": 5571
+        },
+        "clean_rows": 5571,
+        "last_run": {
+          "at": "2026-12-20T16:48:57.840721+00:00",
+          "year": 2024,
+          "status": "SUCCESS"
+        },
+        "location": {
+          "type": "gcs",
+          "path": "gs://dataciviclab-clean/open-ispra/ispra_iffi/2024/ispra_iffi_2024_clean.parquet",
+          "multi_file": false
+        },
+        "columns": [
+          {
+            "name": "livello",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "uid",
+            "type": "INTEGER",
+            "role": "metric"
+          },
+          {
+            "name": "cod_reg",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "region_code"
+          },
+          {
+            "name": "regione",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "region_code"
+          },
+          {
+            "name": "cod_prov",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "province_code"
+          },
+          {
+            "name": "nome",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "metrica",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "chiave",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "valore",
+            "type": "BIGINT",
+            "role": "metric"
+          }
+        ],
+        "mart_refs": [
+          "ispra_iffi__mart_italia",
+          "ispra_iffi__mart_regioni",
+          "ispra_iffi__mart_province",
+          "ispra_iffi__mart_frane_tipo",
+          "ispra_iffi__mart_eventi_anno",
+          "ispra_iffi__mart_siti_monitoraggio"
         ]
       }
     ],
@@ -89266,13 +89271,13 @@
       "license_title": null,
       "license_url": null,
       "license_attribution": null,
-      "verdict": "STALE",
-      "freshness_hours": 138.3,
-      "coverage_probed_pct": null,
-      "coverage_status": "unknown_denominator",
-      "groups_probed": 0,
-      "groups_total": null,
-      "last_inventory": "2026-12-22T17:42:15+00:00"
+      "verdict": "UNREACHABLE",
+      "freshness_hours": 0.1,
+      "coverage_probed_pct": 40.0,
+      "coverage_status": "partial",
+      "groups_probed": 2,
+      "groups_total": 5,
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "adm_opendata": {
       "name": "ADM \u2014 Open Data",
@@ -89290,7 +89295,7 @@
       "coverage_status": "full",
       "groups_probed": 45,
       "groups_total": 45,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "agcm": {
       "name": "AGCM \u2014 Open Data",
@@ -89308,7 +89313,7 @@
       "coverage_status": "partial",
       "groups_probed": 5,
       "groups_total": 1086,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "agenas": {
       "name": "AGENAS \u2014 Statistiche",
@@ -89344,7 +89349,7 @@
       "coverage_status": "not_applicable",
       "groups_probed": 0,
       "groups_total": 27,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "aifa": {
       "name": "AIFA \u2014 Dati",
@@ -89362,7 +89367,7 @@
       "coverage_status": "full",
       "groups_probed": 28,
       "groups_total": 28,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "anac": {
       "name": "ANAC \u2014 Open Data",
@@ -89394,7 +89399,7 @@
       "coverage_status": "partial",
       "groups_probed": 47,
       "groups_total": 48,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "arera": {
       "name": "ARERA \u2014 Dati e statistiche",
@@ -89430,7 +89435,7 @@
       "coverage_status": "full",
       "groups_probed": 32,
       "groups_total": 32,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "camcom_marche": {
       "name": "Camera di Commercio delle Marche \u2014 Open Data",
@@ -89502,7 +89507,25 @@
       "coverage_status": "full",
       "groups_probed": 17,
       "groups_total": 17,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
+    },
+    "conto_annuale": {
+      "name": "MEF \u2014 Ragioneria Generale dello Stato (Conto Annuale)",
+      "protocol": "html",
+      "base_url": "https://contoannuale.rgs.mef.gov.it/web/sicosito/download",
+      "portal_url": "https://contoannuale.rgs.mef.gov.it/web/sicosito/download",
+      "license": null,
+      "license_status": "unknown",
+      "license_title": null,
+      "license_url": null,
+      "license_attribution": null,
+      "verdict": "HEALTH_ONLY",
+      "freshness_hours": null,
+      "coverage_probed_pct": null,
+      "coverage_status": "unknown_denominator",
+      "groups_probed": 0,
+      "groups_total": null,
+      "last_inventory": null
     },
     "corte_costituzionale": {
       "name": "Corte Costituzionale \u2014 Open Data",
@@ -89520,7 +89543,7 @@
       "coverage_status": "none",
       "groups_probed": 0,
       "groups_total": 5,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "covip": {
       "name": "COVIP \u2014 Open Data",
@@ -89538,7 +89561,7 @@
       "coverage_status": "none",
       "groups_probed": 0,
       "groups_total": 1,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "dait": {
       "name": "DAIT \u2014 Open Data",
@@ -89569,7 +89592,7 @@
       "license_url": "http://dati.camera.it/ocd/catalogue",
       "license_attribution": null,
       "verdict": "STALE",
-      "freshness_hours": 530.4,
+      "freshness_hours": 538.1,
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "groups_probed": 0,
@@ -89587,12 +89610,66 @@
       "license_url": "https://dati.senato.it/sito/19?testo_generico=24",
       "license_attribution": null,
       "verdict": "STALE",
-      "freshness_hours": 502.2,
+      "freshness_hours": 509.9,
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "groups_probed": 0,
       "groups_total": null,
       "last_inventory": "2026-12-07T13:51:20+00:00"
+    },
+    "eba": {
+      "name": "European Bank Regulatory Data (repo terzo ericc001, dati EBA)",
+      "protocol": "html",
+      "base_url": "https://github.com/ericc001/european-bank-regulatory-data",
+      "portal_url": "https://github.com/ericc001/european-bank-regulatory-data",
+      "license": null,
+      "license_status": "unknown",
+      "license_title": null,
+      "license_url": null,
+      "license_attribution": null,
+      "verdict": "HEALTH_ONLY",
+      "freshness_hours": null,
+      "coverage_probed_pct": null,
+      "coverage_status": "unknown_denominator",
+      "groups_probed": 0,
+      "groups_total": null,
+      "last_inventory": null
+    },
+    "ec_ameco": {
+      "name": "Commissione europea \u2014 AMECO (DG ECFIN)",
+      "protocol": "html",
+      "base_url": "https://economy-finance.ec.europa.eu/economic-research-and-databases/economic-databases/ameco-database_en",
+      "portal_url": "https://economy-finance.ec.europa.eu/economic-research-and-databases/economic-databases/ameco-database_en",
+      "license": "cc-by-4.0",
+      "license_status": "declared",
+      "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://commission.europa.eu/legal-notice_en",
+      "license_attribution": "Fonte: Commissione europea \u2014 AMECO database",
+      "verdict": "HEALTH_ONLY",
+      "freshness_hours": null,
+      "coverage_probed_pct": null,
+      "coverage_status": "unknown_denominator",
+      "groups_probed": 0,
+      "groups_total": null,
+      "last_inventory": null
+    },
+    "ecb": {
+      "name": "Banca Centrale Europea \u2014 SDMX",
+      "protocol": "sdmx",
+      "base_url": "https://data-api.ecb.europa.eu/service/dataflow/all/all/latest",
+      "portal_url": "https://data-api.ecb.europa.eu/service/dataflow/all/all/latest",
+      "license": "ecb-statistics-reuse",
+      "license_status": "declared",
+      "license_title": "Policy regarding the reuse of ESCB statistics (citazione fonte, nessuna modifica)",
+      "license_url": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+      "license_attribution": "Source: ECB statistics.",
+      "verdict": "STABLE",
+      "freshness_hours": 0.1,
+      "coverage_probed_pct": 100.0,
+      "coverage_status": "full",
+      "groups_probed": 191,
+      "groups_total": 191,
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "eligendo": {
       "name": "Eligendo \u2014 Archivio elettorale",
@@ -89614,14 +89691,32 @@
     },
     "eurostat": {
       "name": "Eurostat \u2014 Ufficio statistico dell'Unione europea",
-      "protocol": "rest",
-      "base_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/",
+      "protocol": "sdmx",
+      "base_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/all/latest",
       "portal_url": "https://ec.europa.eu",
       "license": "eu-reuse-2011-833",
       "license_status": "declared",
       "license_title": "Riuso dei documenti UE con citazione della fonte (Decisione 2011/833/UE)",
       "license_url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
       "license_attribution": "Fonte: Eurostat, [dataset], [data di accesso]",
+      "verdict": "STABLE",
+      "freshness_hours": 0.1,
+      "coverage_probed_pct": 100.0,
+      "coverage_status": "full",
+      "groups_probed": 6758,
+      "groups_total": 6758,
+      "last_inventory": "2026-12-28T19:37:43+00:00"
+    },
+    "fts": {
+      "name": "Commissione europea \u2014 Financial Transparency System (FTS)",
+      "protocol": "html",
+      "base_url": "https://ec.europa.eu/budget/financial-transparency-system/",
+      "portal_url": "https://ec.europa.eu/budget/financial-transparency-system/",
+      "license": "cc-by-4.0",
+      "license_status": "declared",
+      "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://commission.europa.eu/legal-notice_en",
+      "license_attribution": "Fonte: Commissione europea \u2014 Financial Transparency System (FTS)",
       "verdict": "HEALTH_ONLY",
       "freshness_hours": null,
       "coverage_probed_pct": null,
@@ -89646,7 +89741,7 @@
       "coverage_status": "not_applicable",
       "groups_probed": 0,
       "groups_total": 5,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "gse": {
       "name": "GSE \u2014 Open Data",
@@ -89682,7 +89777,7 @@
       "coverage_status": "partial",
       "groups_probed": 4,
       "groups_total": 7,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "inps": {
       "name": "INPS \u2014 Osservatori Statistici (API)",
@@ -89716,6 +89811,42 @@
       "groups_total": null,
       "last_inventory": null
     },
+    "ispra_idrogeo": {
+      "name": "ISPRA \u2014 IdroGEO (inventario IFFI)",
+      "protocol": "html",
+      "base_url": "https://idrogeo.isprambiente.it/",
+      "portal_url": "https://idrogeo.isprambiente.it/",
+      "license": "cc-by-sa-4.0",
+      "license_status": "declared",
+      "license_title": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+      "license_url": "https://www.progettoiffi.isprambiente.it/?page_id=68",
+      "license_attribution": "Fonte: ISPRA \u2013 Regione/Provincia Autonoma. Inventario dei Fenomeni Franosi in Italia \u2013 IFFI. idrogeo.isprambiente.it",
+      "verdict": "HEALTH_ONLY",
+      "freshness_hours": null,
+      "coverage_probed_pct": null,
+      "coverage_status": "unknown_denominator",
+      "groups_probed": 0,
+      "groups_total": null,
+      "last_inventory": null
+    },
+    "ispra_indicatori": {
+      "name": "ISPRA \u2014 Indicatori ambientali",
+      "protocol": "html",
+      "base_url": "https://indicatoriambientali.isprambiente.it/",
+      "portal_url": "https://indicatoriambientali.isprambiente.it/",
+      "license": "cc-by-4.0",
+      "license_status": "declared",
+      "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://indicatoriambientali.isprambiente.it/it/energia/emissioni-di-gas-serra-da-processi-energetici-settore-economico",
+      "license_attribution": null,
+      "verdict": "HEALTH_ONLY",
+      "freshness_hours": null,
+      "coverage_probed_pct": null,
+      "coverage_status": "unknown_denominator",
+      "groups_probed": 0,
+      "groups_total": null,
+      "last_inventory": null
+    },
     "ispra_linked_data": {
       "name": "ISPRA \u2014 Linked Data",
       "protocol": "sparql",
@@ -89732,7 +89863,25 @@
       "coverage_status": "full",
       "groups_probed": 133,
       "groups_total": 133,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
+    },
+    "ispra_snpa": {
+      "name": "SNPA \u2014 Sistema Nazionale per la Protezione dell'Ambiente",
+      "protocol": "html",
+      "base_url": "https://www.snpambiente.it/",
+      "portal_url": "https://www.snpambiente.it/",
+      "license": "cc-by-4.0",
+      "license_status": "declared",
+      "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://www.snpambiente.it/wp-content/uploads/2026/10/Rapporto_consumo_suolo_2026.pdf",
+      "license_attribution": "Fonte: SNPA \u2014 Consumo di suolo, ecosistemi urbani e stato del territorio. Edizione 2026",
+      "verdict": "HEALTH_ONLY",
+      "freshness_hours": null,
+      "coverage_probed_pct": null,
+      "coverage_status": "unknown_denominator",
+      "groups_probed": 0,
+      "groups_total": null,
+      "last_inventory": null
     },
     "istat_dbnomics": {
       "name": "ISTAT \u2014 DBnomics",
@@ -89743,6 +89892,42 @@
       "license_status": "unknown",
       "license_title": null,
       "license_url": null,
+      "license_attribution": null,
+      "verdict": "HEALTH_ONLY",
+      "freshness_hours": null,
+      "coverage_probed_pct": null,
+      "coverage_status": "unknown_denominator",
+      "groups_probed": 0,
+      "groups_total": null,
+      "last_inventory": null
+    },
+    "istat_demo": {
+      "name": "ISTAT \u2014 Demo (demografia in cifre)",
+      "protocol": "html",
+      "base_url": "https://demo.istat.it/",
+      "portal_url": "https://demo.istat.it/",
+      "license": "cc-by-4.0",
+      "license_status": "declared",
+      "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://www.istat.it/it/note-legali",
+      "license_attribution": null,
+      "verdict": "HEALTH_ONLY",
+      "freshness_hours": null,
+      "coverage_probed_pct": null,
+      "coverage_status": "unknown_denominator",
+      "groups_probed": 0,
+      "groups_total": null,
+      "last_inventory": null
+    },
+    "istat_excel": {
+      "name": "ISTAT \u2014 Tavole Excel (portale Istat)",
+      "protocol": "html",
+      "base_url": "https://www.istat.it/",
+      "portal_url": "https://www.istat.it/",
+      "license": "cc-by-4.0",
+      "license_status": "declared",
+      "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://www.istat.it/it/note-legali",
       "license_attribution": null,
       "verdict": "HEALTH_ONLY",
       "freshness_hours": null,
@@ -89767,8 +89952,26 @@
       "coverage_probed_pct": 0.0,
       "coverage_status": "not_applicable",
       "groups_probed": 0,
-      "groups_total": 3702,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "groups_total": 3708,
+      "last_inventory": "2026-12-28T19:37:43+00:00"
+    },
+    "istat_situas": {
+      "name": "ISTAT \u2014 SITUAS (Sistema Informativo Territoriale)",
+      "protocol": "html",
+      "base_url": "https://situas.istat.it/web/",
+      "portal_url": "https://situas.istat.it/web/",
+      "license": "cc-by-4.0",
+      "license_status": "declared",
+      "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://www.istat.it/it/note-legali",
+      "license_attribution": null,
+      "verdict": "HEALTH_ONLY",
+      "freshness_hours": null,
+      "coverage_probed_pct": null,
+      "coverage_status": "unknown_denominator",
+      "groups_probed": 0,
+      "groups_total": null,
+      "last_inventory": null
     },
     "italiadomani": {
       "name": "Italia Domani \u2014 Catalogo Open Data PNRR",
@@ -89804,7 +90007,7 @@
       "coverage_status": "none",
       "groups_probed": 0,
       "groups_total": 83,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "mef_dag": {
       "name": "MEF \u2014 DAG Pensioni",
@@ -89858,7 +90061,7 @@
       "coverage_status": "partial",
       "groups_probed": 9,
       "groups_total": 11,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "mef_tesoro": {
       "name": "MEF \u2014 Dipartimento del Tesoro (debito pubblico)",
@@ -89876,7 +90079,7 @@
       "coverage_status": "partial",
       "groups_probed": 23,
       "groups_total": 26,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "mim_opendata": {
       "name": "MIM \u2014 Open Data (Istruzione e Merito)",
@@ -89894,7 +90097,7 @@
       "coverage_status": "full",
       "groups_probed": 28,
       "groups_total": 28,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "mimit_rna": {
       "name": "MIMIT \u2014 RNA Aiuti di Stato",
@@ -89912,7 +90115,7 @@
       "coverage_status": "not_applicable",
       "groups_probed": 0,
       "groups_total": 44,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "ministero_interno": {
       "name": "Ministero dell'Interno \u2014 Open Data",
@@ -89962,7 +90165,7 @@
       "coverage_status": "partial",
       "groups_probed": 40,
       "groups_total": 44,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "ministero_turismo_opendata": {
       "name": "Ministero del Turismo \u2014 Open Data",
@@ -90024,7 +90227,7 @@
       "coverage_status": "partial",
       "groups_probed": 46,
       "groups_total": 56,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "mur_ustat": {
       "name": "MUR \u2014 USTAT Open Data",
@@ -90042,7 +90245,7 @@
       "coverage_status": "full",
       "groups_probed": 17,
       "groups_total": 17,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "noipa_sparql": {
       "name": "NoiPA \u2014 SPARQL",
@@ -90060,7 +90263,7 @@
       "coverage_status": "full",
       "groups_probed": 99,
       "groups_total": 99,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "normattiva": {
       "name": "Normattiva \u2014 Banca dati normativa",
@@ -90083,20 +90286,20 @@
     "oecd": {
       "name": "OECD \u2014 SDMX",
       "protocol": "sdmx",
-      "base_url": "https://sdmx.oecd.org/public/rest/dataflow/all",
-      "portal_url": "https://sdmx.oecd.org/public/rest/dataflow/all",
+      "base_url": "https://sdmx.oecd.org/public/rest/dataflow/all/all/latest",
+      "portal_url": "https://sdmx.oecd.org/public/rest/dataflow/all/all/latest",
       "license": null,
       "license_status": "unknown",
       "license_title": null,
       "license_url": null,
       "license_attribution": null,
-      "verdict": "HEALTH_ONLY",
-      "freshness_hours": null,
-      "coverage_probed_pct": null,
-      "coverage_status": "unknown_denominator",
-      "groups_probed": 0,
-      "groups_total": null,
-      "last_inventory": null
+      "verdict": "STABLE",
+      "freshness_hours": 0.1,
+      "coverage_probed_pct": 100.0,
+      "coverage_status": "full",
+      "groups_probed": 1539,
+      "groups_total": 1539,
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "openbdap": {
       "name": "OpenBDAP \u2014 Ragioneria Generale dello Stato",
@@ -90109,7 +90312,7 @@
       "license_url": "https://opendefinition.org/licenses/cc-by/",
       "license_attribution": null,
       "verdict": "STALE",
-      "freshness_hours": 670.0,
+      "freshness_hours": 677.8,
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "groups_probed": 0,
@@ -90132,7 +90335,7 @@
       "coverage_status": "partial",
       "groups_probed": 60,
       "groups_total": 85,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
     },
     "opencoesione": {
       "name": "OpenCoesione",
@@ -90150,7 +90353,25 @@
       "coverage_status": "partial",
       "groups_probed": 2,
       "groups_total": 145,
-      "last_inventory": "2026-12-28T11:54:47+00:00"
+      "last_inventory": "2026-12-28T19:37:43+00:00"
+    },
+    "opencup": {
+      "name": "OpenCUP \u2014 Open Data",
+      "protocol": "html",
+      "base_url": "https://www.opencup.gov.it/portale/web/opencup/accesso-agli-open-data",
+      "portal_url": "https://www.opencup.gov.it/portale/web/opencup/accesso-agli-open-data",
+      "license": "cc-by-4.0",
+      "license_status": "declared",
+      "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://www.opencup.gov.it/portale/web/opencup/licenza-cc-by",
+      "license_attribution": null,
+      "verdict": "HEALTH_ONLY",
+      "freshness_hours": null,
+      "coverage_probed_pct": null,
+      "coverage_status": "unknown_denominator",
+      "groups_probed": 0,
+      "groups_total": null,
+      "last_inventory": null
     },
     "openga": {
       "name": "Giustizia Amministrativa \u2014 Open Data",
@@ -90163,7 +90384,7 @@
       "license_url": null,
       "license_attribution": null,
       "verdict": "DOWN",
-      "freshness_hours": 138.3,
+      "freshness_hours": 146.1,
       "coverage_probed_pct": 100.0,
       "coverage_status": "full",
       "groups_probed": 405,
@@ -90180,6 +90401,60 @@
       "license_title": "Creative Commons CC0 1.0 Universal (pubblico dominio)",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "license_attribution": null,
+      "verdict": "HEALTH_ONLY",
+      "freshness_hours": null,
+      "coverage_probed_pct": null,
+      "coverage_status": "unknown_denominator",
+      "groups_probed": 0,
+      "groups_total": null,
+      "last_inventory": null
+    },
+    "senato_akn": {
+      "name": "Senato della Repubblica \u2014 Akoma Ntoso Bulk Data",
+      "protocol": "html",
+      "base_url": "https://github.com/SenatoDellaRepubblica/AkomaNtosoBulkData",
+      "portal_url": "https://github.com/SenatoDellaRepubblica/AkomaNtosoBulkData",
+      "license": "cc-by-4.0",
+      "license_status": "declared",
+      "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://github.com/SenatoDellaRepubblica/AkomaNtosoBulkData/blob/master/LICENSE.MD",
+      "license_attribution": null,
+      "verdict": "HEALTH_ONLY",
+      "freshness_hours": null,
+      "coverage_probed_pct": null,
+      "coverage_status": "unknown_denominator",
+      "groups_probed": 0,
+      "groups_total": null,
+      "last_inventory": null
+    },
+    "siope": {
+      "name": "Banca d'Italia \u2014 SIOPE",
+      "protocol": "html",
+      "base_url": "https://www.siope.it/",
+      "portal_url": "https://www.siope.it/",
+      "license": null,
+      "license_status": "unknown",
+      "license_title": null,
+      "license_url": null,
+      "license_attribution": null,
+      "verdict": "HEALTH_ONLY",
+      "freshness_hours": null,
+      "coverage_probed_pct": null,
+      "coverage_status": "unknown_denominator",
+      "groups_probed": 0,
+      "groups_total": null,
+      "last_inventory": null
+    },
+    "ted": {
+      "name": "TED \u2014 Tenders Electronic Daily (bandi UE)",
+      "protocol": "html",
+      "base_url": "https://ted.europa.eu/en/",
+      "portal_url": "https://ted.europa.eu/en/",
+      "license": "eu-reuse-2011-833",
+      "license_status": "declared",
+      "license_title": "Riuso dei documenti UE con citazione della fonte (Decisione 2011/833/UE)",
+      "license_url": "https://ted.europa.eu/en/legal-notice",
+      "license_attribution": "Fonte: TED \u2014 Tenders Electronic Daily, Supplemento alla Gazzetta ufficiale dell'Unione europea",
       "verdict": "HEALTH_ONLY",
       "freshness_hours": null,
       "coverage_probed_pct": null,
@@ -90225,7 +90500,7 @@
       "last_inventory": null
     }
   },
-  "sources_generated_at": "2026-12-28T12:01:09+00:00",
+  "sources_generated_at": "2026-12-28T19:45:54+00:00",
   "usage": {
     "aci": {
       "n_datasets": 10,
@@ -90320,7 +90595,7 @@
     "conto_annuale": {
       "n_datasets": 23,
       "n_published": 0,
-      "tracked": false
+      "tracked": true
     },
     "corte_costituzionale": {
       "n_datasets": 5,
@@ -90355,17 +90630,17 @@
     "eba": {
       "n_datasets": 1,
       "n_published": 0,
-      "tracked": false
+      "tracked": true
     },
     "ec_ameco": {
       "n_datasets": 1,
       "n_published": 0,
-      "tracked": false
+      "tracked": true
     },
     "ecb": {
       "n_datasets": 4,
       "n_published": 0,
-      "tracked": false
+      "tracked": true
     },
     "eligendo": {
       "n_datasets": 6,
@@ -90385,7 +90660,7 @@
     "fts": {
       "n_datasets": 1,
       "n_published": 1,
-      "tracked": false
+      "tracked": true
     },
     "gazzetta_ufficiale": {
       "n_datasets": 1,
@@ -90427,14 +90702,24 @@
       "n_published": 0,
       "tracked": false
     },
-    "ispra": {
-      "n_datasets": 3,
+    "ispra_idrogeo": {
+      "n_datasets": 1,
+      "n_published": 0,
+      "tracked": true
+    },
+    "ispra_indicatori": {
+      "n_datasets": 1,
       "n_published": 1,
-      "tracked": false
+      "tracked": true
     },
     "ispra_linked_data": {
       "n_datasets": 23,
       "n_published": 1,
+      "tracked": true
+    },
+    "ispra_snpa": {
+      "n_datasets": 1,
+      "n_published": 0,
       "tracked": true
     },
     "istat_dbnomics": {
@@ -90445,12 +90730,12 @@
     "istat_demo": {
       "n_datasets": 1,
       "n_published": 0,
-      "tracked": false
+      "tracked": true
     },
     "istat_excel": {
       "n_datasets": 1,
       "n_published": 0,
-      "tracked": false
+      "tracked": true
     },
     "istat_sdmx": {
       "n_datasets": 11,
@@ -90460,7 +90745,7 @@
     "istat_situas": {
       "n_datasets": 2,
       "n_published": 0,
-      "tracked": false
+      "tracked": true
     },
     "italiadomani": {
       "n_datasets": 7,
@@ -90585,7 +90870,7 @@
     "opencup": {
       "n_datasets": 4,
       "n_published": 0,
-      "tracked": false
+      "tracked": true
     },
     "openga": {
       "n_datasets": 11,
@@ -90610,17 +90895,17 @@
     "senato_akn": {
       "n_datasets": 3,
       "n_published": 0,
-      "tracked": false
+      "tracked": true
     },
     "siope": {
       "n_datasets": 10,
       "n_published": 0,
-      "tracked": false
+      "tracked": true
     },
     "ted": {
       "n_datasets": 1,
       "n_published": 0,
-      "tracked": false
+      "tracked": true
     },
     "terna_opendata": {
       "n_datasets": 10,
@@ -95397,7 +95682,7 @@
     "ispra_emissioni_ghg": {
       "name": "ISPRA \u2014 Emissioni GHG da processi energetici per settore (1990-2024)",
       "published": true,
-      "source_id": "ispra",
+      "source_id": "ispra_indicatori",
       "registry_source": "dataset-incubator",
       "domain": "territorio-ambiente",
       "category": "ambiente",
@@ -100950,7 +101235,7 @@
     "ispra_consumo_suolo": {
       "name": "Ispra Consumo Suolo",
       "published": false,
-      "source_id": "ispra",
+      "source_id": "ispra_snpa",
       "registry_source": "open-ispra",
       "domain": "territorio-ambiente",
       "category": "ambiente",
@@ -100965,7 +101250,7 @@
     "ispra_iffi": {
       "name": "Ispra Iffi",
       "published": false,
-      "source_id": "ispra",
+      "source_id": "ispra_idrogeo",
       "registry_source": "open-ispra",
       "domain": "territorio-ambiente",
       "category": "ambiente",
