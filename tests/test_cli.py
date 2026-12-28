@@ -167,8 +167,9 @@ def test_build_timing_output(tmp_path: Path):
     assert "total" in result.output
 
 
-def test_build_without_token_skips_discussions(tmp_path: Path):
+def test_build_without_token_skips_discussions(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     """When --github-token is not set, discussions collector is None."""
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
     config_path, cfg = _minimal_config(tmp_path)
     out = tmp_path / "out"
 
