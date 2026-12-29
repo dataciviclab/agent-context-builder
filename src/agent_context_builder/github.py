@@ -6,8 +6,7 @@ import re
 from dataclasses import dataclass
 from typing import Any, Optional
 
-from lab_connectors.http import HttpClient, HttpResult
-from lab_connectors.http.types import ResponseLike
+from lab_connectors.http import HttpClient, HttpResult, ResponseLike
 
 # ── Actionability classification ──────────────────────────────────────────
 
