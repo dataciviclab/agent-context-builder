@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T01:32:03.400734",
+  "generated_at": "2026-12-29T14:39:04.849289",
   "workspace_root": null,
   "repos": [
     "agent-context-builder",
@@ -54,7 +54,7 @@
     "terzo-settore",
     "toolkit"
   ],
-  "open_prs": 21,
+  "open_prs": 20,
   "prs": [
     {
       "number": 20,
@@ -99,10 +99,10 @@
       "category": "other"
     },
     {
-      "number": 134,
-      "title": "chore(release): 0.22.0 \u2014 gate test, note e release GitHub",
-      "repo": "lab-connectors",
-      "url": "https://github.com/dataciviclab/lab-connectors/pull/134",
+      "number": 68,
+      "title": "chore(post-merge): aggiorna registry (schedule)",
+      "repo": "gu-monitor",
+      "url": "https://github.com/dataciviclab/gu-monitor/pull/68",
       "category": "other"
     },
     {
@@ -110,6 +110,13 @@
       "title": "feat(marts): standard mart v2, marts per schede DE e clean normalizzato",
       "repo": "open-elezioni",
       "url": "https://github.com/dataciviclab/open-elezioni/pull/20",
+      "category": "other"
+    },
+    {
+      "number": 32,
+      "title": "chore(post-merge): aggiorna registry (schedule)",
+      "repo": "open-pnrr",
+      "url": "https://github.com/dataciviclab/open-pnrr/pull/32",
       "category": "other"
     },
     {
@@ -138,20 +145,6 @@
       "title": "feat(so): probe centralizzato URL referenziati da ACB",
       "repo": "source-observatory",
       "url": "https://github.com/dataciviclab/source-observatory/pull/479",
-      "category": "other"
-    },
-    {
-      "number": 623,
-      "title": "refactor(registry): delega PathContract a LC e usa API pubbliche (P6)",
-      "repo": "toolkit",
-      "url": "https://github.com/dataciviclab/toolkit/pull/623",
-      "category": "other"
-    },
-    {
-      "number": 621,
-      "title": "fix(paths): risolve WORKSPACE_ROOT fuori dal layout del package (F5)",
-      "repo": "toolkit",
-      "url": "https://github.com/dataciviclab/toolkit/pull/621",
       "category": "other"
     },
     {
@@ -2623,17 +2616,17 @@
     }
   },
   "warnings": [
-    "Many open PRs: 30"
+    "Many open PRs: 26"
   ],
   "radar": {
     "available": true,
-    "generated_at": "2026-12-28T11:16:36.301726+00:00",
-    "probe_date": "2026-12-28",
-    "sources_total": 50,
-    "green": 45,
-    "yellow": 4,
+    "generated_at": "2026-12-29T12:09:07.530983+00:00",
+    "probe_date": "2026-12-29",
+    "sources_total": 65,
+    "green": 59,
+    "yellow": 5,
     "red": 1,
-    "persistent_red": 0,
+    "persistent_red": 1,
     "sources": [
       {
         "id": "istat_sdmx",
@@ -2685,11 +2678,11 @@
       },
       {
         "id": "dati_camera",
-        "status": "YELLOW",
+        "status": "RED",
         "protocol": "sparql",
-        "http_code": "404",
+        "http_code": "503",
         "note": null,
-        "red_streak": 0
+        "red_streak": 2
       },
       {
         "id": "dati_senato",
@@ -2813,9 +2806,9 @@
       },
       {
         "id": "openga",
-        "status": "RED",
+        "status": "GREEN",
         "protocol": "ckan",
-        "http_code": "502",
+        "http_code": "200",
         "note": null,
         "red_streak": 0
       },
@@ -2982,7 +2975,15 @@
       {
         "id": "eurostat",
         "status": "GREEN",
-        "protocol": "rest",
+        "protocol": "sdmx",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
+      },
+      {
+        "id": "ecb",
+        "status": "GREEN",
+        "protocol": "sdmx",
         "http_code": "200",
         "note": null,
         "red_streak": 0
@@ -3034,6 +3035,118 @@
         "http_code": "403",
         "note": null,
         "red_streak": 0
+      },
+      {
+        "id": "opencup",
+        "status": "YELLOW",
+        "protocol": "html",
+        "http_code": "-",
+        "note": "Timeout (ConnectTimeout). Possibile blocco della rete del controllo (runner fuori Italia): non prova che la fonte sia dismessa o che i dati manchino.",
+        "red_streak": 0
+      },
+      {
+        "id": "conto_annuale",
+        "status": "GREEN",
+        "protocol": "html",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
+      },
+      {
+        "id": "siope",
+        "status": "GREEN",
+        "protocol": "html",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
+      },
+      {
+        "id": "ec_ameco",
+        "status": "GREEN",
+        "protocol": "html",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
+      },
+      {
+        "id": "fts",
+        "status": "GREEN",
+        "protocol": "html",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
+      },
+      {
+        "id": "ted",
+        "status": "GREEN",
+        "protocol": "html",
+        "http_code": "202",
+        "note": null,
+        "red_streak": 0
+      },
+      {
+        "id": "istat_demo",
+        "status": "GREEN",
+        "protocol": "html",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
+      },
+      {
+        "id": "istat_situas",
+        "status": "GREEN",
+        "protocol": "html",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
+      },
+      {
+        "id": "istat_excel",
+        "status": "GREEN",
+        "protocol": "html",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
+      },
+      {
+        "id": "senato_akn",
+        "status": "GREEN",
+        "protocol": "html",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
+      },
+      {
+        "id": "eba",
+        "status": "GREEN",
+        "protocol": "html",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
+      },
+      {
+        "id": "ispra_indicatori",
+        "status": "GREEN",
+        "protocol": "html",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
+      },
+      {
+        "id": "ispra_snpa",
+        "status": "YELLOW",
+        "protocol": "html",
+        "http_code": "-",
+        "note": "Retry timeout/connection: Timeout (ReadTimeout)",
+        "red_streak": 0
+      },
+      {
+        "id": "ispra_idrogeo",
+        "status": "GREEN",
+        "protocol": "html",
+        "http_code": "200",
+        "note": null,
+        "red_streak": 0
       }
     ],
     "unhealthy": [
@@ -3047,19 +3160,11 @@
       },
       {
         "id": "dati_camera",
-        "status": "YELLOW",
-        "protocol": "sparql",
-        "http_code": "404",
-        "note": null,
-        "red_streak": 0
-      },
-      {
-        "id": "openga",
         "status": "RED",
-        "protocol": "ckan",
-        "http_code": "502",
+        "protocol": "sparql",
+        "http_code": "503",
         "note": null,
-        "red_streak": 0
+        "red_streak": 2
       },
       {
         "id": "gse",
@@ -3075,6 +3180,22 @@
         "protocol": "html",
         "http_code": "403",
         "note": null,
+        "red_streak": 0
+      },
+      {
+        "id": "opencup",
+        "status": "YELLOW",
+        "protocol": "html",
+        "http_code": "-",
+        "note": "Timeout (ConnectTimeout). Possibile blocco della rete del controllo (runner fuori Italia): non prova che la fonte sia dismessa o che i dati manchino.",
+        "red_streak": 0
+      },
+      {
+        "id": "ispra_snpa",
+        "status": "YELLOW",
+        "protocol": "html",
+        "http_code": "-",
+        "note": "Retry timeout/connection: Timeout (ReadTimeout)",
         "red_streak": 0
       }
     ]
@@ -3557,9 +3678,9 @@
       "repo": "oecd-benchmark",
       "available": true,
       "source_repo": "dataciviclab/oecd-benchmark",
-      "updated_at": "2026-12-28",
+      "updated_at": "2026-12-29",
       "datasets": 13,
-      "marts": 24,
+      "marts": 26,
       "checks": 0,
       "codelists": 0,
       "gcs": 12,

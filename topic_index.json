@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-29T01:32:03.400734",
+  "generated_at": "2026-12-29T14:39:04.849289",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -325,7 +325,7 @@
         "dataciviclab_composite",
         "oecd"
       ],
-      "updated_at": "2026-12-28"
+      "updated_at": "2026-12-29"
     },
     "open-aci": {
       "description": "Parco auto italiano aperto: immatricolazioni, radiazioni, stock e usato ACI.",
@@ -4737,7 +4737,7 @@
         ],
         "category": "economia",
         "last_run": {
-          "at": "2026-12-28T18:50:27.012909+00:00",
+          "at": "2026-12-29T11:16:29.724051+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44493,7 +44493,7 @@
         },
         "clean_rows": 193058,
         "last_run": {
-          "at": "2026-12-28T18:00:38.541558+00:00",
+          "at": "2026-12-29T11:09:57.363427+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44583,7 +44583,7 @@
         },
         "clean_rows": 328485,
         "last_run": {
-          "at": "2026-12-28T17:54:12.873431+00:00",
+          "at": "2026-12-29T11:09:08.208966+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44698,7 +44698,8 @@
         ],
         "mart_refs": [
           "oecd_education_attainment__mart_italia",
-          "oecd_education_attainment__mart_benchmark"
+          "oecd_education_attainment__mart_benchmark",
+          "oecd_education_attainment__mart_nazionale"
         ]
       },
       {
@@ -44725,7 +44726,7 @@
         },
         "clean_rows": 4285,
         "last_run": {
-          "at": "2026-12-28T18:00:46.003242+00:00",
+          "at": "2026-12-29T11:10:10.694052+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44814,7 +44815,7 @@
         },
         "clean_rows": 57331,
         "last_run": {
-          "at": "2026-12-28T18:00:51.874576+00:00",
+          "at": "2026-12-29T11:10:15.484277+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44912,7 +44913,7 @@
         },
         "clean_rows": 1592640,
         "last_run": {
-          "at": "2026-12-28T18:00:57.890296+00:00",
+          "at": "2026-12-29T11:10:20.637936+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -44981,7 +44982,8 @@
         ],
         "mart_refs": [
           "oecd_fua_ghg__mart_italia",
-          "oecd_fua_ghg__mart_benchmark"
+          "oecd_fua_ghg__mart_benchmark",
+          "oecd_fua_ghg__mart_settori"
         ]
       },
       {
@@ -45008,7 +45010,7 @@
         },
         "clean_rows": 46264,
         "last_run": {
-          "at": "2026-12-28T18:00:48.036062+00:00",
+          "at": "2026-12-29T11:10:12.371862+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45094,7 +45096,7 @@
         },
         "clean_rows": 2466028,
         "last_run": {
-          "at": "2026-12-28T18:10:00.624805+00:00",
+          "at": "2026-12-29T11:11:16.817750+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45266,7 +45268,7 @@
         },
         "clean_rows": 966741,
         "last_run": {
-          "at": "2026-12-28T18:26:22.158610+00:00",
+          "at": "2026-12-29T11:13:30.720740+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45391,7 +45393,7 @@
         },
         "clean_rows": 4675,
         "last_run": {
-          "at": "2026-12-28T18:31:54.597896+00:00",
+          "at": "2026-12-29T11:14:13.356986+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45472,8 +45474,8 @@
         "name": "Oecd Tax Revenue",
         "source_id": "oecd",
         "period": {
-          "start": 1965,
-          "end": 2022
+          "start": 1955,
+          "end": 2025
         },
         "registry_source": "oecd-benchmark",
         "published": false,
@@ -45486,11 +45488,11 @@
         ],
         "category": "economia",
         "partitions": {
-          "2026": 1496211
+          "2026": 1554945
         },
-        "clean_rows": 1496211,
+        "clean_rows": 1554945,
         "last_run": {
-          "at": "2026-12-28T18:31:56.705263+00:00",
+          "at": "2026-12-29T11:14:15.510263+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45563,6 +45565,11 @@
             "role": "dimension"
           },
           {
+            "name": "valuta",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
             "name": "unit_mult",
             "type": "VARCHAR",
             "role": "dimension"
@@ -45607,7 +45614,7 @@
         },
         "clean_rows": 123968,
         "last_run": {
-          "at": "2026-12-28T18:49:26.115056+00:00",
+          "at": "2026-12-29T11:16:04.124346+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -45738,7 +45745,7 @@
         },
         "clean_rows": 324457,
         "last_run": {
-          "at": "2026-12-28T18:50:10.614704+00:00",
+          "at": "2026-12-29T11:16:14.983077+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -80887,6 +80894,27 @@
         "multi_file": false
       }
     },
+    "oecd_education_attainment__mart_nazionale": {
+      "dataset": "oecd_education_attainment",
+      "layout": "year",
+      "table": "mart_nazionale",
+      "primary_key": [
+        "anno",
+        "ref_area",
+        "livello_territoriale",
+        "tipo_territorio",
+        "misura",
+        "eta",
+        "sesso",
+        "educazione",
+        "unita"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/oecd-benchmark/oecd_education_attainment/2026/mart_nazionale.parquet",
+        "multi_file": false
+      }
+    },
     "oecd_forest__mart_forest_italia": {
       "dataset": "oecd_forest",
       "layout": "year",
@@ -80964,6 +80992,21 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/oecd-benchmark/oecd_fua_ghg/2026/mart_italia.parquet",
+        "multi_file": false
+      }
+    },
+    "oecd_fua_ghg__mart_settori": {
+      "dataset": "oecd_fua_ghg",
+      "layout": "year",
+      "table": "mart_settori",
+      "primary_key": [
+        "anno",
+        "pollutante",
+        "unita"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/oecd-benchmark/oecd_fua_ghg/2026/mart_settori.parquet",
         "multi_file": false
       }
     },
