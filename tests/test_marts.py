@@ -5,7 +5,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 import pytest
-from lab_connectors.registry.models import Location, Mart
+from lab_connectors.registry import Location, Mart
 
 from agent_context_builder.navigation import build_marts_index, marts_checks
 

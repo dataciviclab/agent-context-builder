@@ -19,7 +19,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from typing import Any
 
-from lab_connectors.registry.models import Mart
+from lab_connectors.registry import Mart
 
 from .sources.explorer import ExplorerTheme
 
