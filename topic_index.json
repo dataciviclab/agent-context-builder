@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-30T13:45:19.803759",
+  "generated_at": "2026-12-30T17:39:46.592272",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -103,7 +103,7 @@
         "sedia",
         "ted"
       ],
-      "updated_at": "2026-12-26"
+      "updated_at": "2026-12-30"
     },
     "dcl-bologna": {
       "description": "Bologna in dati \u2014 analisi e dataset aperti sul Comune di Bologna.",
@@ -19636,7 +19636,7 @@
         },
         "clean_rows": 35,
         "last_run": {
-          "at": "2026-12-20T23:01:45.482321+00:00",
+          "at": "2026-12-30T17:33:11.725366+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -19686,6 +19686,7 @@
         ],
         "mart_refs": [
           "ispra_emissioni_ghg__mart_settori_anno",
+          "ispra_emissioni_ghg__mart_serie_totale",
           "ispra_emissioni_ghg__mart_trend_settori"
         ]
       }
@@ -72823,6 +72824,19 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/inps_pensioni_trimestrale/2024/mart_pensioni_regione_importo.parquet",
+        "multi_file": false
+      }
+    },
+    "ispra_emissioni_ghg__mart_serie_totale": {
+      "dataset": "ispra_emissioni_ghg",
+      "layout": "year",
+      "table": "mart_serie_totale",
+      "primary_key": [
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/ispra_emissioni_ghg/2024/mart_serie_totale.parquet",
         "multi_file": false
       }
     },
