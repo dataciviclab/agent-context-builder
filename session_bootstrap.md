@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2026-12-31T13:58:16.317260
+**Generated**: 2026-12-31T23:13:04.280174
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -115,6 +115,8 @@ Radar: 65 fonti GREEN 59 · RED 1 · Registry: 44 repo · 568 dataset
 - [Pipeline] open-politica/osservatorio_parlamento: warn — clean.validate.primary_key assente: nessun controllo duplicati
 - [Pipeline] open-politica/ponti_parlamento: warn — clean.validate.primary_key assente: nessun controllo duplicati
 - [Pipeline] open-politica/senato_corpus_parlamento: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] patrimonio-territorio/mef_patrimonio_detenzioni: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] patrimonio-territorio/mef_patrimonio_immobili: warn — clean.validate.primary_key assente: nessun controllo duplicati
 - [Pipeline] terzo-settore/ets_anac: warn — clean.validate.primary_key assente: nessun controllo duplicati
 - [Pipeline] terzo-settore/ets_fts: warn — clean.validate.primary_key assente: nessun controllo duplicati
 - [Pipeline] terzo-settore/ets_mef: warn — clean.validate.primary_key assente: nessun controllo duplicati

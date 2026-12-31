@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2026-12-31T13:58:16.317260",
+  "generated_at": "2026-12-31T23:13:04.280174",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -400,7 +400,7 @@
         "dait",
         "eligendo"
       ],
-      "updated_at": "2026-12-29"
+      "updated_at": "2026-12-31"
     },
     "open-inps": {
       "description": "20 dataset INPS aperti: pensioni, mercato del lavoro, welfare (NASpI, RdC/PdC, DIS-COLL) in parquet, con compose e dashboard.",
@@ -477,7 +477,7 @@
         "dataciviclab_composite",
         "italiadomani"
       ],
-      "updated_at": "2026-12-29"
+      "updated_at": "2026-12-31"
     },
     "open-politica": {
       "description": "La politica italiana in dati aperti: chi vota, come vota, cosa decide. Parlamento, elezioni e governo in parquet pronti per l'analisi.",
@@ -554,7 +554,7 @@
       "sources": [
         "mef_de"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-31"
     },
     "pil-intelligence": {
       "description": "Come sta realmente l'economia italiana? Le province convergono o divergono?",
@@ -3952,7 +3952,7 @@
         ],
         "category": "economia",
         "last_run": {
-          "at": "2026-12-31T10:34:07.793068+00:00",
+          "at": "2026-12-31T19:27:00.175516+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -41845,7 +41845,7 @@
         },
         "clean_rows": 60480,
         "last_run": {
-          "at": "2026-12-31T10:33:46.969274+00:00",
+          "at": "2026-12-31T19:26:36.714032+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -41908,7 +41908,7 @@
         },
         "clean_rows": 60480,
         "last_run": {
-          "at": "2026-12-31T10:33:49.951966+00:00",
+          "at": "2026-12-31T19:26:40.253419+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -41970,7 +41970,7 @@
         },
         "clean_rows": 60480,
         "last_run": {
-          "at": "2026-12-31T10:33:53.335655+00:00",
+          "at": "2026-12-31T19:26:43.118101+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42039,7 +42039,7 @@
         },
         "clean_rows": 113206,
         "last_run": {
-          "at": "2026-12-31T10:33:56.683973+00:00",
+          "at": "2026-12-31T19:26:46.952552+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42130,7 +42130,7 @@
         },
         "clean_rows": 108960,
         "last_run": {
-          "at": "2026-12-31T10:34:00.604253+00:00",
+          "at": "2026-12-31T19:26:51.488158+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42200,7 +42200,7 @@
         },
         "clean_rows": 34172,
         "last_run": {
-          "at": "2026-12-31T10:34:03.348256+00:00",
+          "at": "2026-12-31T19:26:54.779166+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -42285,7 +42285,7 @@
         },
         "clean_rows": 23795,
         "last_run": {
-          "at": "2026-12-31T10:34:06.149182+00:00",
+          "at": "2026-12-31T19:26:58.315305+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -53244,11 +53244,11 @@
         ],
         "category": "politica",
         "partitions": {
-          "2026": 127805
+          "2026": 127797
         },
-        "clean_rows": 127805,
+        "clean_rows": 127797,
         "last_run": {
-          "at": "2026-12-29T21:52:00.203299+00:00",
+          "at": "2026-12-31T14:42:27.452532+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -53271,6 +53271,12 @@
           },
           {
             "name": "codice_regione",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "region_code"
+          },
+          {
+            "name": "regione",
             "type": "VARCHAR",
             "role": "dimension",
             "semantic_type": "region_code"
@@ -53405,7 +53411,10 @@
           "dait_amministratori_locali__mart_profilo_carica",
           "dait_amministratori_locali__mart_profilo_demografico",
           "dait_amministratori_locali__mart_territorio",
-          "dait_amministratori_locali__mart_profilo_livello"
+          "dait_amministratori_locali__mart_profilo_livello",
+          "dait_amministratori_locali__mart_serie_comune",
+          "dait_amministratori_locali__mart_serie_regione",
+          "dait_amministratori_locali__mart_composizione_fascia_eta"
         ]
       },
       {
@@ -53430,11 +53439,11 @@
         ],
         "category": "politica",
         "partitions": {
-          "2025": 6075430
+          "2025": 6075396
         },
-        "clean_rows": 6075430,
+        "clean_rows": 6075396,
         "last_run": {
-          "at": "2026-12-29T21:52:04.897875+00:00",
+          "at": "2026-12-31T14:42:33.073551+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -53497,6 +53506,12 @@
             "name": "istat_codice_comune",
             "type": "VARCHAR",
             "role": "dimension"
+          },
+          {
+            "name": "codice_istat",
+            "type": "VARCHAR",
+            "role": "dimension",
+            "semantic_type": "municipality_code"
           },
           {
             "name": "popolazione_censita",
@@ -53636,7 +53651,9 @@
         ],
         "mart_refs": [
           "dait_amministratori_storico__mart_genere_anno",
-          "dait_amministratori_storico__mart_profilo_anno"
+          "dait_amministratori_storico__mart_profilo_anno",
+          "dait_amministratori_storico__mart_serie_comune",
+          "dait_amministratori_storico__mart_serie_regione"
         ]
       },
       {
@@ -53892,7 +53909,7 @@
         },
         "clean_rows": 7894,
         "last_run": {
-          "at": "2026-12-29T21:51:53.265569+00:00",
+          "at": "2026-12-31T14:42:22.969818+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -53991,8 +54008,8 @@
           "1970": 19972,
           "1975": 19227,
           "1980": 20223,
-          "1985": 21445,
-          "1989": 1250,
+          "1985": 21443,
+          "1989": 1248,
           "1990": 21566,
           "1991": 563,
           "1992": 1282,
@@ -54006,7 +54023,7 @@
           "2000": 2776,
           "2001": 5229,
           "2002": 5019,
-          "2003": 2932,
+          "2003": 2931,
           "2004": 14211,
           "2005": 2661,
           "2006": 5384,
@@ -54020,7 +54037,7 @@
           "2014": 13218,
           "2015": 3599,
           "2016": 5880,
-          "2017": 4894,
+          "2017": 4895,
           "2018": 3464,
           "2019": 11199,
           "2020": 3548,
@@ -54030,9 +54047,9 @@
           "2024": 10343,
           "2026": 3383
         },
-        "clean_rows": 326096,
+        "clean_rows": 326092,
         "last_run": {
-          "at": "2026-12-29T21:59:37.489713+00:00",
+          "at": "2026-12-31T14:50:51.310514+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -54046,6 +54063,12 @@
             "name": "data_elezione",
             "type": "DATE",
             "role": "dimension"
+          },
+          {
+            "name": "anno",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "year"
           },
           {
             "name": "regione",
@@ -54149,7 +54172,10 @@
           }
         ],
         "mart_refs": [
-          "elezioni_comunali__mart_voti_lista_comune"
+          "elezioni_comunali__mart_voti_lista_comune",
+          "elezioni_comunali__mart_serie_italia",
+          "elezioni_comunali__mart_serie_regione",
+          "elezioni_comunali__mart_ranking_candidato"
         ]
       },
       {
@@ -54184,7 +54210,7 @@
         },
         "clean_rows": 1189877,
         "last_run": {
-          "at": "2026-12-29T22:00:19.102075+00:00",
+          "at": "2026-12-31T14:51:38.119133+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -54198,6 +54224,12 @@
             "name": "data_elezione",
             "type": "DATE",
             "role": "dimension"
+          },
+          {
+            "name": "anno",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "year"
           },
           {
             "name": "circoscrizione",
@@ -54272,7 +54304,10 @@
         ],
         "mart_refs": [
           "elezioni_europee__mart_partecipazione",
-          "elezioni_europee__mart_voti_per_lista"
+          "elezioni_europee__mart_voti_per_lista",
+          "elezioni_europee__mart_serie_comune",
+          "elezioni_europee__mart_serie_italia",
+          "elezioni_europee__mart_serie_regione"
         ]
       },
       {
@@ -54294,11 +54329,11 @@
         ],
         "category": "politica",
         "partitions": {
-          "2022": 3784837
+          "2022": 3784410
         },
-        "clean_rows": 3784837,
+        "clean_rows": 3784410,
         "last_run": {
-          "at": "2026-12-29T22:00:25.183277+00:00",
+          "at": "2026-12-31T14:51:45.217849+00:00",
           "year": 2022,
           "status": "SUCCESS"
         },
@@ -54312,6 +54347,12 @@
             "name": "data_elezione",
             "type": "DATE",
             "role": "dimension"
+          },
+          {
+            "name": "anno",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "year"
           },
           {
             "name": "camera_senato",
@@ -54447,7 +54488,9 @@
           "elezioni_politiche__mart_voti_elezioni_politiche",
           "elezioni_politiche__mart_voti_per_lista",
           "elezioni_politiche__mart_candidati",
-          "elezioni_politiche__mart_trend"
+          "elezioni_politiche__mart_trend",
+          "elezioni_politiche__mart_serie_camera_senato",
+          "elezioni_politiche__mart_serie_circoscrizione"
         ]
       },
       {
@@ -54480,7 +54523,7 @@
         },
         "clean_rows": 393441,
         "last_run": {
-          "at": "2026-12-29T22:04:59.233732+00:00",
+          "at": "2026-12-31T14:56:33.056639+00:00",
           "year": 2011,
           "status": "SUCCESS"
         },
@@ -54494,6 +54537,12 @@
             "name": "data_elezione",
             "type": "DATE",
             "role": "dimension"
+          },
+          {
+            "name": "anno",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "year"
           },
           {
             "name": "regione",
@@ -54592,7 +54641,11 @@
           }
         ],
         "mart_refs": [
-          "elezioni_provinciali__mart_voti_lista_collegio"
+          "elezioni_provinciali__mart_voti_lista_collegio",
+          "elezioni_provinciali__mart_serie_italia",
+          "elezioni_provinciali__mart_serie_regione",
+          "elezioni_provinciali__mart_serie_provincia",
+          "elezioni_provinciali__mart_serie_lista"
         ]
       },
       {
@@ -54641,7 +54694,7 @@
         },
         "clean_rows": 245528,
         "last_run": {
-          "at": "2026-12-29T22:02:49.125193+00:00",
+          "at": "2026-12-31T14:54:16.270070+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -54655,6 +54708,12 @@
             "name": "data_elezione",
             "type": "DATE",
             "role": "dimension"
+          },
+          {
+            "name": "anno",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "year"
           },
           {
             "name": "regione",
@@ -54720,6 +54779,16 @@
             "role": "metric"
           },
           {
+            "name": "quesito_codice",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
+            "name": "descrizione_quesito",
+            "type": "VARCHAR",
+            "role": "dimension"
+          },
+          {
             "name": "num_quesito",
             "type": "BIGINT",
             "role": "metric"
@@ -54754,7 +54823,9 @@
         ],
         "mart_refs": [
           "elezioni_referendum__mart_voti_quesito_comune",
-          "elezioni_referendum__mart_trend"
+          "elezioni_referendum__mart_trend",
+          "elezioni_referendum__mart_serie_quesito",
+          "elezioni_referendum__mart_serie_regione"
         ]
       },
       {
@@ -54800,7 +54871,7 @@
         },
         "clean_rows": 1009965,
         "last_run": {
-          "at": "2026-12-29T22:04:11.825843+00:00",
+          "at": "2026-12-31T14:55:42.749713+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -54814,6 +54885,12 @@
             "name": "data_elezione",
             "type": "DATE",
             "role": "dimension"
+          },
+          {
+            "name": "anno",
+            "type": "INTEGER",
+            "role": "dimension",
+            "semantic_type": "year"
           },
           {
             "name": "regione",
@@ -54898,7 +54975,9 @@
         ],
         "mart_refs": [
           "elezioni_regionali__mart_partecipazione",
-          "elezioni_regionali__mart_voti_per_lista"
+          "elezioni_regionali__mart_voti_per_lista",
+          "elezioni_regionali__mart_serie_comune",
+          "elezioni_regionali__mart_serie_italia"
         ]
       }
     ],
@@ -60331,7 +60410,7 @@
         },
         "clean_rows": 6720,
         "last_run": {
-          "at": "2026-12-29T18:51:29.270582+00:00",
+          "at": "2026-12-31T13:58:50.747671+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -60487,7 +60566,7 @@
         },
         "clean_rows": 318759,
         "last_run": {
-          "at": "2026-12-29T18:51:35.046518+00:00",
+          "at": "2026-12-31T13:58:55.954555+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -60612,7 +60691,8 @@
           "pnrr_gare__mart_procedura",
           "pnrr_gare__mart_serie_anno",
           "pnrr_gare__mart_sintesi",
-          "pnrr_gare__mart_assenza_cig"
+          "pnrr_gare__mart_assenza_cig",
+          "pnrr_gare__mart_top_gare"
         ]
       },
       {
@@ -60639,7 +60719,7 @@
         },
         "clean_rows": 357183,
         "last_run": {
-          "at": "2026-12-29T18:52:17.017321+00:00",
+          "at": "2026-12-31T13:59:12.881126+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -60761,7 +60841,7 @@
         },
         "clean_rows": 445914,
         "last_run": {
-          "at": "2026-12-29T18:52:30.537288+00:00",
+          "at": "2026-12-31T13:59:27.327748+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -60892,7 +60972,8 @@
         "mart_refs": [
           "pnrr_pagamenti__mart_submisura",
           "pnrr_pagamenti__mart_sintesi",
-          "pnrr_pagamenti__mart_composizione_fonte"
+          "pnrr_pagamenti__mart_composizione_fonte",
+          "pnrr_pagamenti__mart_pagamenti_cup"
         ]
       },
       {
@@ -60918,7 +60999,7 @@
         },
         "clean_rows": 291398,
         "last_run": {
-          "at": "2026-12-29T18:52:47.792454+00:00",
+          "at": "2026-12-31T13:59:47.054275+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -61255,7 +61336,10 @@
           "pnrr_progetti__mart_missione",
           "pnrr_progetti__mart_stato_avanzamento",
           "pnrr_progetti__mart_composizione_fase_iter",
-          "pnrr_progetti__mart_sintesi"
+          "pnrr_progetti__mart_sintesi",
+          "pnrr_progetti__mart_missione_sintesi",
+          "pnrr_progetti__mart_stato_missione",
+          "pnrr_progetti__mart_scadenze"
         ]
       },
       {
@@ -61282,7 +61366,7 @@
         },
         "clean_rows": 302,
         "last_run": {
-          "at": "2026-12-29T18:53:21.452808+00:00",
+          "at": "2026-12-31T14:00:23.693766+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -68191,6 +68275,7 @@
         },
         "registry_source": "patrimonio-territorio",
         "published": false,
+        "description": "Detenzioni a favore di terzi di immobili pubblici: tipo, canone, decorrenza/scadenza, soggetto ricevente e finalit\u00e0 (2023).",
         "tags": [
           "finanza-pubblica",
           "mef",
@@ -68204,7 +68289,7 @@
         },
         "clean_rows": 564003,
         "last_run": {
-          "at": "2026-12-02T01:12:58.042079+00:00",
+          "at": "2026-12-31T16:49:04.106100+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -68350,7 +68435,8 @@
           }
         ],
         "mart_refs": [
-          "mef_patrimonio_detenzioni__mart_tipo_detenzione"
+          "mef_patrimonio_detenzioni__mart_tipo_detenzione",
+          "mef_patrimonio_detenzioni__mart_finalita"
         ]
       },
       {
@@ -68364,6 +68450,7 @@
         },
         "registry_source": "patrimonio-territorio",
         "published": false,
+        "description": "Anagrafe MEF degli enti pubblici e stato di adempimento al censimento immobiliare: obbligo, invio e numero di beni dichiarati (2023).",
         "tags": [
           "finanza-pubblica",
           "mef",
@@ -68377,7 +68464,7 @@
         },
         "clean_rows": 11326,
         "last_run": {
-          "at": "2026-12-02T01:13:35.619454+00:00",
+          "at": "2026-12-31T16:49:42.568469+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -68504,6 +68591,7 @@
         },
         "registry_source": "patrimonio-territorio",
         "published": false,
+        "description": "Censimento MEF degli immobili pubblici italiani: ubicazione, utilizzo, vincoli, superficie e natura giuridica (record-level, 2023).",
         "tags": [
           "finanza-pubblica",
           "mef",
@@ -68517,7 +68605,7 @@
         },
         "clean_rows": 3257044,
         "last_run": {
-          "at": "2026-12-02T01:13:37.183431+00:00",
+          "at": "2026-12-31T16:49:43.683354+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -68795,7 +68883,11 @@
         ],
         "mart_refs": [
           "mef_patrimonio_immobili__mart_regioni",
-          "mef_patrimonio_immobili__mart_province"
+          "mef_patrimonio_immobili__mart_province",
+          "mef_patrimonio_immobili__mart_sintesi",
+          "mef_patrimonio_immobili__mart_utilizzo",
+          "mef_patrimonio_immobili__mart_tipologia",
+          "mef_patrimonio_immobili__mart_comuni"
         ]
       }
     ],
@@ -83503,11 +83595,27 @@
         "multi_file": true
       }
     },
+    "dait_amministratori_locali__mart_composizione_fascia_eta": {
+      "dataset": "dait_amministratori_locali",
+      "layout": "year",
+      "table": "mart_composizione_fascia_eta",
+      "primary_key": [
+        "anno",
+        "fascia_eta",
+        "sesso"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/dait_amministratori_locali/2026/mart_composizione_fascia_eta.parquet",
+        "multi_file": false
+      }
+    },
     "dait_amministratori_locali__mart_profilo_carica": {
       "dataset": "dait_amministratori_locali",
       "layout": "year",
       "table": "mart_profilo_carica",
       "primary_key": [
+        "anno",
         "descrizione_carica"
       ],
       "location": {
@@ -83521,6 +83629,7 @@
       "layout": "year",
       "table": "mart_profilo_demografico",
       "primary_key": [
+        "anno",
         "descrizione_carica",
         "sesso"
       ],
@@ -83535,6 +83644,7 @@
       "layout": "year",
       "table": "mart_profilo_livello",
       "primary_key": [
+        "anno",
         "livello_ente",
         "descrizione_carica"
       ],
@@ -83544,11 +83654,40 @@
         "multi_file": false
       }
     },
+    "dait_amministratori_locali__mart_serie_comune": {
+      "dataset": "dait_amministratori_locali",
+      "layout": "year",
+      "table": "mart_serie_comune",
+      "primary_key": [
+        "anno",
+        "codice_dait_completo"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/dait_amministratori_locali/2026/mart_serie_comune.parquet",
+        "multi_file": false
+      }
+    },
+    "dait_amministratori_locali__mart_serie_regione": {
+      "dataset": "dait_amministratori_locali",
+      "layout": "year",
+      "table": "mart_serie_regione",
+      "primary_key": [
+        "anno",
+        "codice_regione_dait"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/dait_amministratori_locali/2026/mart_serie_regione.parquet",
+        "multi_file": false
+      }
+    },
     "dait_amministratori_locali__mart_territorio": {
       "dataset": "dait_amministratori_locali",
       "layout": "year",
       "table": "mart_territorio",
       "primary_key": [
+        "anno",
         "codice_regione",
         "descrizione_carica"
       ],
@@ -83586,6 +83725,80 @@
         "multi_file": false
       }
     },
+    "dait_amministratori_storico__mart_serie_comune": {
+      "dataset": "dait_amministratori_storico",
+      "layout": "year",
+      "table": "mart_serie_comune",
+      "primary_key": [
+        "anno_snapshot",
+        "codice_dait_completo"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/dait_amministratori_storico/2025/mart_serie_comune.parquet",
+        "multi_file": false
+      }
+    },
+    "dait_amministratori_storico__mart_serie_regione": {
+      "dataset": "dait_amministratori_storico",
+      "layout": "year",
+      "table": "mart_serie_regione",
+      "primary_key": [
+        "anno_snapshot",
+        "regione"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/dait_amministratori_storico/2025/mart_serie_regione.parquet",
+        "multi_file": false
+      }
+    },
+    "elezioni_comunali__mart_ranking_candidato": {
+      "dataset": "elezioni_comunali",
+      "layout": "flat",
+      "table": "mart_ranking_candidato",
+      "primary_key": [
+        "data_elezione",
+        "regione",
+        "provincia",
+        "comune",
+        "candidato"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_comunali/mart_ranking_candidato.parquet",
+        "multi_file": false
+      }
+    },
+    "elezioni_comunali__mart_serie_italia": {
+      "dataset": "elezioni_comunali",
+      "layout": "flat",
+      "table": "mart_serie_italia",
+      "primary_key": [
+        "anno",
+        "turno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_comunali/mart_serie_italia.parquet",
+        "multi_file": false
+      }
+    },
+    "elezioni_comunali__mart_serie_regione": {
+      "dataset": "elezioni_comunali",
+      "layout": "flat",
+      "table": "mart_serie_regione",
+      "primary_key": [
+        "anno",
+        "regione",
+        "turno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_comunali/mart_serie_regione.parquet",
+        "multi_file": false
+      }
+    },
     "elezioni_comunali__mart_voti_lista_comune": {
       "dataset": "elezioni_comunali",
       "layout": "glob",
@@ -83619,6 +83832,48 @@
         "multi_file": false
       }
     },
+    "elezioni_europee__mart_serie_comune": {
+      "dataset": "elezioni_europee",
+      "layout": "flat",
+      "table": "mart_serie_comune",
+      "primary_key": [
+        "anno",
+        "regione",
+        "comune"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_europee/mart_serie_comune.parquet",
+        "multi_file": false
+      }
+    },
+    "elezioni_europee__mart_serie_italia": {
+      "dataset": "elezioni_europee",
+      "layout": "flat",
+      "table": "mart_serie_italia",
+      "primary_key": [
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_europee/mart_serie_italia.parquet",
+        "multi_file": false
+      }
+    },
+    "elezioni_europee__mart_serie_regione": {
+      "dataset": "elezioni_europee",
+      "layout": "flat",
+      "table": "mart_serie_regione",
+      "primary_key": [
+        "anno",
+        "regione"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_europee/mart_serie_regione.parquet",
+        "multi_file": false
+      }
+    },
     "elezioni_europee__mart_voti_per_lista": {
       "dataset": "elezioni_europee",
       "layout": "flat",
@@ -83645,6 +83900,35 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-elezioni/elezioni_politiche/2022/mart_candidati.parquet",
+        "multi_file": false
+      }
+    },
+    "elezioni_politiche__mart_serie_camera_senato": {
+      "dataset": "elezioni_politiche",
+      "layout": "year",
+      "table": "mart_serie_camera_senato",
+      "primary_key": [
+        "anno",
+        "camera_senato"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_politiche/2022/mart_serie_camera_senato.parquet",
+        "multi_file": false
+      }
+    },
+    "elezioni_politiche__mart_serie_circoscrizione": {
+      "dataset": "elezioni_politiche",
+      "layout": "year",
+      "table": "mart_serie_circoscrizione",
+      "primary_key": [
+        "anno",
+        "camera_senato",
+        "circoscrizione"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_politiche/2022/mart_serie_circoscrizione.parquet",
         "multi_file": false
       }
     },
@@ -83698,6 +83982,66 @@
         "multi_file": false
       }
     },
+    "elezioni_provinciali__mart_serie_italia": {
+      "dataset": "elezioni_provinciali",
+      "layout": "flat",
+      "table": "mart_serie_italia",
+      "primary_key": [
+        "anno",
+        "turno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_provinciali/mart_serie_italia.parquet",
+        "multi_file": false
+      }
+    },
+    "elezioni_provinciali__mart_serie_lista": {
+      "dataset": "elezioni_provinciali",
+      "layout": "flat",
+      "table": "mart_serie_lista",
+      "primary_key": [
+        "anno",
+        "turno",
+        "lista"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_provinciali/mart_serie_lista.parquet",
+        "multi_file": false
+      }
+    },
+    "elezioni_provinciali__mart_serie_provincia": {
+      "dataset": "elezioni_provinciali",
+      "layout": "flat",
+      "table": "mart_serie_provincia",
+      "primary_key": [
+        "anno",
+        "regione",
+        "provincia",
+        "turno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_provinciali/mart_serie_provincia.parquet",
+        "multi_file": false
+      }
+    },
+    "elezioni_provinciali__mart_serie_regione": {
+      "dataset": "elezioni_provinciali",
+      "layout": "flat",
+      "table": "mart_serie_regione",
+      "primary_key": [
+        "anno",
+        "regione",
+        "turno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_provinciali/mart_serie_regione.parquet",
+        "multi_file": false
+      }
+    },
     "elezioni_provinciali__mart_voti_lista_collegio": {
       "dataset": "elezioni_provinciali",
       "layout": "glob",
@@ -83715,6 +84059,35 @@
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-elezioni/elezioni_provinciali/*/mart_voti_lista_collegio.parquet",
         "multi_file": true
+      }
+    },
+    "elezioni_referendum__mart_serie_quesito": {
+      "dataset": "elezioni_referendum",
+      "layout": "flat",
+      "table": "mart_serie_quesito",
+      "primary_key": [
+        "data_elezione",
+        "num_quesito"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_referendum/mart_serie_quesito.parquet",
+        "multi_file": false
+      }
+    },
+    "elezioni_referendum__mart_serie_regione": {
+      "dataset": "elezioni_referendum",
+      "layout": "flat",
+      "table": "mart_serie_regione",
+      "primary_key": [
+        "data_elezione",
+        "regione",
+        "num_quesito"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_referendum/mart_serie_regione.parquet",
+        "multi_file": false
       }
     },
     "elezioni_referendum__mart_trend": {
@@ -83759,6 +84132,34 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-elezioni/elezioni_regionali/mart_partecipazione.parquet",
+        "multi_file": false
+      }
+    },
+    "elezioni_regionali__mart_serie_comune": {
+      "dataset": "elezioni_regionali",
+      "layout": "flat",
+      "table": "mart_serie_comune",
+      "primary_key": [
+        "anno",
+        "regione",
+        "comune"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_regionali/mart_serie_comune.parquet",
+        "multi_file": false
+      }
+    },
+    "elezioni_regionali__mart_serie_italia": {
+      "dataset": "elezioni_regionali",
+      "layout": "flat",
+      "table": "mart_serie_italia",
+      "primary_key": [
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-elezioni/elezioni_regionali/mart_serie_italia.parquet",
         "multi_file": false
       }
     },
@@ -86012,6 +86413,19 @@
         "multi_file": false
       }
     },
+    "pnrr_gare__mart_top_gare": {
+      "dataset": "pnrr_gare",
+      "layout": "year",
+      "table": "mart_top_gare",
+      "primary_key": [
+        "rank"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-pnrr/pnrr_gare/2026/mart_top_gare.parquet",
+        "multi_file": false
+      }
+    },
     "pnrr_indicatori_target__mart_avanzamento": {
       "dataset": "pnrr_indicatori_target",
       "layout": "year",
@@ -86062,6 +86476,21 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-pnrr/pnrr_pagamenti/2026/mart_composizione_fonte.parquet",
+        "multi_file": false
+      }
+    },
+    "pnrr_pagamenti__mart_pagamenti_cup": {
+      "dataset": "pnrr_pagamenti",
+      "layout": "year",
+      "table": "mart_pagamenti_cup",
+      "primary_key": [
+        "cup",
+        "codice_locale_progetto",
+        "codice_univoco_submisura"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-pnrr/pnrr_pagamenti/2026/mart_pagamenti_cup.parquet",
         "multi_file": false
       }
     },
@@ -86118,6 +86547,35 @@
         "multi_file": false
       }
     },
+    "pnrr_progetti__mart_missione_sintesi": {
+      "dataset": "pnrr_progetti",
+      "layout": "year",
+      "table": "mart_missione_sintesi",
+      "primary_key": [
+        "missione",
+        "descrizione_missione"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-pnrr/pnrr_progetti/2026/mart_missione_sintesi.parquet",
+        "multi_file": false
+      }
+    },
+    "pnrr_progetti__mart_scadenze": {
+      "dataset": "pnrr_progetti",
+      "layout": "year",
+      "table": "mart_scadenze",
+      "primary_key": [
+        "cup",
+        "codice_locale_progetto",
+        "codice_procedura_attivazione"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-pnrr/pnrr_progetti/2026/mart_scadenze.parquet",
+        "multi_file": false
+      }
+    },
     "pnrr_progetti__mart_sintesi": {
       "dataset": "pnrr_progetti",
       "layout": "year",
@@ -86138,6 +86596,21 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/open-pnrr/pnrr_progetti/2026/mart_stato_avanzamento.parquet",
+        "multi_file": false
+      }
+    },
+    "pnrr_progetti__mart_stato_missione": {
+      "dataset": "pnrr_progetti",
+      "layout": "year",
+      "table": "mart_stato_missione",
+      "primary_key": [
+        "missione",
+        "descrizione_missione",
+        "stato_avanzamento"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/open-pnrr/pnrr_progetti/2026/mart_stato_missione.parquet",
         "multi_file": false
       }
     },
@@ -87800,6 +88273,20 @@
         "multi_file": false
       }
     },
+    "mef_patrimonio_detenzioni__mart_finalita": {
+      "dataset": "mef_patrimonio_detenzioni",
+      "layout": "year",
+      "table": "mart_finalita",
+      "primary_key": [
+        "anno",
+        "finalita"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/patrimonio_territorio/mef_patrimonio_detenzioni/2023/mart_finalita.parquet",
+        "multi_file": false
+      }
+    },
     "mef_patrimonio_detenzioni__mart_tipo_detenzione": {
       "dataset": "mef_patrimonio_detenzioni",
       "layout": "year",
@@ -87825,6 +88312,22 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/patrimonio_territorio/mef_patrimonio_enti/2023/mart_adempimento.parquet",
+        "multi_file": false
+      }
+    },
+    "mef_patrimonio_immobili__mart_comuni": {
+      "dataset": "mef_patrimonio_immobili",
+      "layout": "year",
+      "table": "mart_comuni",
+      "primary_key": [
+        "anno",
+        "regione_bene",
+        "provincia_bene",
+        "comune_bene"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/patrimonio_territorio/mef_patrimonio_immobili/2023/mart_comuni.parquet",
         "multi_file": false
       }
     },
@@ -87854,6 +88357,47 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/patrimonio_territorio/mef_patrimonio_immobili/2023/mart_regioni.parquet",
+        "multi_file": false
+      }
+    },
+    "mef_patrimonio_immobili__mart_sintesi": {
+      "dataset": "mef_patrimonio_immobili",
+      "layout": "year",
+      "table": "mart_sintesi",
+      "primary_key": [
+        "anno"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/patrimonio_territorio/mef_patrimonio_immobili/2023/mart_sintesi.parquet",
+        "multi_file": false
+      }
+    },
+    "mef_patrimonio_immobili__mart_tipologia": {
+      "dataset": "mef_patrimonio_immobili",
+      "layout": "year",
+      "table": "mart_tipologia",
+      "primary_key": [
+        "anno",
+        "tipologia_bene"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/patrimonio_territorio/mef_patrimonio_immobili/2023/mart_tipologia.parquet",
+        "multi_file": false
+      }
+    },
+    "mef_patrimonio_immobili__mart_utilizzo": {
+      "dataset": "mef_patrimonio_immobili",
+      "layout": "year",
+      "table": "mart_utilizzo",
+      "primary_key": [
+        "anno",
+        "stato"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/patrimonio_territorio/mef_patrimonio_immobili/2023/mart_utilizzo.parquet",
         "multi_file": false
       }
     },
@@ -93809,6 +94353,22 @@
       "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
       "rule": "missing_primary_key",
       "repo": "open-politica"
+    },
+    {
+      "id": "mef_patrimonio_detenzioni",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key",
+      "repo": "patrimonio-territorio"
+    },
+    {
+      "id": "mef_patrimonio_immobili",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key",
+      "repo": "patrimonio-territorio"
     },
     {
       "id": "ets_anac",
@@ -103337,7 +103897,7 @@
         "detenzioni",
         "canoni"
       ],
-      "description": null
+      "description": "Detenzioni a favore di terzi di immobili pubblici: tipo, canone, decorrenza/scadenza, soggetto ricevente e finalit\u00e0 (2023)."
     },
     "mef_patrimonio_enti": {
       "name": "Mef Patrimonio Enti",
@@ -103353,7 +103913,7 @@
         "enti",
         "adempimento"
       ],
-      "description": null
+      "description": "Anagrafe MEF degli enti pubblici e stato di adempimento al censimento immobiliare: obbligo, invio e numero di beni dichiarati (2023)."
     },
     "mef_patrimonio_immobili": {
       "name": "Mef Patrimonio Immobili",
@@ -103369,7 +103929,7 @@
         "immobili",
         "geolocalizzazione"
       ],
-      "description": null
+      "description": "Censimento MEF degli immobili pubblici italiani: ubicazione, utilizzo, vincoli, superficie e natura giuridica (record-level, 2023)."
     },
     "pil_intelligence": {
       "name": "Pil Intelligence",
