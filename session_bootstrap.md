@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2027-01-01T14:36:29.666279
+**Generated**: 2027-01-01T23:18:12.976185
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -12,45 +12,43 @@ Radar: 65 fonti GREEN 57 · RED 4 · Registry: 44 repo · 568 dataset
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
 - [PR] bilancio-pubblico#63: fix(bdap-entrate-stato): separa Titolo I e II in mart_trend_tributarie
+- [PR] data-explorer#419: fix(dati): valori corretti in sei pagine dataset
 - [PR] data-explorer#416: fix(gcs): migra data-explorer a lab-connectors 0.22 (P7)
-- [PR] data-explorer#412: feat(clean): URL firmati e registry-first per loader CLEAN
 - [PR] 6 dependabot bump (skipped)
 - [Fonte] aci: missing_data → verify used items
 - [Fonte] adm_opendata: inventory change → review inventory changes
 - [Fonte] agcm: inventory change → review inventory changes
-- [Pipeline] appalti-pubblici/anac_aggiudicatari: warn — dataset.description assente
-- [Pipeline] appalti-pubblici/anac_aggiudicazioni: warn — dataset.description assente
-- [Pipeline] appalti-pubblici/anac_avvio_contratto: warn — dataset.description assente
-- [Pipeline] appalti-pubblici/anac_bandi_gara: warn — dataset.description assente
-- [Pipeline] appalti-pubblici/anac_collaudo: warn — dataset.description assente
-- [Pipeline] appalti-pubblici/anac_cup: warn — dataset.description assente
-- [Pipeline] appalti-pubblici/anac_fine_contratto: warn — dataset.description assente
-- [Pipeline] appalti-pubblici/anac_partecipanti: warn — dataset.description assente
-- [Pipeline] appalti-pubblici/anac_sospensioni: warn — dataset.description assente
-- [Pipeline] appalti-pubblici/anac_stati_avanzamento: warn — dataset.description assente
-- [Pipeline] appalti-pubblici/anac_subappalti: warn — dataset.description assente
-- [Pipeline] appalti-pubblici/anac_varianti: warn — dataset.description assente
-- [Pipeline] appalti-pubblici/anac_aggiudicatari: warn — mart senza required_columns/primary_key: mart_top_aggiudicatari
-- [Pipeline] appalti-pubblici/anac_aggiudicazioni: warn — mart senza required_columns/primary_key: mart_annuale, mart_dettaglio
-- [Pipeline] appalti-pubblici/anac_avvio_contratto: warn — mart senza required_columns/primary_key: mart_avvio_contratto
-- [Pipeline] appalti-pubblici/anac_bandi_gara: warn — mart senza required_columns/primary_key: mart_annuale, mart_trend_pnrr, mart_top_stazioni, mart_esiti_per_procedura, mart_trend_settore, mart_sa_profilo, mart_cig
-- [Pipeline] appalti-pubblici/anac_collaudo: warn — mart senza required_columns/primary_key: mart_collaudo
-- [Pipeline] appalti-pubblici/anac_cross: warn — mart senza required_columns/primary_key: mart_panoramica, mart_imprese, mart_ritardi_per_sa, mart_competitivita, mart_esecuzione, mart_ritardi_contratto, mart_collaudo_ritardo, mart_sforamento, mart_chi_paga
-- [Pipeline] appalti-pubblici/anac_cup: warn — mart senza required_columns/primary_key: mart_cup
-- [Pipeline] appalti-pubblici/anac_fine_contratto: warn — mart senza required_columns/primary_key: mart_fine_contratto, mart_motivi_fine
 - [Pipeline] appalti-pubblici/anac_fonti_finanziamento: warn — mart senza required_columns/primary_key: mart_fonti
-- [Pipeline] appalti-pubblici/anac_partecipanti: warn — mart senza required_columns/primary_key: mart_top_partecipanti
-- [Pipeline] appalti-pubblici/anac_quadro_economico: warn — mart senza required_columns/primary_key: mart_cig, mart_eventi
-- [Pipeline] appalti-pubblici/anac_sospensioni: warn — mart senza required_columns/primary_key: mart_sospensioni
-- [Pipeline] appalti-pubblici/anac_stati_avanzamento: warn — mart senza required_columns/primary_key: mart_sal, mart_cig_sal
-- [Pipeline] appalti-pubblici/anac_stazioni_appaltanti: warn — mart senza required_columns/primary_key: mart_natura, mart_territorio
-- [Pipeline] appalti-pubblici/anac_subappalti: warn — mart senza required_columns/primary_key: mart_top_subappalti
-- [Pipeline] appalti-pubblici/anac_varianti: warn — mart senza required_columns/primary_key: mart_varianti
-- [Pipeline] appalti-pubblici/anac_cross: warn — notes.md assente
 - [Pipeline] appalti-pubblici/anac_fonti_finanziamento: warn — clean.validate.primary_key assente: nessun controllo duplicati
 - [Pipeline] appalti-pubblici/anac_partecipanti: warn — clean.validate.primary_key assente: nessun controllo duplicati
 - [Pipeline] inpa-reclutamento/inpa_comunicazioni: warn — mart senza required_columns/primary_key: mart_sintesi
 - [Pipeline] inpa-reclutamento/inpa_insight: warn — mart senza required_columns/primary_key: mart_sintesi
+- [Pipeline] open-aci/aci_parco_comune: warn — notes.md assente
+- [Pipeline] open-aci/aci_parco_comune_classe_euro: warn — notes.md assente
+- [Pipeline] open-aci/aci_parco_provincia_eta: warn — notes.md assente
+- [Pipeline] open-aci/aci_parco_provincia_soggetto: warn — notes.md assente
+- [Pipeline] open-aci/aci_parco_regione_alimentazione: warn — notes.md assente
+- [Pipeline] open-mim/mim_alunni_corso_eta: warn — dataset.description assente
+- [Pipeline] open-mim/mim_anagrafica_scuole_statali: warn — dataset.description assente
+- [Pipeline] open-mim/mim_docenti_supplenti: warn — dataset.description assente
+- [Pipeline] open-mim/mim_docenti_titolari: warn — dataset.description assente
+- [Pipeline] open-mim/mim_personale_ata: warn — dataset.description assente
+- [Pipeline] open-mim/mim_personale_ata_supplenti: warn — dataset.description assente
+- [Pipeline] open-mim/mim_scuola_infanzia: warn — dataset.description assente
+- [Pipeline] open-noipa/noipa_amministrati: warn — category 'pubblica-amministrazione' fuori dal vocabolario
+- [Pipeline] open-noipa/noipa_assenze: warn — category 'pubblica-amministrazione' fuori dal vocabolario
+- [Pipeline] open-noipa/noipa_contratti: warn — category 'pubblica-amministrazione' fuori dal vocabolario
+- [Pipeline] open-noipa/noipa_pendolarismo: warn — category 'pubblica-amministrazione' fuori dal vocabolario
+- [Pipeline] open-noipa/noipa_ritenute_fiscali: warn — category 'pubblica-amministrazione' fuori dal vocabolario
+- [Pipeline] open-noipa/noipa_ritenute_previdenziali: warn — category 'pubblica-amministrazione' fuori dal vocabolario
+- [Pipeline] open-noipa/noipa_amministrati: warn — notes.md assente
+- [Pipeline] open-noipa/noipa_assenze: warn — notes.md assente
+- [Pipeline] open-noipa/noipa_contratti: warn — notes.md assente
+- [Pipeline] open-noipa/noipa_pendolarismo: warn — notes.md assente
+- [Pipeline] open-noipa/noipa_ritenute_fiscali: warn — notes.md assente
+- [Pipeline] open-noipa/noipa_ritenute_previdenziali: warn — notes.md assente
+- [Pipeline] open-noipa/noipa_contratti: warn — clean.validate.primary_key assente: nessun controllo duplicati
+- [Pipeline] open-noipa/noipa_pendolarismo: warn — clean.validate.primary_key assente: nessun controllo duplicati
 - [Pipeline] open-pnrr/pinqua: warn — mart senza required_columns/primary_key: mart_pinqua_catena
 - [Pipeline] open-pnrr/pnrr_gare: warn — mart senza required_columns/primary_key: mart_sintesi
 - [Pipeline] open-pnrr/pnrr_pagamenti: warn — mart senza required_columns/primary_key: mart_sintesi
