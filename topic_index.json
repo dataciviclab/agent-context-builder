@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2027-01-01T05:39:57.862277",
+  "generated_at": "2027-01-01T14:29:44.131546",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -529,7 +529,7 @@
         "dati_camera",
         "opencup"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-28"
     },
     "partecipate-monitor": {
       "description": "Chi possiede cosa? Le partecipate pubbliche italiane \u2014 dati aperti su societ\u00e0, incarichi e compensi.",
@@ -6317,11 +6317,11 @@
         ],
         "category": "appalti",
         "partitions": {
-          "2026": 12165720
+          "2026": 12245183
         },
-        "clean_rows": 12165720,
+        "clean_rows": 12245183,
         "last_run": {
-          "at": "2026-12-02T14:44:50.939651+00:00",
+          "at": "2026-12-28T16:43:11.285113+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -6339,8 +6339,8 @@
           },
           {
             "name": "anno_decisione",
-            "type": "VARCHAR",
-            "role": "dimension"
+            "type": "INTEGER",
+            "role": "metric"
           },
           {
             "name": "stato_progetto",
@@ -6640,7 +6640,9 @@
         "mart_refs": [
           "op_cup_lab__mart_territorio",
           "op_cup_lab__mart_fonti",
-          "op_cup_lab__mart_costi"
+          "op_cup_lab__mart_costi",
+          "op_cup_lab__mart_serie_anno",
+          "op_cup_lab__mart_stato"
         ]
       },
       {
@@ -63184,7 +63186,7 @@
         },
         "clean_rows": 3527,
         "last_run": {
-          "at": "2026-12-02T14:44:48.913188+00:00",
+          "at": "2026-12-28T16:42:55.997266+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -67127,11 +67129,11 @@
         ],
         "category": "support",
         "partitions": {
-          "2026": 23189809
+          "2026": 23318276
         },
-        "clean_rows": 23189809,
+        "clean_rows": 23318276,
         "last_run": {
-          "at": "2026-12-02T14:01:51.744114+00:00",
+          "at": "2026-12-28T16:42:28.296589+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -67183,11 +67185,11 @@
         ],
         "category": "support",
         "partitions": {
-          "2026": 13836398
+          "2026": 13922022
         },
-        "clean_rows": 13836398,
+        "clean_rows": 13922022,
         "last_run": {
-          "at": "2026-12-02T14:04:29.762598+00:00",
+          "at": "2026-12-28T16:42:25.555400+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -67281,11 +67283,11 @@
         ],
         "category": "appalti",
         "partitions": {
-          "2026": 12165720
+          "2026": 12245183
         },
-        "clean_rows": 12165720,
+        "clean_rows": 12245183,
         "last_run": {
-          "at": "2026-12-02T14:08:30.094225+00:00",
+          "at": "2026-12-28T16:42:47.719928+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -67303,8 +67305,8 @@
           },
           {
             "name": "anno_decisione",
-            "type": "VARCHAR",
-            "role": "dimension"
+            "type": "INTEGER",
+            "role": "metric"
           },
           {
             "name": "stato_progetto",
@@ -67384,8 +67386,10 @@
           }
         ],
         "mart_refs": [
-          "opencup_progetti__mart_progetti",
-          "opencup_progetti__mart_opencup"
+          "opencup_progetti__mart_territorio",
+          "opencup_progetti__mart_settori",
+          "opencup_progetti__mart_stato",
+          "opencup_progetti__mart_serie_anno"
         ]
       },
       {
@@ -67408,11 +67412,11 @@
         ],
         "category": "support",
         "partitions": {
-          "2026": 54861
+          "2026": 54937
         },
-        "clean_rows": 54861,
+        "clean_rows": 54937,
         "last_run": {
-          "at": "2026-12-02T14:08:25.240940+00:00",
+          "at": "2026-12-28T16:42:31.571052+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -88051,6 +88055,11 @@
       "dataset": "op_cup_lab",
       "layout": "year",
       "table": "mart_costi",
+      "primary_key": [
+        "regione",
+        "area",
+        "settore_intervento"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/opere_pubbliche/op_cup_lab/2026/mart_costi.parquet",
@@ -88061,9 +88070,40 @@
       "dataset": "op_cup_lab",
       "layout": "year",
       "table": "mart_fonti",
+      "primary_key": [
+        "settore_intervento",
+        "area"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/opere_pubbliche/op_cup_lab/2026/mart_fonti.parquet",
+        "multi_file": false
+      }
+    },
+    "op_cup_lab__mart_serie_anno": {
+      "dataset": "op_cup_lab",
+      "layout": "year",
+      "table": "mart_serie_anno",
+      "primary_key": [
+        "anno_decisione"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/opere_pubbliche/op_cup_lab/2026/mart_serie_anno.parquet",
+        "multi_file": false
+      }
+    },
+    "op_cup_lab__mart_stato": {
+      "dataset": "op_cup_lab",
+      "layout": "year",
+      "table": "mart_stato",
+      "primary_key": [
+        "anno_decisione",
+        "stato_progetto"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/opere_pubbliche/op_cup_lab/2026/mart_stato.parquet",
         "multi_file": false
       }
     },
@@ -88071,6 +88111,12 @@
       "dataset": "op_cup_lab",
       "layout": "year",
       "table": "mart_territorio",
+      "primary_key": [
+        "regione",
+        "area",
+        "settore_intervento",
+        "anno_decisione"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/opere_pubbliche/op_cup_lab/2026/mart_territorio.parquet",
@@ -88081,6 +88127,10 @@
       "dataset": "opencup_fonti",
       "layout": "year",
       "table": "mart_fonti",
+      "primary_key": [
+        "copertura_finanziaria",
+        "codice_copertura"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/opere_pubbliche/opencup_fonti/2026/mart_fonti.parquet",
@@ -88091,35 +88141,72 @@
       "dataset": "opencup_localizzazione",
       "layout": "year",
       "table": "mart_localizzazione",
+      "primary_key": [
+        "regione",
+        "provincia",
+        "comune",
+        "codice_comune"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/opere_pubbliche/opencup_localizzazione/2026/mart_localizzazione.parquet",
         "multi_file": false
       }
     },
-    "opencup_progetti__mart_opencup": {
+    "opencup_progetti__mart_serie_anno": {
       "dataset": "opencup_progetti",
       "layout": "year",
-      "table": "mart_opencup",
+      "table": "mart_serie_anno",
       "primary_key": [
-        "cup"
+        "anno_decisione"
       ],
       "location": {
         "type": "gcs",
-        "path": "gs://dataciviclab-mart/opere_pubbliche/opencup_progetti/2026/mart_opencup.parquet",
+        "path": "gs://dataciviclab-mart/opere_pubbliche/opencup_progetti/2026/mart_serie_anno.parquet",
         "multi_file": false
       }
     },
-    "opencup_progetti__mart_progetti": {
+    "opencup_progetti__mart_settori": {
       "dataset": "opencup_progetti",
       "layout": "year",
-      "table": "mart_progetti",
+      "table": "mart_settori",
       "primary_key": [
-        "cup"
+        "anno_decisione",
+        "settore_intervento"
       ],
       "location": {
         "type": "gcs",
-        "path": "gs://dataciviclab-mart/opere_pubbliche/opencup_progetti/2026/mart_progetti.parquet",
+        "path": "gs://dataciviclab-mart/opere_pubbliche/opencup_progetti/2026/mart_settori.parquet",
+        "multi_file": false
+      }
+    },
+    "opencup_progetti__mart_stato": {
+      "dataset": "opencup_progetti",
+      "layout": "year",
+      "table": "mart_stato",
+      "primary_key": [
+        "anno_decisione",
+        "stato_progetto"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/opere_pubbliche/opencup_progetti/2026/mart_stato.parquet",
+        "multi_file": false
+      }
+    },
+    "opencup_progetti__mart_territorio": {
+      "dataset": "opencup_progetti",
+      "layout": "year",
+      "table": "mart_territorio",
+      "primary_key": [
+        "anno_decisione",
+        "regione",
+        "area",
+        "settore_intervento"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/opere_pubbliche/opencup_progetti/2026/mart_territorio.parquet",
         "multi_file": false
       }
     },
@@ -88127,6 +88214,10 @@
       "dataset": "opencup_soggetti",
       "layout": "year",
       "table": "mart_soggetti",
+      "primary_key": [
+        "categoria_soggetto",
+        "area_soggetto"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/opere_pubbliche/opencup_soggetti/2026/mart_soggetti.parquet",
@@ -88137,6 +88228,10 @@
       "dataset": "silos_infrastrutture",
       "layout": "year",
       "table": "mart_silos",
+      "primary_key": [
+        "anno",
+        "progressivo"
+      ],
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/opere_pubbliche/silos_infrastrutture/2024/mart_silos.parquet",

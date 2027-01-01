@@ -1,11 +1,11 @@
 # Session Bootstrap
 
-**Generated**: 2027-01-01T05:39:57.862277
+**Generated**: 2027-01-01T14:29:44.131546
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
 
-Radar: 65 fonti GREEN 59 · RED 1 · Registry: 44 repo · 568 dataset
+Radar: 65 fonti GREEN 57 · RED 4 · Registry: 44 repo · 568 dataset
 
 ## Richiede attenzione
 
