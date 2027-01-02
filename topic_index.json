@@ -1,6 +1,6 @@
 {
   "schema_version": 8,
-  "generated_at": "2027-01-02T05:03:32.503129",
+  "generated_at": "2027-01-02T13:08:10.531658",
   "repos": {
     "agent-context-builder": {
       "description": "Contesto operativo per gli strumenti AI del Lab \u2014 snapshot, triage e indici da GitHub.",
@@ -49,7 +49,7 @@
         "normattiva",
         "wikisource"
       ],
-      "updated_at": "2027-01-01"
+      "updated_at": "2027-01-02"
     },
     "data-explorer": {
       "description": "Esplora i dati del DataCivicLab \u2014 catalogo pubblico, query e visualizzazioni.",
@@ -158,7 +158,7 @@
         "irena",
         "terna_opendata"
       ],
-      "updated_at": "2026-12-22"
+      "updated_at": "2027-01-02"
     },
     "eurostat": {
       "description": "European regional data at your fingertips \u2014 GDP, population, crime and more at NUTS2/NUTS3 level.",
@@ -263,7 +263,7 @@
       "sources": [
         "inpa_reclutamento"
       ],
-      "updated_at": "2026-12-29"
+      "updated_at": "2027-01-02"
     },
     "italia-corpus": {
       "description": "La legislazione italiana a portata di ricerca \u2014 20.807 atti (22.409 espressioni) da Normattiva in formato aperto.",
@@ -2545,7 +2545,7 @@
         },
         "clean_rows": 2764,
         "last_run": {
-          "at": "2027-01-01T14:47:48.999124+00:00",
+          "at": "2027-01-02T11:42:12.140930+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -2962,7 +2962,7 @@
         ],
         "category": "energia",
         "last_run": {
-          "at": "2026-12-22T12:24:23.730131+00:00",
+          "at": "2027-01-01T18:30:02.683098+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12552,7 +12552,7 @@
         },
         "clean_rows": 157,
         "last_run": {
-          "at": "2027-01-01T14:46:49.189174+00:00",
+          "at": "2027-01-02T11:40:55.727779+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12604,7 +12604,8 @@
           }
         ],
         "mart_refs": [
-          "articoli_costituzione__mart_riepilogo_per_parte"
+          "articoli_costituzione__mart_riepilogo_per_parte",
+          "articoli_costituzione__mart_articoli"
         ]
       }
     ],
@@ -12634,7 +12635,7 @@
         },
         "clean_rows": 904,
         "last_run": {
-          "at": "2027-01-01T14:46:50.026149+00:00",
+          "at": "2027-01-02T11:40:57.004305+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12703,7 +12704,8 @@
         ],
         "mart_refs": [
           "atti_promovimento_corte_costituzionale__mart_parametri_per_annuale",
-          "atti_promovimento_corte_costituzionale__mart_tipi_giudizio_per_annuale"
+          "atti_promovimento_corte_costituzionale__mart_tipi_giudizio_per_annuale",
+          "atti_promovimento_corte_costituzionale__mart_atti_promovimento"
         ]
       },
       {
@@ -12731,7 +12733,7 @@
         },
         "clean_rows": 137,
         "last_run": {
-          "at": "2027-01-01T14:46:53.499224+00:00",
+          "at": "2027-01-02T11:41:00.463521+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12788,7 +12790,8 @@
           }
         ],
         "mart_refs": [
-          "giudici_corte_costituzionale__mart_giudici_per_origine"
+          "giudici_corte_costituzionale__mart_giudici_per_origine",
+          "giudici_corte_costituzionale__mart_giudici"
         ]
       },
       {
@@ -12816,7 +12819,7 @@
         },
         "clean_rows": 46759,
         "last_run": {
-          "at": "2027-01-01T14:46:54.778180+00:00",
+          "at": "2027-01-02T11:41:02.032971+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -12903,7 +12906,9 @@
           "massime_corte_costituzionale__mart_esiti_per_giudizio",
           "massime_corte_costituzionale__mart_massime_parametri",
           "massime_corte_costituzionale__mart_massime_norme",
-          "massime_corte_costituzionale__mart_massime_preview"
+          "massime_corte_costituzionale__mart_massime_preview",
+          "massime_corte_costituzionale__mart_esiti",
+          "massime_corte_costituzionale__mart_massime_esiti_per_articolo"
         ]
       },
       {
@@ -12931,7 +12936,7 @@
         },
         "clean_rows": 22468,
         "last_run": {
-          "at": "2027-01-01T14:47:08.468129+00:00",
+          "at": "2027-01-02T11:41:22.490720+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -13040,7 +13045,7 @@
         },
         "clean_rows": 46822,
         "last_run": {
-          "at": "2027-01-01T14:48:01.000937+00:00",
+          "at": "2027-01-02T11:42:26.146224+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -13163,7 +13168,8 @@
         ],
         "mart_refs": [
           "sentenze_complete__mart_relatore_esiti",
-          "sentenze_complete__mart_sentenze_per_articolo"
+          "sentenze_complete__mart_sentenze_per_articolo",
+          "sentenze_complete__mart_sentenze_complete_sintesi"
         ]
       }
     ],
@@ -13192,7 +13198,7 @@
         },
         "clean_rows": 10087,
         "last_run": {
-          "at": "2027-01-01T14:47:45.829532+00:00",
+          "at": "2027-01-02T11:42:10.099849+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -13239,7 +13245,8 @@
           }
         ],
         "mart_refs": [
-          "citazioni_costituzionali__mart_citazioni_per_articolo"
+          "citazioni_costituzionali__mart_citazioni_per_articolo",
+          "citazioni_costituzionali__mart_citazioni"
         ]
       },
       {
@@ -13266,7 +13273,7 @@
         },
         "clean_rows": 50,
         "last_run": {
-          "at": "2027-01-01T14:47:43.810979+00:00",
+          "at": "2027-01-02T11:42:08.465144+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -13313,7 +13320,8 @@
           }
         ],
         "mart_refs": [
-          "revisioni_costituzionali_per_articolo__mart_revisioni_per_articolo"
+          "revisioni_costituzionali_per_articolo__mart_revisioni_per_articolo",
+          "revisioni_costituzionali_per_articolo__mart_revisioni_elenco"
         ]
       },
       {
@@ -37682,7 +37690,7 @@
         },
         "clean_rows": 78,
         "last_run": {
-          "at": "2026-12-22T12:24:29.911938+00:00",
+          "at": "2027-01-01T18:14:23.470296+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -37773,7 +37781,7 @@
         },
         "clean_rows": 7,
         "last_run": {
-          "at": "2026-12-22T12:24:33.146171+00:00",
+          "at": "2027-01-01T18:14:26.220073+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -37863,7 +37871,7 @@
         },
         "clean_rows": 104,
         "last_run": {
-          "at": "2026-12-22T12:24:35.814363+00:00",
+          "at": "2027-01-01T18:14:28.852413+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -37922,7 +37930,7 @@
         },
         "clean_rows": 418,
         "last_run": {
-          "at": "2026-12-22T12:24:42.251808+00:00",
+          "at": "2027-01-01T18:14:35.049252+00:00",
           "year": 2023,
           "status": "SUCCESS"
         },
@@ -38042,7 +38050,7 @@
         },
         "clean_rows": 25087,
         "last_run": {
-          "at": "2026-12-22T12:25:52.327191+00:00",
+          "at": "2027-01-02T10:46:26.242186+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -38095,7 +38103,8 @@
           "terna_capacita_rinnovabile__mart_regioni_fonti_nette",
           "terna_capacita_rinnovabile__mart_serie_italia",
           "terna_capacita_rinnovabile__mart_composizione_fonte",
-          "terna_capacita_rinnovabile__mart_ranking_regione"
+          "terna_capacita_rinnovabile__mart_ranking_regione",
+          "terna_capacita_rinnovabile__mart_province_fonti_nette"
         ]
       },
       {
@@ -38142,7 +38151,7 @@
         },
         "clean_rows": 3300,
         "last_run": {
-          "at": "2026-12-22T12:26:43.920145+00:00",
+          "at": "2027-01-01T18:16:35.422605+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -38229,7 +38238,7 @@
         },
         "clean_rows": 17652,
         "last_run": {
-          "at": "2026-12-22T12:27:54.834655+00:00",
+          "at": "2027-01-02T10:47:43.887145+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -38282,7 +38291,8 @@
           "terna_elettricita_per_fonte__mart_mix_regioni",
           "terna_elettricita_per_fonte__mart_serie_italia",
           "terna_elettricita_per_fonte__mart_composizione_fonte",
-          "terna_elettricita_per_fonte__mart_serie_regione_fonte"
+          "terna_elettricita_per_fonte__mart_serie_regione_fonte",
+          "terna_elettricita_per_fonte__mart_mix_province"
         ]
       },
       {
@@ -38333,7 +38343,7 @@
         },
         "clean_rows": 10698,
         "last_run": {
-          "at": "2026-12-22T12:30:10.746581+00:00",
+          "at": "2027-01-02T10:50:43.085050+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -38373,7 +38383,8 @@
           }
         ],
         "mart_refs": [
-          "terna_elettricita_per_settore__mart_consumi_settore_provincia"
+          "terna_elettricita_per_settore__mart_consumi_settore_provincia",
+          "terna_elettricita_per_settore__mart_consumi_province_settore"
         ]
       },
       {
@@ -38425,7 +38436,7 @@
         },
         "clean_rows": 2264,
         "last_run": {
-          "at": "2026-12-22T12:31:14.482974+00:00",
+          "at": "2027-01-01T18:21:42.640385+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -38499,7 +38510,7 @@
         },
         "clean_rows": 525840,
         "last_run": {
-          "at": "2026-12-22T12:32:47.113347+00:00",
+          "at": "2027-01-01T18:23:01.172514+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -38595,7 +38606,7 @@
         },
         "clean_rows": 9830,
         "last_run": {
-          "at": "2026-12-22T12:34:11.043975+00:00",
+          "at": "2027-01-01T18:24:15.372382+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -38679,7 +38690,7 @@
         },
         "clean_rows": 3295910,
         "last_run": {
-          "at": "2026-12-22T12:43:24.777644+00:00",
+          "at": "2027-01-01T18:29:26.021130+00:00",
           "year": 2025,
           "status": "SUCCESS"
         },
@@ -38764,7 +38775,7 @@
         },
         "clean_rows": 1696,
         "last_run": {
-          "at": "2026-12-22T12:44:10.629410+00:00",
+          "at": "2027-01-01T18:30:00.598065+00:00",
           "year": 2024,
           "status": "SUCCESS"
         },
@@ -43523,11 +43534,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 80524
+          "2026": 80783
         },
-        "clean_rows": 80524,
+        "clean_rows": 80783,
         "last_run": {
-          "at": "2026-12-29T17:22:02.650058+00:00",
+          "at": "2027-01-02T10:45:54.774570+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43712,11 +43723,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 1726
+          "2026": 1890
         },
-        "clean_rows": 1726,
+        "clean_rows": 1890,
         "last_run": {
-          "at": "2026-12-29T17:21:51.205880+00:00",
+          "at": "2027-01-02T10:45:38.363168+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43881,7 +43892,8 @@
           "inpa_bandi_open__mart_enti",
           "inpa_bandi_open__mart_profili_ricercati",
           "inpa_bandi_open__mart_geografia_bandi",
-          "inpa_bandi_open__mart_tipo_procedura"
+          "inpa_bandi_open__mart_tipo_procedura",
+          "inpa_bandi_open__mart_ultimo_aggiornamento"
         ]
       },
       {
@@ -43904,11 +43916,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 8374
+          "2026": 8441
         },
-        "clean_rows": 8374,
+        "clean_rows": 8441,
         "last_run": {
-          "at": "2026-12-29T17:27:40.169834+00:00",
+          "at": "2027-01-02T10:51:42.509190+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -43987,11 +43999,11 @@
         ],
         "category": "pa",
         "partitions": {
-          "2026": 80524
+          "2026": 80783
         },
-        "clean_rows": 80524,
+        "clean_rows": 80783,
         "last_run": {
-          "at": "2026-12-29T17:29:14.732575+00:00",
+          "at": "2027-01-02T10:53:08.821142+00:00",
           "year": 2026,
           "status": "SUCCESS"
         },
@@ -72220,6 +72232,21 @@
         "multi_file": false
       }
     },
+    "articoli_costituzione__mart_articoli": {
+      "dataset": "articoli_costituzione",
+      "layout": "year",
+      "table": "mart_articoli",
+      "primary_key": [
+        "parte",
+        "disposizione",
+        "articolo"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/costituzione-italiana/articoli_costituzione/2026/mart_articoli.parquet",
+        "multi_file": false
+      }
+    },
     "articoli_costituzione__mart_riepilogo_per_parte": {
       "dataset": "articoli_costituzione",
       "layout": "year",
@@ -72230,6 +72257,24 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/costituzione-italiana/articoli_costituzione/2026/mart_riepilogo_per_parte.parquet",
+        "multi_file": false
+      }
+    },
+    "atti_promovimento_corte_costituzionale__mart_atti_promovimento": {
+      "dataset": "atti_promovimento_corte_costituzionale",
+      "layout": "year",
+      "table": "mart_atti_promovimento",
+      "primary_key": [
+        "tipo",
+        "anno",
+        "numero_atto",
+        "numero_parte",
+        "parametro_articolo",
+        "parametro_comma"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/costituzione-italiana/atti_promovimento_corte_costituzionale/2026/mart_atti_promovimento.parquet",
         "multi_file": false
       }
     },
@@ -72261,6 +72306,20 @@
         "multi_file": false
       }
     },
+    "citazioni_costituzionali__mart_citazioni": {
+      "dataset": "citazioni_costituzionali",
+      "layout": "year",
+      "table": "mart_citazioni",
+      "primary_key": [
+        "fonte_filename",
+        "articolo"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/costituzione-italiana/citazioni_costituzionali/2026/mart_citazioni.parquet",
+        "multi_file": false
+      }
+    },
     "citazioni_costituzionali__mart_citazioni_per_articolo": {
       "dataset": "citazioni_costituzionali",
       "layout": "year",
@@ -72271,6 +72330,19 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/costituzione-italiana/citazioni_costituzionali/2026/mart_citazioni_per_articolo.parquet",
+        "multi_file": false
+      }
+    },
+    "giudici_corte_costituzionale__mart_giudici": {
+      "dataset": "giudici_corte_costituzionale",
+      "layout": "year",
+      "table": "mart_giudici",
+      "primary_key": [
+        "nome_cognome"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/costituzione-italiana/giudici_corte_costituzionale/2026/mart_giudici.parquet",
         "multi_file": false
       }
     },
@@ -72344,6 +72416,19 @@
         "multi_file": false
       }
     },
+    "massime_corte_costituzionale__mart_esiti": {
+      "dataset": "massime_corte_costituzionale",
+      "layout": "year",
+      "table": "mart_esiti",
+      "primary_key": [
+        "esito"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/costituzione-italiana/massime_corte_costituzionale/2026/mart_esiti.parquet",
+        "multi_file": false
+      }
+    },
     "massime_corte_costituzionale__mart_esiti_per_giudizio": {
       "dataset": "massime_corte_costituzionale",
       "layout": "year",
@@ -72354,6 +72439,20 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/costituzione-italiana/massime_corte_costituzionale/2026/mart_esiti_per_giudizio.parquet",
+        "multi_file": false
+      }
+    },
+    "massime_corte_costituzionale__mart_massime_esiti_per_articolo": {
+      "dataset": "massime_corte_costituzionale",
+      "layout": "year",
+      "table": "mart_massime_esiti_per_articolo",
+      "primary_key": [
+        "parametro_articolo",
+        "esito"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/costituzione-italiana/massime_corte_costituzionale/2026/mart_massime_esiti_per_articolo.parquet",
         "multi_file": false
       }
     },
@@ -72494,6 +72593,19 @@
         "multi_file": false
       }
     },
+    "revisioni_costituzionali_per_articolo__mart_revisioni_elenco": {
+      "dataset": "revisioni_costituzionali_per_articolo",
+      "layout": "year",
+      "table": "mart_revisioni_elenco",
+      "primary_key": [
+        "urn"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/costituzione-italiana/revisioni_costituzionali_per_articolo/2026/mart_revisioni_elenco.parquet",
+        "multi_file": false
+      }
+    },
     "revisioni_costituzionali_per_articolo__mart_revisioni_per_articolo": {
       "dataset": "revisioni_costituzionali_per_articolo",
       "layout": "year",
@@ -72517,6 +72629,16 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/costituzione-italiana/sentenze_complete/2026/mart_relatore_esiti.parquet",
+        "multi_file": false
+      }
+    },
+    "sentenze_complete__mart_sentenze_complete_sintesi": {
+      "dataset": "sentenze_complete",
+      "layout": "year",
+      "table": "mart_sentenze_complete_sintesi",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/costituzione-italiana/sentenze_complete/2026/mart_sentenze_complete_sintesi.parquet",
         "multi_file": false
       }
     },
@@ -76003,6 +76125,22 @@
         "multi_file": true
       }
     },
+    "terna_capacita_rinnovabile__mart_province_fonti_nette": {
+      "dataset": "terna_capacita_rinnovabile",
+      "layout": "glob",
+      "table": "mart_province_fonti_nette",
+      "primary_key": [
+        "anno",
+        "regione",
+        "provincia",
+        "fonti"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/energia_italia/terna_capacita_rinnovabile/*/mart_province_fonti_nette.parquet",
+        "multi_file": true
+      }
+    },
     "terna_capacita_rinnovabile__mart_ranking_regione": {
       "dataset": "terna_capacita_rinnovabile",
       "layout": "glob",
@@ -76088,6 +76226,21 @@
         "multi_file": true
       }
     },
+    "terna_elettricita_per_fonte__mart_mix_province": {
+      "dataset": "terna_elettricita_per_fonte",
+      "layout": "glob",
+      "table": "mart_mix_province",
+      "primary_key": [
+        "anno",
+        "regione",
+        "provincia"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/energia_italia/terna_elettricita_per_fonte/*/mart_mix_province.parquet",
+        "multi_file": true
+      }
+    },
     "terna_elettricita_per_fonte__mart_mix_regioni": {
       "dataset": "terna_elettricita_per_fonte",
       "layout": "glob",
@@ -76127,6 +76280,22 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/energia_italia/terna_elettricita_per_fonte/*/mart_serie_regione_fonte.parquet",
+        "multi_file": true
+      }
+    },
+    "terna_elettricita_per_settore__mart_consumi_province_settore": {
+      "dataset": "terna_elettricita_per_settore",
+      "layout": "glob",
+      "table": "mart_consumi_province_settore",
+      "primary_key": [
+        "anno",
+        "regione",
+        "provincia",
+        "settore"
+      ],
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/energia_italia/terna_elettricita_per_settore/*/mart_consumi_province_settore.parquet",
         "multi_file": true
       }
     },
@@ -80452,6 +80621,16 @@
       "location": {
         "type": "gcs",
         "path": "gs://dataciviclab-mart/inpa-reclutamento/inpa_bandi_open/2026/mart_trend_anno.parquet",
+        "multi_file": false
+      }
+    },
+    "inpa_bandi_open__mart_ultimo_aggiornamento": {
+      "dataset": "inpa_bandi_open",
+      "layout": "year",
+      "table": "mart_ultimo_aggiornamento",
+      "location": {
+        "type": "gcs",
+        "path": "gs://dataciviclab-mart/inpa-reclutamento/inpa_bandi_open/2026/mart_ultimo_aggiornamento.parquet",
         "multi_file": false
       }
     },
@@ -93413,7 +93592,7 @@
         "ispra_emissioni_ghg"
       ],
       "status": "published",
-      "description": "Emissioni di gas serra da processi energetici per settore \u2014 ISPRA Inventario Nazionale UNFCCC/EEA, 1990-2023",
+      "description": "Emissioni di gas serra da processi energetici per settore \u2014 ISPRA Inventario Nazionale UNFCCC/EEA",
       "source": "ISPRA \u2014 Indicatori Ambientali",
       "period": "1990\u20132024"
     },
@@ -93839,6 +94018,22 @@
       "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
       "rule": "missing_primary_key",
       "repo": "appalti-pubblici"
+    },
+    {
+      "id": "sentenze_complete",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_sentenze_complete_sintesi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "costituzione-italiana"
+    },
+    {
+      "id": "inpa_bandi_open",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_ultimo_aggiornamento",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation",
+      "repo": "inpa-reclutamento"
     },
     {
       "id": "inpa_comunicazioni",
