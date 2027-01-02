@@ -1,6 +1,6 @@
 # Session Bootstrap
 
-**Generated**: 2027-01-01T23:18:12.976185
+**Generated**: 2027-01-02T05:03:32.503129
 **Artifacts**: topic_index v8 · triage v2 · bootstrap v1
 
 ## Stato
@@ -12,8 +12,8 @@ Radar: 65 fonti GREEN 57 · RED 4 · Registry: 44 repo · 568 dataset
 - [PR] appalti-pubblici#20: feat(anac-smartcig): intake affidamenti diretti sotto soglia (#2)
 - [PR] appalti-pubblici#19: feat(anac-cross): codice IPA della stazione appaltante (#13)
 - [PR] bilancio-pubblico#63: fix(bdap-entrate-stato): separa Titolo I e II in mart_trend_tributarie
+- [PR] data-explorer#420: feat(verifica): controlli automatici nel browser per le pagine dei dataset
 - [PR] data-explorer#419: fix(dati): valori corretti in sei pagine dataset
-- [PR] data-explorer#416: fix(gcs): migra data-explorer a lab-connectors 0.22 (P7)
 - [PR] 6 dependabot bump (skipped)
 - [Fonte] aci: missing_data → verify used items
 - [Fonte] adm_opendata: inventory change → review inventory changes
